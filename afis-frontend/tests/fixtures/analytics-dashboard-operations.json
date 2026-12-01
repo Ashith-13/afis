@@ -1,0 +1,258 @@
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "kpi": {
+      "totalFreightRequests": 88,
+      "pendingApprovals": 16,
+      "activeShipments": 20,
+      "approvedShipments": 26,
+      "activeRakes": 2,
+      "activeTrainsLive": null,
+      "activeTrainsStatus": "Not Connected",
+      "deliveredThisMonth": 4,
+      "wagonUtilizationRate": "34.0",
+      "serviceableUtilizationRate": "39.2",
+      "totalWagons": 300,
+      "assignedWagons": 102,
+      "availableWagons": 158,
+      "maintenanceWagons": 40,
+      "serviceableWagons": 260,
+      "activeAlerts": 11,
+      "criticalAlerts": 2,
+      "congestionIndex": "0.0",
+      "congestionDetails": {
+        "score": "0.0",
+        "total": 3,
+        "delayed": 0,
+        "avgDelay": 0
+      },
+      "onTimeDeliveryRate": null,
+      "eligibleDeliveries": 0,
+      "onTimeDeliveries": 0,
+      "excludedDeliveriesMissingEvidence": 18,
+      "routeHealthRate": "100.0",
+      "dataProvenance": {
+        "activeTrains": "SOURCE NOT CONNECTED (FOIS)",
+        "wagonUtilization": "DATABASE-BACKED (MongoDB wagons)",
+        "congestionIndex": "DERIVED (Route delay ratio)",
+        "activeAlerts": "DATABASE-BACKED (MongoDB alerts)",
+        "networkOverview": "CONFIG-BASED (22 hubs)",
+        "velocityTelemetry": "DATA UNAVAILABLE (No onboard GPS feed)"
+      },
+      "lastUpdated": "2026-10-26T13:59:40.294Z"
+    },
+    "freightStatusBreakdown": [
+      {
+        "_id": "approved",
+        "count": 26
+      },
+      {
+        "_id": "in-transit",
+        "count": 20
+      },
+      {
+        "_id": "rejected",
+        "count": 8
+      },
+      {
+        "_id": "pending",
+        "count": 16
+      },
+      {
+        "_id": "delivered",
+        "count": 18
+      }
+    ],
+    "wagonUtilization": {
+      "assigned": 53,
+      "available": 158,
+      "maintenance": 40,
+      "in-transit": 49,
+      "utilizationRate": "34.0"
+    },
+    "routeStats": [
+      {
+        "_id": "active",
+        "count": 3,
+        "avgDelay": 0
+      }
+    ],
+    "alertSeverityBreakdown": [
+      {
+        "_id": "warning",
+        "count": 7
+      },
+      {
+        "_id": "critical",
+        "count": 2
+      },
+      {
+        "_id": "info",
+        "count": 2
+      }
+    ],
+    "monthlyTrend": [
+      {
+        "_id": "2026-09-28",
+        "bookings": 4,
+        "approved": 1,
+        "quantity": 7709
+      },
+      {
+        "_id": "2026-09-29",
+        "bookings": 1,
+        "approved": 0,
+        "quantity": 2105
+      },
+      {
+        "_id": "2026-10-03",
+        "bookings": 1,
+        "approved": 0,
+        "quantity": 790
+      },
+      {
+        "_id": "2026-10-04",
+        "bookings": 1,
+        "approved": 0,
+        "quantity": 7300
+      },
+      {
+        "_id": "2026-10-05",
+        "bookings": 1,
+        "approved": 1,
+        "quantity": 2379
+      },
+      {
+        "_id": "2026-10-06",
+        "bookings": 1,
+        "approved": 0,
+        "quantity": 2641
+      },
+      {
+        "_id": "2026-10-07",
+        "bookings": 3,
+        "approved": 1,
+        "quantity": 20115
+      },
+      {
+        "_id": "2026-10-08",
+        "bookings": 1,
+        "approved": 0,
+        "quantity": 3633
+      },
+      {
+        "_id": "2026-10-09",
+        "bookings": 1,
+        "approved": 0,
+        "quantity": 5910
+      },
+      {
+        "_id": "2026-10-10",
+        "bookings": 1,
+        "approved": 0,
+        "quantity": 2579
+      },
+      {
+        "_id": "2026-10-11",
+        "bookings": 4,
+        "approved": 1,
+        "quantity": 22940
+      },
+      {
+        "_id": "2026-10-13",
+        "bookings": 1,
+        "approved": 0,
+        "quantity": 43986
+      },
+      {
+        "_id": "2026-10-15",
+        "bookings": 2,
+        "approved": 1,
+        "quantity": 3159
+      },
+      {
+        "_id": "2026-10-16",
+        "bookings": 3,
+        "approved": 1,
+        "quantity": 8599
+      },
+      {
+        "_id": "2026-10-17",
+        "bookings": 1,
+        "approved": 0,
+        "quantity": 7761
+      },
+      {
+        "_id": "2026-10-18",
+        "bookings": 3,
+        "approved": 0,
+        "quantity": 13600
+      },
+      {
+        "_id": "2026-10-19",
+        "bookings": 1,
+        "approved": 0,
+        "quantity": 225
+      },
+      {
+        "_id": "2026-10-20",
+        "bookings": 3,
+        "approved": 0,
+        "quantity": 8948
+      },
+      {
+        "_id": "2026-10-21",
+        "bookings": 1,
+        "approved": 1,
+        "quantity": 6557
+      },
+      {
+        "_id": "2026-10-24",
+        "bookings": 8,
+        "approved": 4,
+        "quantity": 4848
+      }
+    ],
+    "topCommodities": [
+      {
+        "_id": "Iron Ore",
+        "count": 1,
+        "totalQuantity": 6557
+      },
+      {
+        "_id": "Cement",
+        "count": 2,
+        "totalQuantity": 5506
+      },
+      {
+        "_id": "Coal",
+        "count": 7,
+        "totalQuantity": 4348
+      },
+      {
+        "_id": "Petroleum",
+        "count": 1,
+        "totalQuantity": 2123
+      },
+      {
+        "_id": "Containers",
+        "count": 1,
+        "totalQuantity": 1819
+      }
+    ],
+    "govData": {
+      "freightStats": {
+        "records": [],
+        "source": "Historical freight statistics unavailable: no published dataset in this database"
+      },
+      "delayStats": {
+        "records": [],
+        "source": "Delay statistics unavailable: no verified data.gov.in resource is registered"
+      }
+    },
+    "dataSource": "MongoDB (bookings, wagons, routes, alerts)",
+    "generatedAt": "2026-10-26T13:59:40.364Z"
+  },
+  "timestamp": "2026-10-26T13:59:40.364Z"
+}

@@ -1,0 +1,19 @@
+{
+  "description": "POST /api/auth/login — success response",
+  "status": 200,
+  "shape": {
+    "success": "boolean",
+    "message": "string",
+    "timestamp": "string",
+    "data": {
+      "accessToken": "string",
+      "refreshToken": "string",
+      "user": {
+        "id": "string",
+        "name": "string",
+        "email": "string",
+        "role": "string"
+      }
+    }
+  }
+}

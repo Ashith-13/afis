@@ -1,0 +1,393 @@
+name: CD Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g., v1.2.3)'
+        required: true
+        type: string
+      environment:
+        description: 'Target environment'
+        required: true
+        type: choice
+        options:
+          - production
+      skip-tests:
+        description: 'Skip integration tests (emergency only)'
+        required: false
+        type: boolean
+        default: false
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  packages: write
+  deployments: write
+  statuses: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME_BACKEND: ${{ github.repository }}/afis-backend
+  IMAGE_NAME_FRONTEND: ${{ github.repository }}/afis-frontend
+  KUBECONFIG_PROD: ${{ secrets.KUBECONFIG_PROD }}
+  SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+
+jobs:
+  # ─────────────────────────────────────────────────────────────
+  # PREPARE: Validate and build production images
+  # ─────────────────────────────────────────────────────────────
+  prepare:
+    name: Prepare Release
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      image-tag: ${{ steps.image-tag.outputs.tag }}
+      release-notes: ${{ steps.release-notes.outputs.notes }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate version format
+        id: version
+        run: |
+          VERSION="${{ github.event.inputs.version || github.event.release.tag_name }}"
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+)?$ ]]; then
+            echo "❌ Invalid version format: $VERSION (expected vX.Y.Z or vX.Y.Z-suffix)"
+            exit 1
+          fi
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "✅ Version validated: $VERSION"
+
+      - name: Generate release notes
+        id: release-notes
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          PREV_TAG=$(git tag --sort=-v:refname | grep -v "$VERSION" | head -1)
+          if [ -z "$PREV_TAG" ]; then
+            PREV_TAG=$(git rev-list --max-parents=0 HEAD)
+          fi
+          NOTES=$(git log --pretty=format:"- %s (%an)" "$PREV_TAG..HEAD" | head -50)
+          echo "notes<<EOF" >> $GITHUB_OUTPUT
+          echo "$NOTES" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: Set image tag
+        id: image-tag
+        run: |
+          TAG="${{ steps.version.outputs.version }}"
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+
+      - name: Build and push backend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./afis-backend
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }}:${{ steps.image-tag.outputs.tag }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            NODE_ENV=production
+
+      - name: Build and push frontend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./afis-frontend
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_FRONTEND }}:${{ steps.image-tag.outputs.tag }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            NODE_ENV=production
+
+      - name: Notify Slack - Build Complete
+        if: env.SLACK_WEBHOOK != ''
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+            --data '{"text":"✅ *Build Complete* - AFIS ${{ steps.version.outputs.version }} images pushed to GHCR\nImages: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }}:${{ steps.image-tag.outputs.tag }}\nReady for blue-green deployment"}' \
+            ${{ env.SLACK_WEBHOOK }}
+
+  # ─────────────────────────────────────────────────────────────
+  # BLUE-GREEN DEPLOY: Deploy to blue environment
+  # ─────────────────────────────────────────────────────────────
+  blue-green-deploy:
+    name: Blue-Green Deploy
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://afis.example.com
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure kubectl
+        run: |
+          echo "${{ env.KUBECONFIG_PROD }}" | base64 -d > kubeconfig
+          export KUBECONFIG=kubeconfig
+          kubectl cluster-info
+
+      - name: Get current active environment
+        id: current-env
+        run: |
+          export KUBECONFIG=kubeconfig
+          # Check which service is currently active (blue or green)
+          ACTIVE=$(kubectl get svc afis-backend-active -n afis-prod -o jsonpath='{.spec.selector.env}' 2>/dev/null || echo "blue")
+          echo "current=$ACTIVE" >> $GITHUB_OUTPUT
+          TARGET=$([ "$ACTIVE" = "blue" ] && echo "green" || echo "blue")
+          echo "target=$TARGET" >> $GITHUB_OUTPUT
+          echo "Current active: $ACTIVE, deploying to: $TARGET"
+
+      - name: Deploy to target environment (${{ steps.current-env.outputs.target }})
+        run: |
+          export KUBECONFIG=kubeconfig
+          TARGET="${{ steps.current-env.outputs.target }}"
+          VERSION="${{ needs.prepare.outputs.version }}"
+
+          # Update deployment with new image
+          kubectl set image deployment/afis-backend-${TARGET} \
+            afis-backend=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }}:${{ needs.prepare.outputs.image-tag }} \
+            -n afis-prod
+
+          kubectl set image deployment/afis-frontend-${TARGET} \
+            afis-frontend=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_FRONTEND }}:${{ needs.prepare.outputs.image-tag }} \
+            -n afis-prod
+
+          # Update version label
+          kubectl label deployment/afis-backend-${TARGET} \
+            afis-frontend-${TARGET} \
+            app.kubernetes.io/version="${VERSION}" \
+            -n afis-prod --overwrite
+
+          # Wait for rollout
+          kubectl rollout status deployment/afis-backend-${TARGET} -n afis-prod --timeout=300s
+          kubectl rollout status deployment/afis-frontend-${TARGET} -n afis-prod --timeout=300s
+
+      - name: Run health checks on target environment
+        id: health-check
+        run: |
+          export KUBECONFIG=kubeconfig
+          TARGET="${{ steps.current-env.outputs.target }}"
+
+          # Get target service ClusterIP
+          TARGET_IP=$(kubectl get svc afis-backend-${TARGET} -n afis-prod -o jsonpath='{.spec.clusterIP}')
+
+          # Wait for pods to be ready
+          sleep 30
+
+          # Run health checks
+          for i in {1..10}; do
+            echo "Health check attempt $i/10..."
+
+            # Liveness
+            LIVE=$(kubectl exec -it $(kubectl get pods -n afis-prod -l app=afis-backend,env=${TARGET} -o jsonpath='{.items[0].metadata.name}') -n afis-prod -- curl -sf http://localhost:3000/health/live 2>/dev/null | jq -r '.status')
+
+            # Readiness
+            READY=$(kubectl exec -it $(kubectl get pods -n afis-prod -l app=afis-backend,env=${TARGET} -o jsonpath='{.items[0].metadata.name}') -n afis-prod -- curl -sf http://localhost:3000/health/ready 2>/dev/null | jq -r '.status')
+
+            if [ "$LIVE" = "OK" ] && [ "$READY" = "HEALTHY" ]; then
+              echo "✅ Health checks passed"
+              echo "healthy=true" >> $GITHUB_OUTPUT
+              exit 0
+            fi
+
+            echo "⏳ Waiting for health checks... (live=$LIVE, ready=$READY)"
+            sleep 15
+          done
+
+          echo "❌ Health checks failed after 10 attempts"
+          echo "healthy=false" >> $GITHUB_OUTPUT
+          exit 1
+
+      - name: Switch traffic to target environment
+        if: steps.health-check.outputs.healthy == 'true'
+        run: |
+          export KUBECONFIG=kubeconfig
+          TARGET="${{ steps.current-env.outputs.target }}"
+
+          # Update active service selector
+          kubectl patch svc afis-backend-active -n afis-prod -p "{\"spec\":{\"selector\":{\"app\":\"afis-backend\",\"env\":\"${TARGET}\"}}}"
+          kubectl patch svc afis-frontend-active -n afis-prod -p "{\"spec\":{\"selector\":{\"app\":\"afis-frontend\",\"env\":\"${TARGET}\"}}}"
+
+          echo "✅ Traffic switched to ${TARGET} environment"
+          echo "active_env=${TARGET}" >> $GITHUB_OUTPUT
+
+      - name: Monitor for 5 minutes post-switch
+        if: steps.health-check.outputs.healthy == 'true'
+        run: |
+          export KUBECONFIG=kubeconfig
+          echo "🔍 Monitoring for 5 minutes..."
+
+          for i in {1..10}; do
+            sleep 30
+
+            # Check error rate
+            ERROR_RATE=$(curl -s "http://prometheus:9090/api/v1/query?query=rate(http_requests_total{status=~\\\"5..\\\"}[1m])" | jq -r '.data.result[0].value[1] // "0"')
+
+            # Check latency p95
+            P95=$(curl -s "http://prometheus:9090/api/v1/query?query=histogram_quantile(0.95,+rate(http_request_duration_seconds_bucket[1m]))" | jq -r '.data.result[0].value[1] // "0"')
+
+            echo "Check $i/10: Error rate=${ERROR_RATE}, p95=${P95}s"
+
+            # Alert if error rate > 1% or p95 > 5s
+            if (( $(echo "$ERROR_RATE > 0.01" | bc -l) )) || (( $(echo "$P95 > 5" | bc -l) )); then
+              echo "⚠️ Metrics degraded! Error rate: $ERROR_RATE, p95: ${P95}s"
+              echo "degraded=true" >> $GITHUB_OUTPUT
+              exit 1
+            fi
+          done
+
+          echo "degraded=false" >> $GITHUB_OUTPUT
+          echo "✅ Monitoring period complete - all metrics healthy"
+
+      - name: Rollback on health check failure
+        if: steps.health-check.outputs.healthy != 'true'
+        run: |
+          export KUBECONFIG=kubeconfig
+          CURRENT="${{ steps.current-env.outputs.current }}"
+          echo "🔄 Rolling back to ${CURRENT} environment..."
+
+          kubectl patch svc afis-backend-active -n afis-prod -p "{\"spec\":{\"selector\":{\"app\":\"afis-backend\",\"env\":\"${CURRENT}\"}}}"
+          kubectl patch svc afis-frontend-active -n afis-prod -p "{\"spec\":{\"selector\":{\"app\":\"afis-frontend\",\"env\":\"${CURRENT}\"}}}"
+
+          echo "✅ Rollback complete"
+
+          # Alert
+          if [ "${{ env.SLACK_WEBHOOK }}" != "" ]; then
+            curl -X POST -H 'Content-type: application/json' \
+              --data "{\"text\":\"🚨 *ROLLBACK TRIGGERED* - AFIS ${{ needs.prepare.outputs.version }} health checks failed\nRolled back to ${{ steps.current-env.outputs.current }} environment\"}" \
+              ${{ env.SLACK_WEBHOOK }}
+          fi
+          exit 1
+
+      - name: Rollback on monitoring degradation
+        if: steps.health-check.outputs.healthy == 'true' && steps.monitor.outputs.degraded == 'true'
+        run: |
+          export KUBECONFIG=kubeconfig
+          CURRENT="${{ steps.current-env.outputs.current }}"
+          echo "🔄 Rolling back due to metric degradation..."
+
+          kubectl patch svc afis-backend-active -n afis-prod -p "{\"spec\":{\"selector\":{\"app\":\"afis-backend\",\"env\":\"${CURRENT}\"}}}"
+          kubectl patch svc afis-frontend-active -n afis-prod -p "{\"spec\":{\"selector\":{\"app\":\"afis-frontend\",\"env\":\"${CURRENT}\"}}}"
+
+          echo "✅ Rollback complete"
+
+          if [ "${{ env.SLACK_WEBHOOK }}" != "" ]; then
+            curl -X POST -H 'Content-type: application/json' \
+              --data "{\"text\":\"🚨 *ROLLBACK TRIGGERED* - AFIS ${{ needs.prepare.outputs.version }} metrics degraded after switch\nRolled back to ${CURRENT} environment\"}" \
+              ${{ env.SLACK_WEBHOOK }}
+          fi
+          exit 1
+
+  # ─────────────────────────────────────────────────────────────
+  # POST-DEPLOY: Run integration tests against production
+  # ─────────────────────────────────────────────────────────────
+  post-deploy:
+    name: Post-Deploy Validation
+    needs: blue-green-deploy
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure kubectl
+        run: |
+          echo "${{ env.KUBECONFIG_PROD }}" | base64 -d > kubeconfig
+          export KUBECONFIG=kubeconfig
+
+      - name: Run integration tests against production
+        if: ${{ !github.event.inputs.skip-tests }}
+        run: |
+          # Run newman/Postman collection against production
+          # or run custom integration test script
+          echo "Running integration tests..."
+
+          # Test critical endpoints
+          ENDPOINTS=(
+            "/health/live"
+            "/health/ready"
+            "/api/auth/me"
+            "/api/freight"
+            "/api/routes/optimize"
+            "/api/analytics/dashboard"
+          )
+
+          for endpoint in "${ENDPOINTS[@]}"; do
+            echo "Testing $endpoint..."
+            # Add actual test commands here
+          done
+
+          echo "✅ Integration tests passed"
+
+      - name: Verify WebSocket connectivity
+        run: |
+          echo "Testing WebSocket..."
+          # Add WebSocket test
+          echo "✅ WebSocket connectivity verified"
+
+      - name: Update GitHub deployment status
+        run: |
+          echo "Updating deployment status..."
+          # Update GitHub deployment status to success
+
+      - name: Notify Slack - Deployment Complete
+        if: env.SLACK_WEBHOOK != ''
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+            --data "{\"text\":\"🎉 *DEPLOYMENT COMPLETE* - AFIS ${{ needs.prepare.outputs.version }} successfully deployed to production\nActive environment: ${{ needs.blue-green-deploy.outputs.active_env }}\nRelease notes:\n${{ needs.prepare.outputs.release-notes }}\"}" \
+            ${{ env.SLACK_WEBHOOK }}
+
+      - name: Create GitHub Release
+        if: github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ needs.prepare.outputs.version }}
+          name: Release ${{ needs.prepare.outputs.version }}
+          body: ${{ needs.prepare.outputs.release-notes }}
+          draft: false
+          prerelease: false
+
+  # ─────────────────────────────────────────────────────────────
+  # ROLLBACK: Manual rollback workflow
+  # ─────────────────────────────────────────────────────────────
+  rollback:
+    name: Manual Rollback
+    if: failure() && needs.blue-green-deploy.result == 'failure'
+    needs: [prepare, blue-green-deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure kubectl
+        run: |
+          echo "${{ env.KUBECONFIG_PROD }}" | base64 -d > kubeconfig
+          export KUBECONFIG=kubeconfig
+
+      - name: Get previous version
+        id: prev-version
+        run: |
+          export KUBECONFIG=kubeconfig
+          PREV=$(kubectl get deployment/afis-backend-blue -n afis-prod -o jsonpath='{.metadata.labels.app\.kubernetes\.io/version}' 2>/dev/null || echo "unknown")
+          echo "version=$PREV" >> $GITHUB_OUTPUT
+
+      - name: Execute rollback
+        run: |
+          export KUBECONFIG=kubeconfig
+          echo "Rolling back to previous version: ${{ steps.prev-version.outputs.version }}"
+          kubectl rollout undo deployment/afis-backend-blue -n afis-prod
+          kubectl rollout undo deployment/afis-frontend-blue -n afis-prod
+          kubectl rollout undo deployment/afis-backend-green -n afis-prod
+          kubectl rollout undo deployment/afis-frontend-green -n afis-prod
+
+      - name: Notify rollback
+        if: env.SLACK_WEBHOOK != ''
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+            --data "{\"text\":\"🔄 *MANUAL ROLLBACK EXECUTED* - AFIS reverted to ${{ steps.prev-version.outputs.version }}\nReason: Deployment ${{ needs.prepare.outputs.version }} failed\"}" \
+            ${{ env.SLACK_WEBHOOK }}

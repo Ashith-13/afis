@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 750" width="100%" height="100%" style="background:#ffffff; font-family:Times New Roman, serif;">
+<defs>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+    <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.15"/>
+  </filter>
+</defs>
+<rect width="800" height="750" fill="#fcfcfd" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="400.0" y="35" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Figure 1. Authoritative Indian Railways Trunk Network Topology (23 Hubs, 33 Corridors)</text>
+<text x="400.0" y="52" text-anchor="middle" font-size="11" fill="#64748b">Verified physical rail corridors derived from OpenStreetMap rail geometry</text>
+<line x1="127.2" y1="402.7" x2="125.5" y2="339.9" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="125.5" y1="339.9" x2="116.2" y2="284.3" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="116.2" y1="284.3" x2="231.3" y2="167.6" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="231.3" y1="167.6" x2="282.2" y2="116.6" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="282.2" y1="116.6" x2="310.8" y2="159.7" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="310.8" y1="159.7" x2="416.0" y2="169.6" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="416.0" y1="169.6" x2="488.5" y2="215.5" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="488.5" y1="215.5" x2="566.0" y2="207.2" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="566.0" y1="207.2" x2="680.7" y2="297.1" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="680.7" y1="297.1" x2="590.6" y2="366.1" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="590.6" y1="366.1" x2="497.3" y2="444.4" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="497.3" y1="444.4" x2="405.3" y2="479.8" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="405.3" y1="479.8" x2="391.8" y2="582.5" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="391.8" y1="582.5" x2="296.0" y2="585.9" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="296.0" y1="585.9" x2="261.8" y2="606.1" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="296.0" y1="585.9" x2="273.2" y2="644.5" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="391.8" y1="582.5" x2="273.2" y2="644.5" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="127.2" y1="402.7" x2="162.2" y2="419.4" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="162.2" y1="419.4" x2="327.9" y2="453.4" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="327.9" y1="453.4" x2="405.3" y2="479.8" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="127.2" y1="402.7" x2="349.5" y2="340.6" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="349.5" y1="340.6" x2="440.4" y2="337.5" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="440.4" y1="337.5" x2="458.7" y2="312.6" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="458.7" y1="312.6" x2="680.7" y2="297.1" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="282.2" y1="116.6" x2="289.1" y2="277.2" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="289.1" y1="277.2" x2="349.5" y2="340.6" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="349.5" y1="340.6" x2="327.9" y2="453.4" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="231.3" y1="167.6" x2="289.1" y2="277.2" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="310.8" y1="159.7" x2="289.1" y2="277.2" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="116.2" y1="284.3" x2="289.1" y2="277.2" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="162.2" y1="419.4" x2="296.0" y2="585.9" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="440.4" y1="337.5" x2="590.6" y2="366.1" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<line x1="327.9" y1="453.4" x2="497.3" y2="444.4" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round"/>
+<circle cx="282.2" cy="116.6" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="290.2" y="108.6" font-size="10" font-weight="bold" fill="#1e293b" text-anchor="start">Delhi</text>
+<circle cx="310.8" cy="159.7" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="318.8" y="163.7" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Agra</text>
+<circle cx="231.3" cy="167.6" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="239.3" y="159.6" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Jaipur</text>
+<circle cx="416.0" cy="169.6" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="424.0" y="161.6" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Lucknow</text>
+<circle cx="488.5" cy="215.5" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="496.5" y="219.5" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Varanasi</text>
+<circle cx="566.0" cy="207.2" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="574.0" y="211.2" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Patna</text>
+<circle cx="680.7" cy="297.1" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="688.7" y="301.1" font-size="10" font-weight="bold" fill="#1e293b" text-anchor="start">Howrah</text>
+<circle cx="590.6" cy="366.1" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="598.6" y="370.1" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Bhubaneswar</text>
+<circle cx="497.3" cy="444.4" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="505.3" y="448.4" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Vizag</text>
+<circle cx="405.3" cy="479.8" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="413.3" y="483.8" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Vijayawada</text>
+<circle cx="391.8" cy="582.5" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="399.8" y="586.5" font-size="10" font-weight="bold" fill="#1e293b" text-anchor="start">Chennai</text>
+<circle cx="296.0" cy="585.9" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="304.0" y="589.9" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Bengaluru</text>
+<circle cx="261.8" cy="606.1" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="253.8" y="610.1" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="end">Mysuru</text>
+<circle cx="273.2" cy="644.5" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="281.2" y="648.5" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Coimbatore</text>
+<circle cx="327.9" cy="453.4" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="335.9" y="457.4" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Hyderabad</text>
+<circle cx="349.5" cy="340.6" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="357.5" y="344.6" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Nagpur</text>
+<circle cx="440.4" cy="337.5" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="448.4" y="341.5" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Raipur</text>
+<circle cx="458.7" cy="312.6" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="466.7" y="316.6" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Bilaspur</text>
+<circle cx="289.1" cy="277.2" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="297.1" y="281.2" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Bhopal</text>
+<circle cx="162.2" cy="419.4" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="154.2" y="423.4" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="end">Pune</text>
+<circle cx="127.2" cy="402.7" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="119.2" y="406.7" font-size="10" font-weight="bold" fill="#1e293b" text-anchor="end">Mumbai</text>
+<circle cx="125.5" cy="339.9" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="133.5" y="343.9" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="start">Surat</text>
+<circle cx="116.2" cy="284.3" r="4.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="108.2" y="288.3" font-size="10" font-weight="normal" fill="#1e293b" text-anchor="end">Ahmedabad</text>
+<g transform="translate(60, 680)">
+  <rect width="320" height="42" fill="#ffffff" stroke="#cbd5e1" rx="4"/>
+  <circle cx="20" cy="21" r="6" fill="#dc2626"/>
+  <text x="32" y="25" font-size="10" fill="#334155">Golden Quadrilateral Metro Terminus</text>
+  <circle cx="205" cy="21" r="4.5" fill="#1e3a8a"/>
+  <text x="215" y="25" font-size="10" fill="#334155">Major Zonal Hub</text>
+</g>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "description": "POST /api/simulation/run — digital twin simulation result",
+  "status": 200,
+  "shape": {
+    "success": "boolean",
+    "message": "string",
+    "timestamp": "string",
+    "data": {
+      "simulation": "object",
+      "usedRealRoute": "boolean",
+      "usedRealWagons": "boolean",
+      "routeFromDB": "object|null"
+    }
+  }
+}

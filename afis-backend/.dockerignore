@@ -1,0 +1,10 @@
+# afis-backend .dockerignore
+node_modules
+dist
+coverage
+logs
+*.log
+.env
+.env.local
+.git
+.DS_Store

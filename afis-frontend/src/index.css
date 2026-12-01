@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 84% 5%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 84% 5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 84% 5%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 243 75% 59%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+    --radius: 0.75rem;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 5% 96%;
+    --sidebar-accent-foreground: 240 6% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 221 83% 53%;
+  }
+
+  .dark {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+    --card: 217 33% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 217 33% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 222 47% 5%;
+    --secondary: 217 33% 14%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 239 84% 67%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 20% 16%;
+    --input: 217 20% 16%;
+    --ring: 199 89% 48%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --sidebar-background: 222 47% 5%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 222 47% 5%;
+    --sidebar-accent: 217 33% 12%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 20% 16%;
+    --sidebar-ring: 199 89% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden rounded-xl border border-border/50 bg-card/60 backdrop-blur-md;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04), 0 12px 24px -4px rgba(0,0,0,0.08);
+  }
+  .dark .glass-card {
+    @apply border-white/10 bg-card/60;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  .font-mono-data {
+    font-family: 'Geist Mono', 'SF Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-label {
+    @apply text-xs font-semibold tracking-wider uppercase text-muted-foreground;
+  }
+  .kpi-value {
+    @apply text-3xl font-medium font-mono-data;
+  }
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+  }
+  .glow-success {
+    box-shadow: 0 0 20px hsl(var(--success) / 0.2);
+  }
+  .glow-warning {
+    box-shadow: 0 0 20px hsl(var(--warning) / 0.2);
+  }
+  .glow-destructive {
+    box-shadow: 0 0 20px hsl(var(--destructive) / 0.2);
+  }
+  .status-badge {
+    @apply px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide;
+  }
+}
+
+@layer utilities {
+  .animate-train {
+    animation: trainMove 8s linear infinite;
+  }
+  @keyframes trainMove {
+    0% { offset-distance: 0%; }
+    100% { offset-distance: 100%; }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  @keyframes counter-roll {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .animate-counter-roll {
+    animation: counter-roll 0.6s cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+/* ── Geographic wagon map (Wagon Allocation). Scoped to .afis-geo-map so other pages are unaffected. ── */
+.afis-geo-map .leaflet-container {
+  background: hsl(var(--card));
+  font-family: inherit;
+}
+/* Dark display of the OpenStreetMap tiles (a client-side filter; the tiles themselves are unchanged). */
+.afis-geo-map .afis-tiles-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.55);
+}
+.afis-geo-map .leaflet-control-attribution {
+  background: hsl(var(--card) / 0.85);
+  color: hsl(var(--foreground));
+  font-size: 11px;
+}
+.afis-geo-map .leaflet-control-attribution a { color: hsl(var(--primary)); }
+.afis-geo-map .leaflet-bar a {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  border-bottom-color: hsl(var(--border));
+}
+.afis-geo-map .afis-wagon-marker-wrap { background: transparent; border: 0; }
+.afis-geo-map .afis-wagon-marker {
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px hsl(var(--background)), 0 2px 6px rgb(0 0 0 / 0.45);
+}
+.afis-geo-map .afis-wagon-marker span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  border-radius: 9999px;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.afis-geo-map .afis-wagon-marker.is-cluster { outline: 2px dashed hsl(var(--foreground) / 0.6); outline-offset: 2px; }
+.afis-geo-map .afis-map-label {
+  background: hsl(var(--card) / 0.8);
+  border: 0;
+  box-shadow: none;
+  color: hsl(var(--foreground));
+  font-size: 10px;
+  padding: 0 4px;
+}
+.afis-geo-map .afis-map-label::before { display: none; }
+.afis-geo-map .leaflet-tooltip { background: hsl(var(--card)); color: hsl(var(--foreground)); border-color: hsl(var(--border)); }
+.afis-geo-map .afis-map-popup-wrap .leaflet-popup-content-wrapper,
+.afis-geo-map .afis-map-popup-wrap .leaflet-popup-tip {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+}
+.afis-geo-map .afis-map-popup { font-size: 12px; line-height: 1.4; }
+.afis-geo-map .afis-map-popup-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.afis-geo-map .afis-map-popup-title span { font-weight: 400; color: hsl(var(--muted-foreground)); }
+.afis-geo-map .afis-map-popup table { width: 100%; margin: 4px 0; }
+.afis-geo-map .afis-map-popup td { padding: 1px 0; }
+.afis-geo-map .afis-map-popup td:last-child { text-align: right; font-family: ui-monospace, monospace; }
+.afis-geo-map .afis-map-popup tr.is-hidden { opacity: 0.45; }
+.afis-geo-map .afis-map-popup tr.total td { border-top: 1px solid hsl(var(--border)); padding-top: 3px; font-weight: 600; }
+.afis-geo-map .afis-map-popup i { display: inline-block; width: 8px; height: 8px; border-radius: 9999px; margin-right: 6px; }
+.afis-geo-map .afis-map-popup p { margin: 4px 0 0; }
+.afis-geo-map .afis-map-popup .muted { color: hsl(var(--muted-foreground)); font-size: 11px; }
+.afis-geo-map .afis-map-popup a { color: hsl(var(--primary)); }
+.afis-geo-map .afis-point-marker {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0b1220;
+  font: 700 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: 0 0 0 2px hsl(var(--background)), 0 2px 6px rgb(0 0 0 / 0.45);
+}

@@ -1,0 +1,662 @@
+{
+  "benchmarkTimestamp": "2026-10-19T11:59:20.908Z",
+  "hardware": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "nodeVersion": "v25.9.0"
+  },
+  "networkTopology": {
+    "stationCount": 23,
+    "stations": [
+      "Mumbai",
+      "Surat",
+      "Ahmedabad",
+      "Pune",
+      "Delhi",
+      "Agra",
+      "Jaipur",
+      "Bhopal",
+      "Nagpur",
+      "Raipur",
+      "Bilaspur",
+      "Hyderabad",
+      "Vijayawada",
+      "Vizag",
+      "Bhubaneswar",
+      "Chennai",
+      "Bengaluru",
+      "Mysuru",
+      "Coimbatore",
+      "Lucknow",
+      "Varanasi",
+      "Patna",
+      "Howrah"
+    ],
+    "corridorCount": 33,
+    "directedEdgeCount": 66,
+    "odPairsCount": 506
+  },
+  "performanceMetrics": {
+    "dijkstra": {
+      "totalEvaluations": 5060,
+      "statsMs": {
+        "mean": 0.009365793083004179,
+        "median": 0.008874999999989086,
+        "std": 0.018646928698109973,
+        "min": 0.004833000000019183,
+        "max": 1.196916999999985,
+        "p95": 0.012542000000053122
+      },
+      "statsUs": {
+        "mean": 9.37,
+        "median": 8.87,
+        "std": 18.65,
+        "p95": 12.54,
+        "min": 4.83,
+        "max": 1196.92
+      }
+    },
+    "yenKShortestPaths": {
+      "k": 3,
+      "totalEvaluations": 1518,
+      "statsMs": {
+        "mean": 0.11354592424242393,
+        "median": 0.10814550000000622,
+        "std": 0.05891181234714534,
+        "min": 0.01229200000000219,
+        "max": 1.3891249999999786,
+        "p95": 0.1873340000000212
+      },
+      "statsUs": {
+        "mean": 113.55,
+        "median": 108.15,
+        "std": 58.91,
+        "p95": 187.33
+      },
+      "alternativesCoverage": {
+        "k1": 506,
+        "k2": 504,
+        "k3": 504
+      },
+      "meanK2DetourRatio": 1.7655,
+      "meanK3DetourRatio": 2.1684
+    },
+    "weatherScenarios": [
+      {
+        "scenario": "Baseline_Clear",
+        "weatherPenalty": 0,
+        "meanLatencyMs": 0.0093,
+        "p95LatencyMs": 0.0125,
+        "meanTransitTimeHours": 51.82,
+        "totalTransitTimeHours": 26222.8
+      },
+      {
+        "scenario": "Moderate_Alert",
+        "weatherPenalty": 0.25,
+        "meanLatencyMs": 0.0197,
+        "p95LatencyMs": 0.0355,
+        "meanTransitTimeHours": 64.78,
+        "totalTransitTimeHours": 32778.7
+      },
+      {
+        "scenario": "Severe_Monsoon",
+        "weatherPenalty": 0.5,
+        "meanLatencyMs": 0.0178,
+        "p95LatencyMs": 0.0212,
+        "meanTransitTimeHours": 77.74,
+        "totalTransitTimeHours": 39334.6
+      }
+    ],
+    "localizedDetourCase": {
+      "corridor": "Mumbai -> Delhi",
+      "unobstructedPath": [
+        "Mumbai",
+        "Surat",
+        "Ahmedabad",
+        "Jaipur",
+        "Delhi"
+      ],
+      "unobstructedDistanceKm": 1464,
+      "disruptedPath": [
+        "Mumbai",
+        "Pune",
+        "Nagpur",
+        "Bhopal",
+        "Agra",
+        "Delhi"
+      ],
+      "disruptedDistanceKm": 1879,
+      "pathChanged": true,
+      "detourExtraKm": 415
+    }
+  },
+  "sampleODPairs": [
+    {
+      "source": "Mumbai",
+      "destination": "Surat",
+      "found": true,
+      "totalDistanceKm": 263,
+      "totalTimeMinutes": 631,
+      "stopsCount": 2,
+      "path": [
+        "Mumbai",
+        "Surat"
+      ],
+      "latencyMs": 0.008915999999999258
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Ahmedabad",
+      "found": true,
+      "totalDistanceKm": 528,
+      "totalTimeMinutes": 1267,
+      "stopsCount": 3,
+      "path": [
+        "Mumbai",
+        "Surat",
+        "Ahmedabad"
+      ],
+      "latencyMs": 0.008125000000006821
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Pune",
+      "found": true,
+      "totalDistanceKm": 192,
+      "totalTimeMinutes": 461,
+      "stopsCount": 2,
+      "path": [
+        "Mumbai",
+        "Pune"
+      ],
+      "latencyMs": 0.005916000000013355
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Delhi",
+      "found": true,
+      "totalDistanceKm": 1464,
+      "totalTimeMinutes": 3514,
+      "stopsCount": 5,
+      "path": [
+        "Mumbai",
+        "Surat",
+        "Ahmedabad",
+        "Jaipur",
+        "Delhi"
+      ],
+      "latencyMs": 0.014834000000007563
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Agra",
+      "found": true,
+      "totalDistanceKm": 1387,
+      "totalTimeMinutes": 3329,
+      "stopsCount": 5,
+      "path": [
+        "Mumbai",
+        "Surat",
+        "Ahmedabad",
+        "Jaipur",
+        "Agra"
+      ],
+      "latencyMs": 0.012249999999994543
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Jaipur",
+      "found": true,
+      "totalDistanceKm": 1155,
+      "totalTimeMinutes": 2772,
+      "stopsCount": 4,
+      "path": [
+        "Mumbai",
+        "Surat",
+        "Ahmedabad",
+        "Jaipur"
+      ],
+      "latencyMs": 0.009375000000034106
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Bhopal",
+      "found": true,
+      "totalDistanceKm": 1160,
+      "totalTimeMinutes": 2784,
+      "stopsCount": 4,
+      "path": [
+        "Mumbai",
+        "Surat",
+        "Ahmedabad",
+        "Bhopal"
+      ],
+      "latencyMs": 0.009457999999995081
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Nagpur",
+      "found": true,
+      "totalDistanceKm": 837,
+      "totalTimeMinutes": 2009,
+      "stopsCount": 3,
+      "path": [
+        "Mumbai",
+        "Pune",
+        "Nagpur"
+      ],
+      "latencyMs": 0.007791999999994914
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Raipur",
+      "found": true,
+      "totalDistanceKm": 1127,
+      "totalTimeMinutes": 2705,
+      "stopsCount": 4,
+      "path": [
+        "Mumbai",
+        "Pune",
+        "Nagpur",
+        "Raipur"
+      ],
+      "latencyMs": 0.008833000000038282
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Bilaspur",
+      "found": true,
+      "totalDistanceKm": 1238,
+      "totalTimeMinutes": 2971,
+      "stopsCount": 5,
+      "path": [
+        "Mumbai",
+        "Pune",
+        "Nagpur",
+        "Raipur",
+        "Bilaspur"
+      ],
+      "latencyMs": 0.009915999999975611
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Hyderabad",
+      "found": true,
+      "totalDistanceKm": 711,
+      "totalTimeMinutes": 1706,
+      "stopsCount": 3,
+      "path": [
+        "Mumbai",
+        "Pune",
+        "Hyderabad"
+      ],
+      "latencyMs": 0.00695899999999483
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Vijayawada",
+      "found": true,
+      "totalDistanceKm": 986,
+      "totalTimeMinutes": 2366,
+      "stopsCount": 4,
+      "path": [
+        "Mumbai",
+        "Pune",
+        "Hyderabad",
+        "Vijayawada"
+      ],
+      "latencyMs": 0.007875000000012733
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Vizag",
+      "found": true,
+      "totalDistanceKm": 1345,
+      "totalTimeMinutes": 3228,
+      "stopsCount": 5,
+      "path": [
+        "Mumbai",
+        "Pune",
+        "Hyderabad",
+        "Vijayawada",
+        "Vizag"
+      ],
+      "latencyMs": 0.010500000000035925
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Bhubaneswar",
+      "found": true,
+      "totalDistanceKm": 1788,
+      "totalTimeMinutes": 4291,
+      "stopsCount": 6,
+      "path": [
+        "Mumbai",
+        "Pune",
+        "Hyderabad",
+        "Vijayawada",
+        "Vizag",
+        "Bhubaneswar"
+      ],
+      "latencyMs": 0.013292000000035387
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Chennai",
+      "found": true,
+      "totalDistanceKm": 1418,
+      "totalTimeMinutes": 3403,
+      "stopsCount": 5,
+      "path": [
+        "Mumbai",
+        "Pune",
+        "Hyderabad",
+        "Vijayawada",
+        "Chennai"
+      ],
+      "latencyMs": 0.011124999999992724
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Bengaluru",
+      "found": true,
+      "totalDistanceKm": 1285,
+      "totalTimeMinutes": 3084,
+      "stopsCount": 4,
+      "path": [
+        "Mumbai",
+        "Pune",
+        "Hyderabad",
+        "Bengaluru"
+      ],
+      "latencyMs": 0.010041000000001077
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Mysuru",
+      "found": true,
+      "totalDistanceKm": 1423,
+      "totalTimeMinutes": 3415,
+      "stopsCount": 5,
+      "path": [
+        "Mumbai",
+        "Pune",
+        "Hyderabad",
+        "Bengaluru",
+        "Mysuru"
+      ],
+      "latencyMs": 0.011750000000006366
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Coimbatore",
+      "found": true,
+      "totalDistanceKm": 1646,
+      "totalTimeMinutes": 3950,
+      "stopsCount": 5,
+      "path": [
+        "Mumbai",
+        "Pune",
+        "Hyderabad",
+        "Bengaluru",
+        "Coimbatore"
+      ],
+      "latencyMs": 0.012875000000008185
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Lucknow",
+      "found": true,
+      "totalDistanceKm": 1660,
+      "totalTimeMinutes": 3984,
+      "stopsCount": 5,
+      "path": [
+        "Mumbai",
+        "Surat",
+        "Ahmedabad",
+        "Bhopal",
+        "Lucknow"
+      ],
+      "latencyMs": 0.012541999999996278
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Varanasi",
+      "found": true,
+      "totalDistanceKm": 1946,
+      "totalTimeMinutes": 4670,
+      "stopsCount": 6,
+      "path": [
+        "Mumbai",
+        "Surat",
+        "Ahmedabad",
+        "Bhopal",
+        "Lucknow",
+        "Varanasi"
+      ],
+      "latencyMs": 0.012665999999967426
+    }
+  ],
+  "sampleYenPairs": [
+    {
+      "source": "Mumbai",
+      "destination": "Surat",
+      "returnedK": 3,
+      "k1DistanceKm": 263,
+      "k2DistanceKm": 2072,
+      "k3DistanceKm": 2435,
+      "k2DetourRatio": 7.878,
+      "k3DetourRatio": 9.259,
+      "latencyMs": 1.0896250000000123
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Ahmedabad",
+      "returnedK": 3,
+      "k1DistanceKm": 528,
+      "k2DistanceKm": 1807,
+      "k3DistanceKm": 2170,
+      "k2DetourRatio": 3.422,
+      "k3DetourRatio": 4.11,
+      "latencyMs": 0.15141599999998334
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Pune",
+      "returnedK": 3,
+      "k1DistanceKm": 192,
+      "k2DistanceKm": 2143,
+      "k3DistanceKm": 2506,
+      "k2DetourRatio": 11.161,
+      "k3DetourRatio": 13.052,
+      "latencyMs": 0.1500000000000341
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Delhi",
+      "returnedK": 3,
+      "k1DistanceKm": 1464,
+      "k2DistanceKm": 1582,
+      "k3DistanceKm": 1864,
+      "k2DetourRatio": 1.081,
+      "k3DetourRatio": 1.273,
+      "latencyMs": 0.1667089999999689
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Agra",
+      "returnedK": 3,
+      "k1DistanceKm": 1387,
+      "k2DistanceKm": 1659,
+      "k3DistanceKm": 1669,
+      "k2DetourRatio": 1.196,
+      "k3DetourRatio": 1.203,
+      "latencyMs": 0.15733399999999165
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Jaipur",
+      "returnedK": 3,
+      "k1DistanceKm": 1155,
+      "k2DistanceKm": 1901,
+      "k3DistanceKm": 1916,
+      "k2DetourRatio": 1.646,
+      "k3DetourRatio": 1.659,
+      "latencyMs": 0.12833399999999529
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Bhopal",
+      "returnedK": 3,
+      "k1DistanceKm": 1160,
+      "k2DistanceKm": 1175,
+      "k3DistanceKm": 1538,
+      "k2DetourRatio": 1.013,
+      "k3DetourRatio": 1.326,
+      "latencyMs": 0.0917919999999981
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Nagpur",
+      "returnedK": 3,
+      "k1DistanceKm": 837,
+      "k2DistanceKm": 1200,
+      "k3DistanceKm": 1498,
+      "k2DetourRatio": 1.434,
+      "k3DetourRatio": 1.79,
+      "latencyMs": 0.23266699999999219
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Raipur",
+      "returnedK": 3,
+      "k1DistanceKm": 1127,
+      "k2DistanceKm": 1490,
+      "k3DistanceKm": 1788,
+      "k2DetourRatio": 1.322,
+      "k3DetourRatio": 1.587,
+      "latencyMs": 0.14237500000001546
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Bilaspur",
+      "returnedK": 3,
+      "k1DistanceKm": 1238,
+      "k2DistanceKm": 1601,
+      "k3DistanceKm": 1899,
+      "k2DetourRatio": 1.293,
+      "k3DetourRatio": 1.534,
+      "latencyMs": 0.14233300000000781
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Hyderabad",
+      "returnedK": 3,
+      "k1DistanceKm": 711,
+      "k2DistanceKm": 1326,
+      "k3DistanceKm": 1987,
+      "k2DetourRatio": 1.865,
+      "k3DetourRatio": 2.795,
+      "latencyMs": 0.07425000000000637
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Vijayawada",
+      "returnedK": 3,
+      "k1DistanceKm": 986,
+      "k2DistanceKm": 1601,
+      "k3DistanceKm": 2063,
+      "k2DetourRatio": 1.624,
+      "k3DetourRatio": 2.092,
+      "latencyMs": 0.10645799999997507
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Vizag",
+      "returnedK": 3,
+      "k1DistanceKm": 1345,
+      "k2DistanceKm": 1960,
+      "k3DistanceKm": 2422,
+      "k2DetourRatio": 1.457,
+      "k3DetourRatio": 1.801,
+      "latencyMs": 0.1604159999999979
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Bhubaneswar",
+      "returnedK": 3,
+      "k1DistanceKm": 1788,
+      "k2DistanceKm": 2394,
+      "k3DistanceKm": 2403,
+      "k2DetourRatio": 1.339,
+      "k3DetourRatio": 1.344,
+      "latencyMs": 0.20320799999996098
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Chennai",
+      "returnedK": 3,
+      "k1DistanceKm": 1418,
+      "k2DistanceKm": 1631,
+      "k3DistanceKm": 2033,
+      "k2DetourRatio": 1.15,
+      "k3DetourRatio": 1.434,
+      "latencyMs": 0.1360000000000241
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Bengaluru",
+      "returnedK": 3,
+      "k1DistanceKm": 1285,
+      "k2DistanceKm": 1764,
+      "k3DistanceKm": 1900,
+      "k2DetourRatio": 1.373,
+      "k3DetourRatio": 1.479,
+      "latencyMs": 0.12991700000003448
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Mysuru",
+      "returnedK": 3,
+      "k1DistanceKm": 1423,
+      "k2DistanceKm": 1902,
+      "k3DistanceKm": 2038,
+      "k2DetourRatio": 1.337,
+      "k3DetourRatio": 1.432,
+      "latencyMs": 0.17779100000001336
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Coimbatore",
+      "returnedK": 3,
+      "k1DistanceKm": 1646,
+      "k2DistanceKm": 1915,
+      "k3DistanceKm": 2125,
+      "k2DetourRatio": 1.163,
+      "k3DetourRatio": 1.291,
+      "latencyMs": 0.1630829999999719
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Lucknow",
+      "returnedK": 3,
+      "k1DistanceKm": 1660,
+      "k2DistanceKm": 1675,
+      "k3DistanceKm": 1757,
+      "k2DetourRatio": 1.009,
+      "k3DetourRatio": 1.058,
+      "latencyMs": 0.127207999999996
+    },
+    {
+      "source": "Mumbai",
+      "destination": "Varanasi",
+      "returnedK": 3,
+      "k1DistanceKm": 1946,
+      "k2DistanceKm": 1961,
+      "k3DistanceKm": 2043,
+      "k2DetourRatio": 1.008,
+      "k3DetourRatio": 1.05,
+      "latencyMs": 0.16100000000000136
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="100%" height="100%" style="background:#ffffff; font-family:Times New Roman, serif;">
+<rect width="720" height="420" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="360.0" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Figure 5. Demand Forecasting MAPE Comparison (Horizon h = 1 Month)</text>
+<text x="360.0" y="48" text-anchor="middle" font-size="10.5" fill="#64748b">Rolling-origin walk-forward evaluation across 5 Indian Railways commodity categories</text>
+<rect x="70" y="80" width="600" height="260" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="70" y1="340.0" x2="670" y2="340.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="62" y="344.0" font-size="10" text-anchor="end" fill="#64748b">0%</text>
+<line x1="70" y1="302.9" x2="670" y2="302.9" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="62" y="306.9" font-size="10" text-anchor="end" fill="#64748b">2%</text>
+<line x1="70" y1="265.7" x2="670" y2="265.7" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="62" y="269.7" font-size="10" text-anchor="end" fill="#64748b">4%</text>
+<line x1="70" y1="228.6" x2="670" y2="228.6" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="62" y="232.6" font-size="10" text-anchor="end" fill="#64748b">6%</text>
+<line x1="70" y1="191.4" x2="670" y2="191.4" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="62" y="195.4" font-size="10" text-anchor="end" fill="#64748b">8%</text>
+<line x1="70" y1="154.3" x2="670" y2="154.3" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="62" y="158.3" font-size="10" text-anchor="end" fill="#64748b">10%</text>
+<line x1="70" y1="117.1" x2="670" y2="117.1" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="62" y="121.1" font-size="10" text-anchor="end" fill="#64748b">12%</text>
+<line x1="70" y1="80.0" x2="670" y2="80.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="62" y="84.0" font-size="10" text-anchor="end" fill="#64748b">14%</text>
+<text x="25" y="210.0" font-size="11" font-weight="bold" fill="#334155" transform="rotate(-90 25 210.0)" text-anchor="middle">Backtest MAPE (%)</text>
+<rect x="98.0" y="215.2" width="20" height="124.8" fill="#64748b" rx="2"/>
+<text x="108.0" y="211.2" font-size="8" text-anchor="middle" fill="#334155">6.7%</text>
+<rect x="120.0" y="329.8" width="20" height="10.2" fill="#3b82f6" rx="2"/>
+<text x="130.0" y="325.8" font-size="8" font-weight="bold" text-anchor="middle" fill="#1d4ed8">0.6%</text>
+<rect x="142.0" y="333.5" width="20" height="6.5" fill="#8b5cf6" rx="2"/>
+<text x="152.0" y="329.5" font-size="8" font-weight="bold" text-anchor="middle" fill="#6d28d9">0.3%</text>
+<text x="130.0" y="358" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1e293b">Coal</text>
+<rect x="218.0" y="234.7" width="20" height="105.3" fill="#64748b" rx="2"/>
+<text x="228.0" y="230.7" font-size="8" text-anchor="middle" fill="#334155">5.7%</text>
+<rect x="240.0" y="329.6" width="20" height="10.4" fill="#3b82f6" rx="2"/>
+<text x="250.0" y="325.6" font-size="8" font-weight="bold" text-anchor="middle" fill="#1d4ed8">0.6%</text>
+<rect x="262.0" y="329.2" width="20" height="10.8" fill="#8b5cf6" rx="2"/>
+<text x="272.0" y="325.2" font-size="8" font-weight="bold" text-anchor="middle" fill="#6d28d9">0.6%</text>
+<text x="250.0" y="358" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1e293b">Iron Ore</text>
+<rect x="338.0" y="228.6" width="20" height="111.4" fill="#64748b" rx="2"/>
+<text x="348.0" y="224.6" font-size="8" text-anchor="middle" fill="#334155">6.0%</text>
+<rect x="360.0" y="326.8" width="20" height="13.2" fill="#3b82f6" rx="2"/>
+<text x="370.0" y="322.8" font-size="8" font-weight="bold" text-anchor="middle" fill="#1d4ed8">0.7%</text>
+<rect x="382.0" y="325.9" width="20" height="14.1" fill="#8b5cf6" rx="2"/>
+<text x="392.0" y="321.9" font-size="8" font-weight="bold" text-anchor="middle" fill="#6d28d9">0.8%</text>
+<text x="370.0" y="358" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1e293b">Cement</text>
+<rect x="458.0" y="216.3" width="20" height="123.7" fill="#64748b" rx="2"/>
+<text x="468.0" y="212.3" font-size="8" text-anchor="middle" fill="#334155">6.7%</text>
+<rect x="480.0" y="324.8" width="20" height="15.2" fill="#3b82f6" rx="2"/>
+<text x="490.0" y="320.8" font-size="8" font-weight="bold" text-anchor="middle" fill="#1d4ed8">0.8%</text>
+<rect x="502.0" y="327.7" width="20" height="12.3" fill="#8b5cf6" rx="2"/>
+<text x="512.0" y="323.7" font-size="8" font-weight="bold" text-anchor="middle" fill="#6d28d9">0.7%</text>
+<text x="490.0" y="358" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1e293b">Fertilizer</text>
+<rect x="578.0" y="254.4" width="20" height="85.6" fill="#64748b" rx="2"/>
+<text x="588.0" y="250.4" font-size="8" text-anchor="middle" fill="#334155">4.6%</text>
+<rect x="600.0" y="339.4" width="20" height="0.6" fill="#3b82f6" rx="2"/>
+<text x="610.0" y="335.4" font-size="8" font-weight="bold" text-anchor="middle" fill="#1d4ed8">0.0%</text>
+<rect x="622.0" y="340.0" width="20" height="0.0" fill="#8b5cf6" rx="2"/>
+<text x="632.0" y="336.0" font-size="8" font-weight="bold" text-anchor="middle" fill="#6d28d9">0.0%</text>
+<text x="610.0" y="358" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1e293b">POL</text>
+<g transform="translate(440, 95)">
+  <rect width="220" height="66" fill="#ffffff" stroke="#cbd5e1" rx="4"/>
+  <rect x="12" y="10" width="16" height="10" fill="#64748b"/>
+  <text x="34" y="19" font-size="9.5" fill="#1e293b">Seasonal-Naive Baseline</text>
+  <rect x="12" y="27" width="16" height="10" fill="#3b82f6"/>
+  <text x="34" y="36" font-size="9.5" fill="#1e293b">Holt-Winters ETS</text>
+  <rect x="12" y="44" width="16" height="10" fill="#8b5cf6"/>
+  <text x="34" y="53" font-size="9.5" fill="#1e293b">SARIMAX (1,1,0)x(0,1,1)_12</text>
+</g>
+</svg>

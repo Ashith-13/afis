@@ -1,0 +1,177 @@
+Test Suites: 23 failed, 3 passed, 26 total
+Tests:       172 failed, 239 passed, 411 total
+
+src/controllers/aiController.test.ts > aiController > GET /congestion-forecast/:station > should return 401 without auth
+src/controllers/aiController.test.ts > aiController > GET /contextual-recommendations > should return 401 without auth
+src/controllers/aiController.test.ts > aiController > GET /contextual-recommendations > should return contextual recommendations for industry
+src/controllers/aiController.test.ts > aiController > GET /contextual-recommendations > should return contextual recommendations for operator
+src/controllers/aiController.test.ts > aiController > GET /models > should return model registry
+src/controllers/aiController.test.ts > aiController > GET /models/:modelId > should return 404 if model not found
+src/controllers/aiController.test.ts > aiController > GET /models/:modelId > should return model by ID
+src/controllers/aiController.test.ts > aiController > GET /recommendations > should handle errors
+src/controllers/aiController.test.ts > aiController > GET /recommendations > should return 401 without auth
+src/controllers/aiController.test.ts > aiController > GET /recommendations > should return AI recommendations with all categories
+src/controllers/aiController.test.ts > aiController > GET /recommendations > should sort recommendations by priority
+src/controllers/aiController.test.ts > aiController > GET /wagon-demand/:station > should return 401 without auth
+src/controllers/aiController.test.ts > aiController > POST /execute > should return 403 for industry role
+src/controllers/aiController.test.ts > aiController > POST /models > should register new model
+src/controllers/aiController.test.ts > aiController > POST /models > should return 403 for industry role
+src/controllers/aiController.test.ts > aiController > POST /models/:modelId/ab-tests > should create A/B test
+src/controllers/aiController.test.ts > aiController > POST /models/:modelId/ab-tests/:testId/complete > should complete A/B test
+src/controllers/aiController.test.ts > aiController > POST /models/:modelId/ab-tests/:testId/complete > should return 400 if results missing
+src/controllers/aiController.test.ts > aiController > POST /models/:modelId/ab-tests/:testId/start > should start A/B test
+src/controllers/aiController.test.ts > aiController > POST /models/:modelId/rollback > should return 400 if targetVersion missing
+src/controllers/aiController.test.ts > aiController > POST /models/:modelId/rollback > should rollback model
+src/controllers/aiController.test.ts > aiController > POST /models/:modelId/versions > should add model version
+src/controllers/aiController.test.ts > aiController > POST /models/:modelId/versions/:version/promote > should promote model version
+src/controllers/aiController.test.ts > aiController > POST /predict-delay > should return 401 without auth
+src/controllers/alertController.test.ts > alertController > checkAndGenerateAlerts > should create PNR delay alert when chart not prepared
+src/controllers/alertController.test.ts > alertController > checkAndGenerateAlerts > should create maintenance overdue alerts
+src/controllers/alertController.test.ts > alertController > checkAndGenerateAlerts > should run all alert checks
+src/controllers/analyticsController.test.ts > analyticsController > GET /dashboard > should calculate on-time delivery rate correctly
+src/controllers/analyticsController.test.ts > analyticsController > GET /dashboard > should handle data.gov.in API errors gracefully
+src/controllers/analyticsController.test.ts > analyticsController > GET /dashboard > should handle database errors
+src/controllers/analyticsController.test.ts > analyticsController > GET /dashboard > should handle missing data.gov.in API key gracefully
+src/controllers/analyticsController.test.ts > analyticsController > GET /dashboard > should handle zero total wagons for utilization
+src/controllers/analyticsController.test.ts > analyticsController > GET /dashboard > should return dashboard analytics successfully
+src/controllers/demandController.test.ts > demandController > GET /predict > should return 400 if monthsAhead exceeds 12
+src/controllers/demandController.test.ts > demandController > GET /predict > should return demand prediction with defaults
+src/controllers/demandController.test.ts > demandController > GET /predict > should use custom query parameters
+src/controllers/demandController.test.ts > demandController > POST /train-model > should return 400 if station or commodity missing
+src/controllers/demandController.test.ts > demandController > POST /train-model > should return 403 for industry role
+src/controllers/demandController.test.ts > demandController > POST /train-model > should train model successfully
+src/controllers/freightController.test.ts > FreightController > bookFreight > should create alert when no wagons available
+src/controllers/freightController.test.ts > FreightController > bookFreight > should create freight request successfully
+src/controllers/freightController.test.ts > FreightController > getAllFreightRequests > should return all freight requests with pagination
+src/controllers/freightController.test.ts > FreightController > getMyRequests > should return paginated freight requests for user
+src/controllers/freightController.test.ts > FreightController > trackFreight > should return 403 for industry user accessing other user request
+src/controllers/freightController.test.ts > FreightController > trackFreight > should return 404 for non-existent request
+src/controllers/freightController.test.ts > FreightController > trackFreight > should return freight request by ID
+src/controllers/irctcController.test.ts > irctcController > GET /irctc/pnr/:pnr > should return 400 for validation errors
+src/controllers/irctcController.test.ts > irctcController > GET /irctc/pnr/:pnr > should return 404 if PNR not found
+src/controllers/irctcController.test.ts > irctcController > GET /irctc/pnr/:pnr > should return 500 for fetch errors
+src/controllers/irctcController.test.ts > irctcController > GET /irctc/pnr/:pnr > should return PNR status
+src/controllers/irctcController.test.ts > irctcController > POST /freight/:id/sync-tracking > should return 400 for validation errors
+src/controllers/irctcController.test.ts > irctcController > POST /freight/:id/sync-tracking > should return 404 if freight not found
+src/controllers/irctcController.test.ts > irctcController > POST /freight/:id/sync-tracking > should return 500 for other errors
+src/controllers/irctcController.test.ts > irctcController > POST /freight/:id/sync-tracking > should sync tracking successfully
+src/controllers/irctcController.test.ts > irctcController > POST /irctc/poll > should poll active PNRs successfully
+src/controllers/irctcController.test.ts > irctcController > POST /irctc/poll > should return 403 for industry role
+src/controllers/irctcController.test.ts > irctcController > POST /irctc/poll > should return 500 for polling errors
+src/controllers/rakeController.test.ts > rakeController > GET / > should handle errors
+src/controllers/rakeController.test.ts > rakeController > GET / > should return all rakes
+src/controllers/rakeController.test.ts > rakeController > POST / > should create rake (operator)
+src/controllers/rakeController.test.ts > rakeController > POST / > should return 400 if rake number already exists
+src/controllers/rakeController.test.ts > rakeController > POST / > should return 403 for industry role
+src/controllers/rakeController.test.ts > rakeController > POST /:rakeId/assign-wagons > should assign wagons to rake
+src/controllers/rakeController.test.ts > rakeController > POST /:rakeId/assign-wagons > should return 400 if some wagons not available
+src/controllers/rakeController.test.ts > rakeController > POST /:rakeId/assign-wagons > should return 403 for industry role
+src/controllers/rakeController.test.ts > rakeController > POST /:rakeId/assign-wagons > should return 404 if rake not found
+src/controllers/routeController.test.ts > routeController > GET / > should return all routes
+src/controllers/routeController.test.ts > routeController > GET /distance-matrix > should return 400 for missing params
+src/controllers/routeController.test.ts > routeController > GET /distance-matrix > should return distance matrix
+src/controllers/routeController.test.ts > routeController > GET /elevation/:source/:destination > should return 400 for missing params
+src/controllers/routeController.test.ts > routeController > GET /elevation/:source/:destination > should return 404 if no elevation data
+src/controllers/routeController.test.ts > routeController > GET /elevation/:source/:destination > should return elevation profile
+src/controllers/routeController.test.ts > routeController > GET /stations/:station/coordinate > should return 404 for unknown station
+src/controllers/routeController.test.ts > routeController > GET /stations/:station/coordinate > should return single station coordinate
+src/controllers/routeController.test.ts > routeController > GET /stations/coordinates > should return all station coordinates
+src/controllers/routeController.test.ts > routeController > POST /alternatives > should return 400 if source equals destination
+src/controllers/routeController.test.ts > routeController > POST /alternatives > should return alternative routes
+src/controllers/routeController.test.ts > routeController > POST /optimize > should optimize route successfully
+src/controllers/routeController.test.ts > routeController > POST /optimize > should return 400 for validation errors
+src/controllers/routeController.test.ts > routeController > POST /optimize > should return 400 if source equals destination
+src/controllers/routeController.test.ts > routeController > POST /optimize > should return 404 if no route found
+src/controllers/simulationController.test.ts > simulationController > GET /status > should return all recent simulations
+src/controllers/simulationController.test.ts > simulationController > GET /status > should return specific simulation by id
+src/controllers/simulationController.test.ts > simulationController > POST /run > should return 400 if source or destination missing
+src/controllers/simulationController.test.ts > simulationController > POST /run > should return 403 for industry role
+src/controllers/simulationController.test.ts > simulationController > POST /run > should run simulation successfully
+src/controllers/simulationController.test.ts > simulationController > POST /run > should run simulation without real route/wagons
+src/controllers/wagonController.test.ts > wagonController > GET / > should filter by location query
+src/controllers/wagonController.test.ts > wagonController > GET / > should filter by status query
+src/controllers/wagonController.test.ts > wagonController > GET / > should handle errors
+src/controllers/wagonController.test.ts > wagonController > GET / > should return all wagons with summary
+src/controllers/wagonController.test.ts > wagonController > POST / > should create wagon (operator)
+src/controllers/wagonController.test.ts > wagonController > POST / > should return 400 for validation errors
+src/controllers/wagonController.test.ts > wagonController > POST / > should return 403 for industry role
+src/controllers/wagonController.test.ts > wagonController > PUT /:id/location > should create maintenance alert when status is maintenance
+src/controllers/wagonController.test.ts > wagonController > PUT /:id/location > should return 400 for validation errors
+src/controllers/wagonController.test.ts > wagonController > PUT /:id/location > should return 403 for industry role
+src/controllers/wagonController.test.ts > wagonController > PUT /:id/location > should return 404 for non-existent wagon
+src/controllers/wagonController.test.ts > wagonController > PUT /:id/location > should update wagon location
+src/middleware/auditLog.test.ts > AuditLog Middleware > auditLog > should capture before state for UPDATE
+src/middleware/auditLog.test.ts > AuditLog Middleware > auditLog > should generate hash chain for tamper detection
+src/middleware/auditLog.test.ts > AuditLog Middleware > auditLog > should handle response body capture
+src/middleware/auditLog.test.ts > AuditLog Middleware > auditLog > should include compliance flags
+src/middleware/auditLog.test.ts > AuditLog Middleware > auditLog > should include retention category
+src/middleware/auditLog.test.ts > AuditLog Middleware > auditLog > should log GET requests with /export path
+src/middleware/auditLog.test.ts > AuditLog Middleware > auditLog > should log mutating operations
+src/middleware/auditLog.test.ts > AuditLog Middleware > auditLog > should not log 5xx responses
+src/middleware/auditLog.test.ts > AuditLog Middleware > auditLog > should sanitize sensitive fields
+src/middleware/auditLog.test.ts > AuditLog Middleware > extractResourceFromPath > should map plural paths to singular resources
+src/middleware/auditLog.test.ts > AuditLog Middleware > mapMethodToAction > should map HTTP methods to actions
+src/middleware/auth.test.ts > Auth Middleware > attachUser > should attach user to request
+src/middleware/auth.test.ts > Auth Middleware > authenticate > should authenticate valid access token
+src/middleware/auth.test.ts > Auth Middleware > authenticate > should return 401 for inactive user
+src/middleware/auth.test.ts > Auth Middleware > authenticate > should return 401 for invalid token
+src/middleware/auth.test.ts > Auth Middleware > authenticate > should return 401 for missing token
+src/middleware/auth.test.ts > Auth Middleware > authenticate > should return 401 for non-existent user
+src/middleware/auth.test.ts > Auth Middleware > authenticate > should try refresh token when access token expired
+src/middleware/auth.test.ts > Auth Middleware > optionalAuth > should attach user when valid token provided
+src/middleware/auth.test.ts > Auth Middleware > optionalAuth > should continue without user when invalid token
+src/middleware/auth.test.ts > Auth Middleware > refreshTokenRotation > should detect token reuse
+src/middleware/auth.test.ts > Auth Middleware > refreshTokenRotation > should rotate refresh token
+src/middleware/errorHandler.test.ts > ErrorHandler Middleware > errorHandler > should handle Mongoose cast error
+src/middleware/errorHandler.test.ts > ErrorHandler Middleware > errorHandler > should handle Mongoose validation error
+src/middleware/rateLimiter.test.ts > RateLimiter Middleware > createRateLimiter > should respect custom max requests
+src/middleware/rateLimiter.test.ts > RateLimiter Middleware > rateLimiter (default) > should block requests exceeding limit
+src/middleware/roleCheck.test.ts > RoleCheck Middleware > requireOperator > should allow admin
+src/middleware/roleCheck.test.ts > RoleCheck Middleware > requireRole > should deny access for non-matching role
+src/middleware/roleCheck.test.ts > RoleCheck Middleware > requireRole > should deny access when user not authenticated
+src/ml/modelRegistry.test.ts > ModelRegistry > archiveModel > should archive a model
+src/ml/modelRegistry.test.ts > ModelRegistry > archiveModel > should fail to archive production model without force
+src/ml/modelRegistry.test.ts > ModelRegistry > archiveModel > should force archive production model
+src/ml/modelRegistry.test.ts > ModelRegistry > compareModels > should compare two models
+src/ml/modelRegistry.test.ts > ModelRegistry > createABTest > should create A/B test between two models
+src/ml/modelRegistry.test.ts > ModelRegistry > createABTest > should reject A/B test with same model
+src/ml/modelRegistry.test.ts > ModelRegistry > createABTest > should reject invalid traffic split
+src/ml/modelRegistry.test.ts > ModelRegistry > getABTestWinner > should determine winner based on metric
+src/ml/modelRegistry.test.ts > ModelRegistry > getModel > should return latest production model by name
+src/ml/modelRegistry.test.ts > ModelRegistry > getModel > should return model by ID
+src/ml/modelRegistry.test.ts > ModelRegistry > getModel > should return null for non-existent model
+src/ml/modelRegistry.test.ts > ModelRegistry > getModelMetrics > should return model performance metrics
+src/ml/modelRegistry.test.ts > ModelRegistry > listModels > should filter by name
+src/ml/modelRegistry.test.ts > ModelRegistry > listModels > should filter by status
+src/ml/modelRegistry.test.ts > ModelRegistry > listModels > should list all models
+src/ml/modelRegistry.test.ts > ModelRegistry > promoteModel > should demote current production model when promoting new one
+src/ml/modelRegistry.test.ts > ModelRegistry > promoteModel > should fail to promote already production model
+src/ml/modelRegistry.test.ts > ModelRegistry > promoteModel > should fail to promote non-existent model
+src/ml/modelRegistry.test.ts > ModelRegistry > promoteModel > should promote staging model to production
+src/ml/modelRegistry.test.ts > ModelRegistry > recordABTestResult > should record A/B test result
+src/ml/modelRegistry.test.ts > ModelRegistry > registerModel > should auto-increment version when not provided
+src/ml/modelRegistry.test.ts > ModelRegistry > registerModel > should register a new model version
+src/ml/modelRegistry.test.ts > ModelRegistry > registerModel > should reject duplicate version
+src/ml/modelRegistry.test.ts > ModelRegistry > rollbackModel > should fail when no previous version exists
+src/ml/modelRegistry.test.ts > ModelRegistry > rollbackModel > should rollback to previous version
+src/ml/modelRegistry.test.ts > ModelRegistry > singleton pattern > should return same instance
+src/services/congestionForecastService.test.ts > CongestionForecastService > forecastCongestion > should default to 24 hours when not specified
+src/services/congestionForecastService.test.ts > CongestionForecastService > forecastCongestion > should forecast congestion for a station
+src/services/congestionForecastService.test.ts > CongestionForecastService > forecastCongestion > should handle station with no historical data
+src/services/congestionForecastService.test.ts > CongestionForecastService > forecastCongestion > should respect hoursAhead parameter
+src/services/congestionForecastService.test.ts > CongestionForecastService > forecastCongestion > should set summary with peak congestion
+src/services/delayPredictionService.test.ts > DelayPredictionService > Error handling > should handle cache errors gracefully
+src/services/delayPredictionService.test.ts > DelayPredictionService > predictDelay > should set risk level correctly
+src/services/demandPredictionService.test.ts > DemandPredictionService > getHistoricalDemand > should return fallback data when no MongoDB bookings exist
+src/services/demandPredictionService.test.ts > DemandPredictionService > getHistoricalDemand > should return historical demand with MongoDB data when available
+src/services/demandPredictionService.test.ts > DemandPredictionService > getHistoricalDemand > should return no data when no baseline exists
+src/services/demandPredictionService.test.ts > DemandPredictionService > getHistoricalDemand > should use data.gov.in baseline when available
+src/services/demandPredictionService.test.ts > DemandPredictionService > getTopDemandStations > should return IR statistics fallback when no MongoDB bookings
+src/services/demandPredictionService.test.ts > DemandPredictionService > retrainDemandModel > should handle errors gracefully
+src/services/demandPredictionService.test.ts > DemandPredictionService > retrainDemandModel > should validate model accuracy on station-commodity pairs
+src/services/digitalTwinService.test.ts > DigitalTwinService > runSimulation > should handle route not found
+src/services/irctcService.test.ts > [Suite Failed to Run]
+src/services/routeOptimizationService.test.ts > RouteOptimizationService > dijkstra > should find path through intermediate stations
+src/services/routeOptimizationService.test.ts > RouteOptimizationService > getRealDistance > should call OpenRouteService API when no cache
+src/services/routeOptimizationService.test.ts > RouteOptimizationService > getRealDistance > should return cached distance when available
+src/services/wagonDemandForecastService.test.ts > [Suite Failed to Run]

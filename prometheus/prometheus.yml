@@ -1,0 +1,119 @@
+# prometheus.yml
+# Prometheus Configuration for AFIS Monitoring
+# Scrapes metrics from AFIS backend, Node.js, and infrastructure
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'afis-production'
+    environment: 'production'
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager:9093
+
+# Rule files
+rule_files:
+  - 'alerts/*.yml'
+
+# Scrape configurations
+scrape_configs:
+  # AFIS Backend Application Metrics
+  - job_name: 'afis-backend'
+    static_configs:
+      - targets: ['afis-backend:3000']
+        labels:
+          service: 'afis-backend'
+          component: 'api'
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 10s
+
+  # Node.js Process Metrics (via prom-client default metrics)
+  - job_name: 'afis-backend-nodejs'
+    static_configs:
+      - targets: ['afis-backend:3000']
+        labels:
+          service: 'afis-backend'
+          component: 'nodejs'
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  # AFIS ML Service (FastAPI / OR-Tools / Time-Series) Metrics
+  - job_name: 'afis-ml'
+    static_configs:
+      - targets: ['afis-ml:8000']
+        labels:
+          service: 'afis-ml'
+          component: 'inference'
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+
+  # MongoDB Exporter (if deployed)
+  - job_name: 'mongodb'
+    static_configs:
+      - targets: ['mongodb-exporter:9216']
+        labels:
+          service: 'mongodb'
+          component: 'database'
+    scrape_interval: 30s
+
+  # Redis Exporter (if deployed)
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis-exporter:9121']
+        labels:
+          service: 'redis'
+          component: 'cache'
+    scrape_interval: 30s
+
+  # Node Exporter for host metrics
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['node-exporter:9100']
+        labels:
+          component: 'host'
+    scrape_interval: 30s
+
+  # Cadvisor for container metrics
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['cadvisor:8080']
+        labels:
+          component: 'container'
+    scrape_interval: 30s
+
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+    scrape_interval: 30s
+
+  # Alertmanager
+  - job_name: 'alertmanager'
+    static_configs:
+      - targets: ['alertmanager:9093']
+    scrape_interval: 30s
+
+  # Grafana
+  - job_name: 'grafana'
+    static_configs:
+      - targets: ['grafana:3000']
+    scrape_interval: 30s
+
+# Remote write for long-term storage (optional)
+# remote_write:
+#   - url: "https://cortex.example.com/api/prom/push"
+#     queue_config:
+#       capacity: 10000
+#       max_shards: 200
+#       min_shards: 1
+#       max_samples_per_send: 1000
+
+# Remote read (optional)
+# remote_read:
+#   - url: "https://cortex.example.com/api/prom/read"

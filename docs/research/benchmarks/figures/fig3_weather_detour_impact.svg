@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="100%" height="100%" style="background:#ffffff; font-family:Times New Roman, serif;">
+<rect width="680" height="420" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="340.0" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Figure 3. Environmental Transit Time Inflation & Localized Detour Case</text>
+<text x="340.0" y="48" text-anchor="middle" font-size="10.5" fill="#64748b">Transit duration across 506 pairs & Mumbai–Delhi detour under Mumbai–Surat blockage</text>
+<rect x="75" y="85" width="280" height="260" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="75" y1="345.0" x2="355" y2="345.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="67" y="349.0" font-size="10" text-anchor="end" fill="#64748b">0 h</text>
+<line x1="75" y1="293.0" x2="355" y2="293.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="67" y="297.0" font-size="10" text-anchor="end" fill="#64748b">20 h</text>
+<line x1="75" y1="241.0" x2="355" y2="241.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="67" y="245.0" font-size="10" text-anchor="end" fill="#64748b">40 h</text>
+<line x1="75" y1="189.0" x2="355" y2="189.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="67" y="193.0" font-size="10" text-anchor="end" fill="#64748b">60 h</text>
+<line x1="75" y1="137.0" x2="355" y2="137.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="67" y="141.0" font-size="10" text-anchor="end" fill="#64748b">80 h</text>
+<line x1="75" y1="85.0" x2="355" y2="85.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="67" y="89.0" font-size="10" text-anchor="end" fill="#64748b">100 h</text>
+<text x="30" y="215.0" font-size="11" font-weight="bold" fill="#334155" transform="rotate(-90 30 215.0)" text-anchor="middle">Mean Transit Duration (Hours)</text>
+<rect x="97.7" y="210.3" width="48" height="134.7" fill="#10b981" rx="3"/>
+<text x="121.7" y="204.3" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">51.8 h</text>
+<text x="121.7" y="361" font-size="9" font-weight="bold" text-anchor="middle" fill="#1e293b">Clear Weather</text>
+<text x="121.7" y="373" font-size="8" text-anchor="middle" fill="#64748b">(ω = 0.0)</text>
+<rect x="191.0" y="176.6" width="48" height="168.4" fill="#f59e0b" rx="3"/>
+<text x="215.0" y="170.6" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">64.8 h</text>
+<text x="215.0" y="361" font-size="9" font-weight="bold" text-anchor="middle" fill="#1e293b">Moderate Alert</text>
+<text x="215.0" y="373" font-size="8" text-anchor="middle" fill="#64748b">(ω = 0.25)</text>
+<rect x="284.3" y="142.9" width="48" height="202.1" fill="#ef4444" rx="3"/>
+<text x="308.3" y="136.9" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">77.7 h</text>
+<text x="308.3" y="361" font-size="9" font-weight="bold" text-anchor="middle" fill="#1e293b">Severe Monsoon</text>
+<text x="308.3" y="373" font-size="8" text-anchor="middle" fill="#64748b">(ω = 0.50)</text>
+<rect x="390" y="85" width="260" height="260" fill="#f1f5f9" stroke="#94a3b8" rx="6"/>
+<text x="520.0" y="109" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Localized Detour Case Study</text>
+<text x="406" y="133" font-size="10" font-weight="bold" fill="#2563eb">Corridor: Mumbai → Delhi Trunk</text>
+<text x="406" y="153" font-size="9.5" fill="#334155">• Clear Route: 1,464 km (via Surat)</text>
+<text x="418" y="169" font-size="8.5" fill="#64748b">Mumbai → Surat → Ahmedabad → Jaipur → Delhi</text>
+<text x="406" y="199" font-size="10" font-weight="bold" fill="#dc2626">• Disrupted Segment: Mumbai ↔ Surat</text>
+<text x="418" y="215" font-size="9" fill="#b91c1c">(10x environmental penalty applied)</text>
+<text x="406" y="245" font-size="10" font-weight="bold" fill="#059669">• Dynamic Detour Route: 1,879 km</text>
+<text x="418" y="261" font-size="8.5" fill="#64748b">Mumbai → Pune → Nagpur → Bhopal → Agra → Delhi</text>
+<rect x="406" y="285" width="228" height="38" fill="#ffffff" stroke="#cbd5e1" rx="4"/>
+<text x="520.0" y="303" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">Detour Extra Distance: +415 km</text>
+<text x="520.0" y="316" text-anchor="middle" font-size="8.5" fill="#15803d">100% loopless track continuity verified</text>
+</svg>

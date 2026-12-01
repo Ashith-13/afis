@@ -1,0 +1,13 @@
+{
+  "description": "GET /api/wagons — paginated wagon list",
+  "status": 200,
+  "shape": {
+    "success": "boolean",
+    "message": "string",
+    "timestamp": "string",
+    "data": {
+      "wagons": "array",
+      "summary": "object"
+    }
+  }
+}

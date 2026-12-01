@@ -1,0 +1,107 @@
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "recommendations": [
+      {
+        "id": "REC-AP-1793005512389",
+        "type": "approval_backlog",
+        "title": "16 Requests Awaiting Approval",
+        "description": "16 freight requests submitted by industry users are waiting for operator approval.",
+        "priority": "critical",
+        "action": "BATCH_APPROVE",
+        "estimatedImpact": "Unblock 16 industry users",
+        "data": {
+          "pendingCount": 16
+        }
+      },
+      {
+        "id": "REC-DM-Varanasi",
+        "type": "demand_surge",
+        "title": "High Activity at Varanasi",
+        "description": "5 bookings (58,410 tonnes) from Varanasi in last 30 days. Predicted: 15,835T",
+        "priority": "medium",
+        "action": "PRE_POSITION_RAKES",
+        "estimatedImpact": "Prevent delays",
+        "data": {
+          "station": "Varanasi",
+          "bookings": 5,
+          "totalQuantity": 58410,
+          "predicted": 15835
+        }
+      },
+      {
+        "id": "REC-DM-Vizag",
+        "type": "demand_surge",
+        "title": "High Activity at Vizag",
+        "description": "3 bookings (18,108 tonnes) from Vizag in last 30 days. Predicted: 1,89,000T",
+        "priority": "medium",
+        "action": "PRE_POSITION_RAKES",
+        "estimatedImpact": "Prevent delays",
+        "data": {
+          "station": "Vizag",
+          "bookings": 3,
+          "totalQuantity": 18108,
+          "predicted": 189000
+        }
+      },
+      {
+        "id": "REC-DM-Vijayawada",
+        "type": "demand_surge",
+        "title": "High Activity at Vijayawada",
+        "description": "4 bookings (15,474 tonnes) from Vijayawada in last 30 days. Predicted: 0T",
+        "priority": "medium",
+        "action": "PRE_POSITION_RAKES",
+        "estimatedImpact": "Prevent delays",
+        "data": {
+          "station": "Vijayawada",
+          "bookings": 4,
+          "totalQuantity": 15474,
+          "predicted": 0
+        }
+      },
+      {
+        "id": "REC-MT-1793005512682",
+        "type": "maintenance_alert",
+        "title": "5 Wagon(s) Due for Maintenance",
+        "description": "Wagons due within 7 days: WGN-0072, WGN-0220, WGN-0100, WGN-0148, WGN-0225.",
+        "priority": "medium",
+        "action": "SCHEDULE_MAINTENANCE",
+        "estimatedImpact": "Prevent mid-route failures",
+        "data": {
+          "wagons": [
+            {
+              "id": "6adc43dee6df98e31d76f53c",
+              "number": "WGN-0072",
+              "due": "2026-10-29T05:36:30.320Z"
+            },
+            {
+              "id": "6adc43dee6df98e31d76f5d0",
+              "number": "WGN-0220",
+              "due": "2026-10-29T05:36:30.321Z"
+            },
+            {
+              "id": "6adc43dee6df98e31d76f558",
+              "number": "WGN-0100",
+              "due": "2026-10-30T05:36:30.320Z"
+            },
+            {
+              "id": "6adc43dee6df98e31d76f588",
+              "number": "WGN-0148",
+              "due": "2026-10-30T05:36:30.320Z"
+            },
+            {
+              "id": "6adc43dee6df98e31d76f5d5",
+              "number": "WGN-0225",
+              "due": "2026-10-30T05:36:30.321Z"
+            }
+          ]
+        }
+      }
+    ],
+    "total": 5,
+    "generatedAt": "2026-10-26T09:05:12.682Z",
+    "dataSource": "Live MongoDB"
+  },
+  "timestamp": "2026-10-26T09:05:12.682Z"
+}

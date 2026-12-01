@@ -1,0 +1,56 @@
+{
+  "index_name": "test-fixture-commodity-monthly-loading",
+  "title": "TEST FIXTURE: hypothetical commodity-wise monthly freight loading resource (not a data.gov.in resource; values are not railway data)",
+  "desc": "Shape of a data.gov.in OGD API response, for parser tests only",
+  "created": 1572500000,
+  "updated": 1690000000,
+  "visualizable": "1",
+  "field": [
+    { "id": "financial_year", "name": "Financial Year", "type": "keyword" },
+    { "id": "month", "name": "Month", "type": "keyword" },
+    { "id": "commodity", "name": "Commodity", "type": "keyword" },
+    { "id": "loading", "name": "Loading in Million Tonnes", "type": "double" }
+  ],
+  "records": [
+    {
+      "financial_year": "2025-2026",
+      "month": "March",
+      "commodity": "Coal",
+      "loading": 55.4
+    },
+    {
+      "financial_year": "2025-2026",
+      "month": "March",
+      "commodity": "Raw material for steel plants (other than Iron ore)",
+      "loading": 2.8
+    },
+    {
+      "financial_year": "2025-2026",
+      "month": "March",
+      "commodity": "Iron Ore",
+      "loading": 16.2
+    },
+    {
+      "financial_year": "2025-2026",
+      "month": "March",
+      "commodity": "Cement",
+      "loading": 14.8
+    },
+    {
+      "financial_year": "2025-2026",
+      "month": "March",
+      "commodity": "Fertilizer",
+      "loading": 5.1
+    },
+    {
+      "financial_year": "2025-2026",
+      "month": "March",
+      "commodity": "Petroleum",
+      "loading": 4.5
+    }
+  ],
+  "total": 6,
+  "count": 6,
+  "limit": "10",
+  "offset": "0"
+}

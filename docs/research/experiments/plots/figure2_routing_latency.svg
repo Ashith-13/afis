@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 420" width="100%" height="100%" style="background:#ffffff; font-family:Times New Roman, serif;">
+<rect width="650" height="420" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="325.0" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Figure 2. Algorithmic Execution Latency Comparison (Logarithmic Scale)</text>
+<text x="325.0" y="48" text-anchor="middle" font-size="10.5" fill="#64748b">Benchmark measured across all 506 Origin-Destination pairs on Apple Silicon M-series</text>
+<rect x="80" y="80" width="500" height="260" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="80" y1="340.0" x2="580" y2="340.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="72" y="344.0" font-size="10" text-anchor="end" fill="#64748b">1 µs</text>
+<line x1="80" y1="253.3" x2="580" y2="253.3" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="72" y="257.3" font-size="10" text-anchor="end" fill="#64748b">10 µs</text>
+<line x1="80" y1="166.7" x2="580" y2="166.7" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="72" y="170.7" font-size="10" text-anchor="end" fill="#64748b">100 µs</text>
+<line x1="80" y1="80.0" x2="580" y2="80.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="72" y="84.0" font-size="10" text-anchor="end" fill="#64748b">1000 µs</text>
+<text x="35" y="210.0" font-size="11" font-weight="bold" fill="#334155" transform="rotate(-90 35 210.0)" text-anchor="middle">Execution Latency (µs, log scale)</text>
+<rect x="119.3" y="255.8" width="40" height="84.2" fill="#2563eb" rx="2"/>
+<text x="139.3" y="249.8" font-size="9" text-anchor="middle" font-weight="bold" fill="#1e40af">9.4 µs</text>
+<rect x="167.3" y="161.9" width="40" height="178.1" fill="#ea580c" rx="2"/>
+<text x="187.3" y="155.9" font-size="9" text-anchor="middle" font-weight="bold" fill="#c2410c">113.5 µs</text>
+<text x="163.3" y="360" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e293b">Mean</text>
+<rect x="286.0" y="257.8" width="40" height="82.2" fill="#2563eb" rx="2"/>
+<text x="306.0" y="251.8" font-size="9" text-anchor="middle" font-weight="bold" fill="#1e40af">8.9 µs</text>
+<rect x="334.0" y="163.7" width="40" height="176.3" fill="#ea580c" rx="2"/>
+<text x="354.0" y="157.7" font-size="9" text-anchor="middle" font-weight="bold" fill="#c2410c">108.2 µs</text>
+<text x="330.0" y="360" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e293b">Median</text>
+<rect x="452.7" y="244.8" width="40" height="95.2" fill="#2563eb" rx="2"/>
+<text x="472.7" y="238.8" font-size="9" text-anchor="middle" font-weight="bold" fill="#1e40af">12.5 µs</text>
+<rect x="500.7" y="143.0" width="40" height="197.0" fill="#ea580c" rx="2"/>
+<text x="520.7" y="137.0" font-size="9" text-anchor="middle" font-weight="bold" fill="#c2410c">187.3 µs</text>
+<text x="496.7" y="360" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e293b">P95</text>
+<g transform="translate(360, 95)">
+  <rect width="210" height="50" fill="#ffffff" stroke="#cbd5e1" rx="4"/>
+  <rect x="12" y="12" width="16" height="10" fill="#2563eb"/>
+  <text x="34" y="21" font-size="10" fill="#1e293b">Dijkstra Shortest Path</text>
+  <rect x="12" y="28" width="16" height="10" fill="#ea580c"/>
+  <text x="34" y="37" font-size="10" fill="#1e293b">Yen K-Shortest Paths (K=3)</text>
+</g>
+</svg>

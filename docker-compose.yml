@@ -1,0 +1,161 @@
+version: '3.8'
+
+services:
+  # ─── AFIS Express Backend ──────────────────────────────────────────────────
+  afis-backend:
+    build:
+      context: ./afis-backend
+      dockerfile: Dockerfile
+    container_name: afis-backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      NODE_ENV: ${NODE_ENV:-production}
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017/afis}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      JWT_SECRET: ${JWT_SECRET:-afis_default_dev_jwt_secret_key_at_least_32chars_long}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-afis_default_dev_refresh_secret_key_at_least_32chars}
+      ML_SERVICE_URL: ${ML_SERVICE_URL:-http://afis-ml:8000}
+      ML_SERVICE_TOKEN: ${ML_SERVICE_TOKEN:-afis_ml_default_dev_secret_token_at_least_32_chars}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-900000}
+      RATE_LIMIT_MAX_REQUESTS: ${RATE_LIMIT_MAX_REQUESTS:-100}
+      INBOUND_EVENT_SECRET_PARTNER: ${INBOUND_EVENT_SECRET_PARTNER:-afis_partner_telematics_hmac_secret_key_32chars_min}
+      INBOUND_EVENT_SECRET_DEPOT: ${INBOUND_EVENT_SECRET_DEPOT:-afis_depot_gateway_hmac_secret_key_32chars_min}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      afis-ml:
+        condition: service_healthy
+    networks:
+      afis-network:
+        aliases:
+          - backend
+          - afis-backend
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health/live', (res) => { if (res.statusCode !== 200) process.exit(1) })"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  # ─── AFIS React / Vite Frontend (Nginx) ───────────────────────────────────
+  afis-frontend:
+    build:
+      context: ./afis-frontend
+      dockerfile: Dockerfile
+    container_name: afis-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      - afis-backend
+    networks:
+      - afis-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:80/"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ─── AFIS ML Service (FastAPI / Python) ───────────────────────────────────
+  afis-ml:
+    build:
+      context: ./afis-ml
+      dockerfile: Dockerfile
+    container_name: afis-ml
+    restart: unless-stopped
+    ports:
+      - "${ML_SERVICE_PORT:-8000}:8000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      ENVIRONMENT: ${NODE_ENV:-production}
+      ML_SERVICE_TOKEN: ${ML_SERVICE_TOKEN:-afis_ml_default_dev_secret_token_at_least_32_chars}
+      BACKEND_URL: http://afis-backend:3000
+      LOG_LEVEL: INFO
+    networks:
+      - afis-network
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/live').read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # ─── MongoDB 7.0 ──────────────────────────────────────────────────────────
+  mongodb:
+    image: mongo:7.0
+    container_name: afis-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - afis-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ─── Redis 7.2 Cache ──────────────────────────────────────────────────────
+  redis:
+    image: redis:7.2-alpine
+    container_name: afis-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - afis-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  # ─── Prometheus Monitoring ────────────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:v2.50.1
+    container_name: afis-prometheus
+    restart: unless-stopped
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+    depends_on:
+      - afis-backend
+    networks:
+      - afis-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:9090/-/healthy"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  mongo_data:
+  redis_data:
+  prometheus_data:
+
+networks:
+  afis-network:
+    driver: bridge

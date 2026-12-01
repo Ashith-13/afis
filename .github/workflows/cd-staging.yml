@@ -1,0 +1,659 @@
+name: CD Staging Deployment
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      rollback:
+        description: 'Rollback to previous deployment'
+        required: false
+        default: 'false'
+        type: boolean
+      image_tag:
+        description: 'Specific image tag to deploy (default: latest SHA)'
+        required: false
+        type: string
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME_BACKEND: ${{ github.repository }}/afis-backend
+  IMAGE_NAME_FRONTEND: ${{ github.repository }}/afis-frontend
+  KUBERNETES_VERSION: '1.28'
+  HELM_VERSION: '3.14'
+  STAGING_NAMESPACE: staging
+  TIMEOUT_MINUTES: 15
+
+jobs:
+  # ===========================
+  # DEPLOY TO STAGING
+  # ===========================
+  deploy-staging:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ env.TIMEOUT_MINUTES }}
+    permissions:
+      contents: read
+      id-token: write
+      packages: read
+    environment: staging
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine image tag
+        id: image-tag
+        run: |
+          if [[ -n "${{ github.event.inputs.image_tag }}" ]]; then
+            echo "tag=${{ github.event.inputs.image_tag }}" >> $GITHUB_OUTPUT
+          elif [[ "${{ github.event.inputs.rollback }}" == "true" ]]; then
+            # Get previous successful deployment tag
+            PREV_TAG=$(gh api repos/${{ github.repository }}/actions/runs \
+              --jq '.workflow_runs[] | select(.conclusion=="success" and .head_branch=="develop" and .name=="CD Staging Deployment") | .head_sha' \
+              | head -2 | tail -1)
+            echo "tag=${PREV_TAG}" >> $GITHUB_OUTPUT
+          else
+            echo "tag=${{ github.sha }}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GHCR_TOKEN }}
+
+      - name: Pull backend image
+        run: |
+          docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }}:${{ steps.image-tag.outputs.tag }}
+          docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }}:${{ steps.image-tag.outputs.tag }} ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }}:staging
+
+      - name: Pull frontend image
+        run: |
+          docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_FRONTEND }}:${{ steps.image-tag.outputs.tag }}
+          docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_FRONTEND }}:${{ steps.image-tag.outputs.tag }} ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_FRONTEND }}:staging
+
+      - name: Set up kubectl
+        uses: azure/k8s-set-context@v4
+        with:
+          kubeconfig: ${{ secrets.STAGING_KUBECONFIG }}
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: ${{ env.HELM_VERSION }}
+
+      - name: Create staging namespace if not exists
+        run: |
+          kubectl create namespace ${{ env.STAGING_NAMESPACE }} --dry-run=client -o yaml | kubectl apply -f -
+
+      - name: Create image pull secret
+        run: |
+          kubectl create secret docker-registry ghcr-secret \
+            --docker-server=${{ env.REGISTRY }} \
+            --docker-username=${{ github.actor }} \
+            --docker-password=${{ secrets.GHCR_TOKEN }} \
+            --namespace=${{ env.STAGING_NAMESPACE }} \
+            --dry-run=client -o yaml | kubectl apply -f -
+
+      - name: Deploy MongoDB connection secret
+        run: |
+          kubectl create secret generic mongodb-staging \
+            --from-literal=uri="${{ secrets.STAGING_MONGODB_URI }}" \
+            --namespace=${{ env.STAGING_NAMESPACE }} \
+            --dry-run=client -o yaml | kubectl apply -f -
+
+      - name: Deploy Redis connection secret
+        run: |
+          kubectl create secret generic redis-staging \
+            --from-literal=url="${{ secrets.STAGING_REDIS_URL }}" \
+            --namespace=${{ env.STAGING_NAMESPACE }} \
+            --dry-run=client -o yaml | kubectl apply -f -
+
+      - name: Deploy JWT secrets
+        run: |
+          kubectl create secret generic jwt-secrets \
+            --from-literal=secret="${{ secrets.STAGING_JWT_SECRET }}" \
+            --from-literal=refresh-secret="${{ secrets.STAGING_JWT_REFRESH_SECRET }}" \
+            --namespace=${{ env.STAGING_NAMESPACE }} \
+            --dry-run=client -o yaml | kubectl apply -f -
+
+      - name: Deploy backend with Helm
+        run: |
+          helm upgrade --install afis-backend ./helm/afis-backend \
+            --namespace ${{ env.STAGING_NAMESPACE }} \
+            --set image.repository=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }} \
+            --set image.tag=staging \
+            --set replicaCount=2 \
+            --set env.NODE_ENV=staging \
+            --set env.MONGODB_URI=$(kubectl get secret mongodb-staging -n ${{ env.STAGING_NAMESPACE }} -o jsonpath='{.data.uri}' | base64 -d) \
+            --set env.REDIS_URL=$(kubectl get secret redis-staging -n ${{ env.STAGING_NAMESPACE }} -o jsonpath='{.data.url}' | base64 -d) \
+            --set env.JWT_SECRET=$(kubectl get secret jwt-secrets -n ${{ env.STAGING_NAMESPACE }} -o jsonpath='{.data.secret}' | base64 -d) \
+            --set env.JWT_REFRESH_SECRET=$(kubectl get secret jwt-secrets -n ${{ env.STAGING_NAMESPACE }} -o jsonpath='{.data.refresh-secret}' | base64 -d) \
+            --set imagePullSecrets[0].name=ghcr-secret \
+            --wait --timeout=10m \
+            --atomic
+
+      - name: Deploy frontend with Helm
+        run: |
+          helm upgrade --install afis-frontend ./helm/afis-frontend \
+            --namespace ${{ env.STAGING_NAMESPACE }} \
+            --set image.repository=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_FRONTEND }} \
+            --set image.tag=staging \
+            --set replicaCount=2 \
+            --set env.NODE_ENV=staging \
+            --set env.API_URL=https://staging-api.afis.example.com \
+            --set imagePullSecrets[0].name=ghcr-secret \
+            --wait --timeout=10m \
+            --atomic
+
+      - name: Run database migrations
+        run: |
+          # Wait for backend pods to be ready
+          kubectl wait --for=condition=ready pod -l app=afis-backend -n ${{ env.STAGING_NAMESPACE }} --timeout=120s
+
+          # Run migrations using a one-off job
+          kubectl run migration-job-${{ github.run_id }} \
+            --image=${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }}:staging \
+            --rm -i --restart=Never \
+            --namespace=${{ env.STAGING_NAMESPACE }} \
+            --overrides='{
+              "spec": {
+                "containers": [{
+                  "name": "migration",
+                  "image": "'${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }}:staging'",
+                  "command": ["node", "dist/scripts/migrate.js"],
+                  "envFrom": [
+                    {"secretRef": {"name": "mongodb-staging"}},
+                    {"secretRef": {"name": "redis-staging"}},
+                    {"secretRef": {"name": "jwt-secrets"}}
+                  ],
+                  "env": [{"name": "NODE_ENV", "value": "staging"}]
+                }],
+                "serviceAccountName": "default"
+              }
+            }' \
+            -- node dist/scripts/migrate.js || true
+
+      - name: Verify backend deployment
+        run: |
+          kubectl rollout status deployment/afis-backend -n ${{ env.STAGING_NAMESPACE }} --timeout=300s
+          kubectl get pods -l app=afis-backend -n ${{ env.STAGING_NAMESPACE }}
+
+      - name: Verify frontend deployment
+        run: |
+          kubectl rollout status deployment/afis-frontend -n ${{ env.STAGING_NAMESPACE }} --timeout=300s
+          kubectl get pods -l app=afis-frontend -n ${{ env.STAGING_NAMESPACE }}
+
+      - name: Get staging URLs
+        id: staging-urls
+        run: |
+          BACKEND_URL=$(kubectl get ingress afis-backend -n ${{ env.STAGING_NAMESPACE }} -o jsonpath='{.spec.rules[0].host}' 2>/dev/null || echo "staging-api.afis.example.com")
+          FRONTEND_URL=$(kubectl get ingress afis-frontend -n ${{ env.STAGING_NAMESPACE }} -o jsonpath='{.spec.rules[0].host}' 2>/dev/null || echo "staging.afis.example.com")
+          echo "backend_url=https://${BACKEND_URL}" >> $GITHUB_OUTPUT
+          echo "frontend_url=https://${FRONTEND_URL}" >> $GITHUB_OUTPUT
+
+      - name: Save deployment info
+        run: |
+          cat <<EOF > deployment-info.json
+          {
+            "image_tag": "${{ steps.image-tag.outputs.tag }}",
+            "backend_url": "${{ steps.staging-urls.outputs.backend_url }}",
+            "frontend_url": "${{ steps.staging-urls.outputs.frontend_url }}",
+            "deployment_time": "$(date -u +"%Y-%m-%dT%H:%M:%SZ")",
+            "commit_sha": "${{ github.sha }}",
+            "run_id": "${{ github.run_id }}"
+          }
+          EOF
+
+      - name: Upload deployment info
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-info
+          path: deployment-info.json
+          retention-days: 30
+
+      - name: Record deployment in GitHub Environments
+        run: |
+          gh api repos/${{ github.repository }}/deployments \
+            --method POST \
+            -f environment=staging \
+            -f ref=${{ github.sha }} \
+            -f description="Staging deployment from ${{ github.sha }}" \
+            -f auto_merge=false \
+            -f required_contexts=[] || true
+
+  # ===========================
+  # INTEGRATION TESTS
+  # ===========================
+  integration-tests:
+    name: Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ env.TIMEOUT_MINUTES }}
+    needs: deploy-staging
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download deployment info
+        uses: actions/download-artifact@v4
+        with:
+          name: deployment-info
+
+      - name: Extract staging URLs
+        id: urls
+        run: |
+          BACKEND_URL=$(cat deployment-info.json | jq -r '.backend_url')
+          FRONTEND_URL=$(cat deployment-info.json | jq -r '.frontend_url')
+          echo "backend_url=$BACKEND_URL" >> $GITHUB_OUTPUT
+          echo "frontend_url=$FRONTEND_URL" >> $GITHUB_OUTPUT
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+          cache-dependency-path: afis-backend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: ./afis-backend
+        run: npm ci
+
+      - name: Wait for staging to be ready
+        run: |
+          echo "Waiting for staging backend at ${{ steps.urls.outputs.backend_url }}..."
+          for i in {1..30}; do
+            if curl -sf "${{ steps.urls.outputs.backend_url }}/health" > /dev/null; then
+              echo "Backend is ready!"
+              break
+            fi
+            echo "Attempt $i/30: Backend not ready yet, waiting 10s..."
+            sleep 10
+          done
+
+      - name: Run Postman/Newman integration tests
+        env:
+          STAGING_API_URL: ${{ steps.urls.outputs.backend_url }}
+          STAGING_FRONTEND_URL: ${{ steps.urls.outputs.frontend_url }}
+        run: |
+          # Install newman if not present
+          if ! command -v newman &> /dev/null; then
+            npm install -g newman newman-reporter-htmlextra
+          fi
+
+          # Run integration tests from Postman collection
+          if [[ -f ./postman/integration-tests.json ]]; then
+            newman run ./postman/integration-tests.json \
+              --environment ./postman/staging-env.json \
+              --global-var "baseUrl=${{ steps.urls.outputs.backend_url }}" \
+              --global-var "frontendUrl=${{ steps.urls.outputs.frontend_url }}" \
+              --reporters cli,htmlextra \
+              --reporter-htmlextra-export ./newman-report.html \
+              --bail
+          else
+            echo "Postman collection not found, running custom integration tests..."
+            # Run custom test script
+            npm run test:integration -- --testPathPattern="staging" --verbose
+          fi
+
+      - name: Upload integration test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-test-report
+          path: newman-report.html
+          retention-days: 30
+
+      - name: Test critical API flows
+        env:
+          STAGING_API_URL: ${{ steps.urls.outputs.backend_url }}
+        run: |
+          echo "Testing critical API flows..."
+
+          # Test 1: Health check
+          echo "1. Health check..."
+          curl -sf "${STAGING_API_URL}/health" | jq .
+
+          # Test 2: Auth flow - register, login, get profile
+          echo "2. Auth flow..."
+          TEST_EMAIL="test-${{ github.run_id }}@staging.afis.example.com"
+          REGISTER_RESPONSE=$(curl -s -X POST "${STAGING_API_URL}/api/auth/register" \
+            -H "Content-Type: application/json" \
+            -d "{\"email\":\"${TEST_EMAIL}\",\"password\":\"TestPass123!\",\"name\":\"Test User\"}")
+          echo "Register: $REGISTER_RESPONSE"
+
+          TOKEN=$(echo "$REGISTER_RESPONSE" | jq -r '.data.accessToken // empty')
+          if [[ -z "$TOKEN" || "$TOKEN" == "null" ]]; then
+            LOGIN_RESPONSE=$(curl -s -X POST "${STAGING_API_URL}/api/auth/login" \
+              -H "Content-Type: application/json" \
+              -d "{\"email\":\"${TEST_EMAIL}\",\"password\":\"TestPass123!\"}")
+            TOKEN=$(echo "$LOGIN_RESPONSE" | jq -r '.data.accessToken // empty')
+          fi
+
+          if [[ -n "$TOKEN" && "$TOKEN" != "null" ]]; then
+            echo "✓ Auth token obtained"
+            PROFILE=$(curl -sf -H "Authorization: Bearer $TOKEN" "${STAGING_API_URL}/api/auth/me")
+            echo "Profile: $PROFILE"
+          else
+            echo "✗ Auth failed"
+            exit 1
+          fi
+
+          # Test 3: Freight booking flow
+          echo "3. Freight booking..."
+          BOOKING=$(curl -sf -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -X POST "${STAGING_API_URL}/api/freight/bookings" \
+            -d '{"origin":"Shanghai","destination":"Los Angeles","cargoType":"container","weight":20000,"volume":60}')
+          echo "Booking: $BOOKING"
+          BOOKING_ID=$(echo "$BOOKING" | jq -r '.data.id // empty')
+
+          # Test 4: Route optimization
+          echo "4. Route optimization..."
+          if [[ -n "$BOOKING_ID" && "$BOOKING_ID" != "null" ]]; then
+            ROUTE=$(curl -sf -H "Authorization: Bearer $TOKEN" \
+              "${STAGING_API_URL}/api/routes/optimize/${BOOKING_ID}")
+            echo "Route: $ROUTE"
+          fi
+
+          # Test 5: Wagon tracking
+          echo "5. Wagon tracking..."
+          TRACKING=$(curl -sf -H "Authorization: Bearer $TOKEN" \
+            "${STAGING_API_URL}/api/tracking/wagons")
+          echo "Tracking: $TRACKING"
+
+          echo "✓ All critical API flows passed!"
+
+  # ===========================
+  # SMOKE TESTS
+  # ===========================
+  smoke-tests:
+    name: Smoke Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: deploy-staging
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download deployment info
+        uses: actions/download-artifact@v4
+        with:
+          name: deployment-info
+
+      - name: Extract staging URLs
+        id: urls
+        run: |
+          BACKEND_URL=$(cat deployment-info.json | jq -r '.backend_url')
+          FRONTEND_URL=$(cat deployment-info.json | jq -r '.frontend_url')
+          echo "backend_url=$BACKEND_URL" >> $GITHUB_OUTPUT
+          echo "frontend_url=$FRONTEND_URL" >> $GITHUB_OUTPUT
+
+      - name: Health check - Backend
+        run: |
+          echo "Checking backend health at ${{ steps.urls.outputs.backend_url }}/health..."
+          for i in {1..10}; do
+            if curl -sf "${{ steps.urls.outputs.backend_url }}/health" > /dev/null; then
+              echo "✓ Backend health check passed"
+              exit 0
+            fi
+            echo "Attempt $i/10 failed, retrying in 5s..."
+            sleep 5
+          done
+          echo "✗ Backend health check failed"
+          exit 1
+
+      - name: Health check - Frontend
+        run: |
+          echo "Checking frontend at ${{ steps.urls.outputs.frontend_url }}..."
+          for i in {1..10}; do
+            if curl -sf "${{ steps.urls.outputs.frontend_url }}" > /dev/null; then
+              echo "✓ Frontend health check passed"
+              exit 0
+            fi
+            echo "Attempt $i/10 failed, retrying in 5s..."
+            sleep 5
+          done
+          echo "✗ Frontend health check failed"
+          exit 1
+
+      - name: Verify Swagger UI accessible
+        run: |
+          echo "Checking Swagger UI at ${{ steps.urls.outputs.backend_url }}/api-docs..."
+          for i in {1..10}; do
+            RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" "${{ steps.urls.outputs.backend_url }}/api-docs")
+            if [[ "$RESPONSE" == "200" ]]; then
+              echo "✓ Swagger UI accessible (HTTP 200)"
+              exit 0
+            fi
+            echo "Attempt $i/10 failed (HTTP $RESPONSE), retrying in 5s..."
+            sleep 5
+          done
+          echo "✗ Swagger UI not accessible"
+          exit 1
+
+      - name: Verify WebSocket connectivity
+        run: |
+          echo "Testing WebSocket connectivity..."
+          WS_URL="${{ steps.urls.outputs.backend_url }}/socket.io/?EIO=4&transport=websocket"
+          WS_URL=${WS_URL/https:/wss:}
+
+          # Use wscat to test WebSocket
+          if ! command -v wscat &> /dev/null; then
+            npm install -g wscat
+          fi
+
+          # Test WebSocket handshake
+          timeout 10 wscat -c "$WS_URL" -x '40' -w 5000 2>&1 | head -20
+          if [[ ${PIPESTATUS[0]} -eq 0 ]]; then
+            echo "✓ WebSocket connection successful"
+          else
+            echo "⚠ WebSocket test completed (may need auth token)"
+            # Don't fail on WebSocket if it needs auth - just verify endpoint responds
+            HTTP_RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" "${{ steps.urls.outputs.backend_url }}/socket.io/")
+            if [[ "$HTTP_RESPONSE" == "200" || "$HTTP_RESPONSE" == "400" ]]; then
+              echo "✓ Socket.io endpoint responds (HTTP $HTTP_RESPONSE)"
+            else
+              echo "✗ Socket.io endpoint not responding properly"
+              exit 1
+            fi
+          fi
+
+      - name: Verify metrics endpoint
+        run: |
+          echo "Checking Prometheus metrics endpoint..."
+          RESPONSE=$(curl -sf "${{ steps.urls.outputs.backend_url }}/metrics" | head -20)
+          if echo "$RESPONSE" | grep -q "http_requests_total\|nodejs_"; then
+            echo "✓ Metrics endpoint responding with Prometheus metrics"
+          else
+            echo "✗ Metrics endpoint not returning expected metrics"
+            exit 1
+          fi
+
+      - name: Verify pod readiness
+        run: |
+          echo "Verifying all pods are ready..."
+          kubectl get pods -n ${{ env.STAGING_NAMESPACE }} -l app=afis-backend
+          kubectl get pods -n ${{ env.STAGING_NAMESPACE }} -l app=afis-frontend
+
+          BACKEND_READY=$(kubectl get pods -n ${{ env.STAGING_NAMESPACE }} -l app=afis-backend -o jsonpath='{.items[*].status.conditions[?(@.type=="Ready")].status}')
+          FRONTEND_READY=$(kubectl get pods -n ${{ env.STAGING_NAMESPACE }} -l app=afis-frontend -o jsonpath='{.items[*].status.conditions[?(@.type=="Ready")].status}')
+
+          if [[ "$BACKEND_READY" == *"True"* ]] && [[ "$FRONTEND_READY" == *"True"* ]]; then
+            echo "✓ All pods are ready"
+          else
+            echo "✗ Some pods are not ready"
+            exit 1
+          fi
+
+  # ===========================
+  # NOTIFICATION
+  # ===========================
+  notify:
+    name: Notify Deployment Status
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    needs: [deploy-staging, integration-tests, smoke-tests]
+    if: always()
+    permissions:
+      contents: read
+    steps:
+      - name: Download deployment info
+        uses: actions/download-artifact@v4
+        with:
+          name: deployment-info
+
+      - name: Determine overall status
+        id: status
+        run: |
+          DEPLOY_STATUS="${{ needs.deploy-staging.result }}"
+          INTEGRATION_STATUS="${{ needs.integration-tests.result }}"
+          SMOKE_STATUS="${{ needs.smoke-tests.result }}"
+
+          echo "deploy_status=$DEPLOY_STATUS" >> $GITHUB_OUTPUT
+          echo "integration_status=$INTEGRATION_STATUS" >> $GITHUB_OUTPUT
+          echo "smoke_status=$SMOKE_STATUS" >> $GITHUB_OUTPUT
+
+          if [[ "$DEPLOY_STATUS" == "success" && "$INTEGRATION_STATUS" == "success" && "$SMOKE_STATUS" == "success" ]]; then
+            echo "overall=success" >> $GITHUB_OUTPUT
+            echo "color=good" >> $GITHUB_OUTPUT
+            echo "emoji=✅" >> $GITHUB_OUTPUT
+          elif [[ "$DEPLOY_STATUS" == "failure" || "$INTEGRATION_STATUS" == "failure" || "$SMOKE_STATUS" == "failure" ]]; then
+            echo "overall=failure" >> $GITHUB_OUTPUT
+            echo "color=danger" >> $GITHUB_OUTPUT
+            echo "emoji=❌" >> $GITHUB_OUTPUT
+          else
+            echo "overall=skipped" >> $GITHUB_OUTPUT
+            echo "color=warning" >> $GITHUB_OUTPUT
+            echo "emoji=⚠️" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Prepare notification message
+        id: message
+        run: |
+          IMAGE_TAG=$(cat deployment-info.json | jq -r '.image_tag')
+          BACKEND_URL=$(cat deployment-info.json | jq -r '.backend_url')
+          FRONTEND_URL=$(cat deployment-info.json | jq -r '.frontend_url')
+          DEPLOY_TIME=$(cat deployment-info.json | jq -r '.deployment_time')
+          COMMIT_SHA=$(cat deployment-info.json | jq -r '.commit_sha')
+
+          MESSAGE="${{ steps.status.outputs.emoji }} **AFIS Staging Deployment ${{ steps.status.outputs.overall | upper }}**\n"
+          MESSAGE+="• **Image Tag:** \`${IMAGE_TAG}\`\n"
+          MESSAGE+="• **Commit:** \`${COMMIT_SHA:0:7}\`\n"
+          MESSAGE+="• **Deploy Time:** ${DEPLOY_TIME}\n"
+          MESSAGE+="• **Backend:** ${BACKEND_URL}\n"
+          MESSAGE+="• **Frontend:** ${FRONTEND_URL}\n"
+          MESSAGE+="• **Deploy:** ${{ steps.status.outputs.deploy_status }}\n"
+          MESSAGE+="• **Integration Tests:** ${{ steps.status.outputs.integration_status }}\n"
+          MESSAGE+="• **Smoke Tests:** ${{ steps.status.outputs.smoke_status }}\n"
+          MESSAGE+="• **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+          echo "message<<EOF" >> $GITHUB_OUTPUT
+          echo "$MESSAGE" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: Send Slack notification
+        if: env.SLACK_WEBHOOK_URL != ''
+        run: |
+          curl -s -X POST "${{ env.SLACK_WEBHOOK_URL }}" \
+            -H 'Content-Type: application/json' \
+            -d "{\"attachments\": [{\"color\": \"${{ steps.status.outputs.color }}\", \"title\": \"AFIS Staging Deployment ${{ steps.status.outputs.overall | upper }}\", \"text\": \"${{ steps.message.outputs.message }}\", \"footer\": \"GitHub Actions\", \"ts\": $(date +%s)}]}"
+
+      - name: Send Discord notification
+        if: env.DISCORD_WEBHOOK_URL != ''
+        run: |
+          curl -s -X POST "${{ env.DISCORD_WEBHOOK_URL }}" \
+            -H 'Content-Type: application/json' \
+            -d "{\"embeds\": [{\"color\": ${{ steps.status.outputs.color == 'good' && '3066993' || steps.status.outputs.color == 'danger' && '15158332' || '15105570' }}, \"title\": \"AFIS Staging Deployment ${{ steps.status.outputs.overall | upper }}\", \"description\": \"${{ steps.message.outputs.message }}\", \"footer\": {\"text\": \"GitHub Actions\"}, \"timestamp\": \"$(date -u +"%Y-%m-%dT%H:%M:%SZ")\"}]}"
+
+      - name: Create GitHub Deployment Status
+        run: |
+          DEPLOYMENT_ID=$(gh api repos/${{ github.repository }}/deployments \
+            --jq '.[] | select(.environment=="staging" and .ref=="${{ github.sha }}") | .id' | head -1)
+
+          if [[ -n "$DEPLOYMENT_ID" ]]; then
+            STATE="success"
+            [[ "${{ steps.status.outputs.overall }}" == "failure" ]] && STATE="failure"
+            [[ "${{ steps.status.outputs.overall }}" == "skipped" ]] && STATE="inactive"
+
+            gh api repos/${{ github.repository }}/deployments/${DEPLOYMENT_ID}/statuses \
+              --method POST \
+              -f state=${STATE} \
+              -f environment=staging \
+              -f description="Staging deployment ${{ steps.status.outputs.overall }}" \
+              -f environment_url="${{ steps.urls.outputs.frontend_url }}" || true
+          fi
+
+  # ===========================
+  # AUTOMATIC ROLLBACK
+  # ===========================
+  rollback-on-failure:
+    name: Rollback on Failure
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [deploy-staging, integration-tests, smoke-tests]
+    if: failure() && needs.deploy-staging.result == 'success'
+    permissions:
+      contents: read
+      id-token: write
+      packages: read
+    environment: staging
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up kubectl
+        uses: azure/k8s-set-context@v4
+        with:
+          kubeconfig: ${{ secrets.STAGING_KUBECONFIG }}
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: ${{ env.HELM_VERSION }}
+
+      - name: Get previous revision
+        id: prev-revision
+        run: |
+          PREV_REVISION=$(helm history afis-backend -n ${{ env.STAGING_NAMESPACE }} --max=2 -o json | jq -r '.[0].revision')
+          echo "revision=$PREV_REVISION" >> $GITHUB_OUTPUT
+
+      - name: Rollback backend
+        run: |
+          echo "Rolling back backend to revision ${{ steps.prev-revision.outputs.revision }}..."
+          helm rollback afis-backend ${{ steps.prev-revision.outputs.revision }} -n ${{ env.STAGING_NAMESPACE }} --wait --timeout=5m
+
+      - name: Rollback frontend
+        run: |
+          PREV_REVISION=$(helm history afis-frontend -n ${{ env.STAGING_NAMESPACE }} --max=2 -o json | jq -r '.[0].revision')
+          echo "Rolling back frontend to revision $PREV_REVISION..."
+          helm rollback afis-frontend $PREV_REVISION -n ${{ env.STAGING_NAMESPACE }} --wait --timeout=5m
+
+      - name: Verify rollback
+        run: |
+          kubectl rollout status deployment/afis-backend -n ${{ env.STAGING_NAMESPACE }} --timeout=120s
+          kubectl rollout status deployment/afis-frontend -n ${{ env.STAGING_NAMESPACE }} --timeout=120s
+          echo "✓ Rollback completed successfully"
+
+      - name: Send rollback notification
+        if: env.SLACK_WEBHOOK_URL != ''
+        run: |
+          MESSAGE="🔄 **AFIS Staging Auto-Rollback Completed**\n"
+          MESSAGE+="• Previous deployment failed health/integration tests\n"
+          MESSAGE+="• Rolled back to previous revision\n"
+          MESSAGE+="• Run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+          curl -s -X POST "${{ env.SLACK_WEBHOOK_URL }}" \
+            -H 'Content-Type: application/json' \
+            -d "{\"attachments\": [{\"color\": \"warning\", \"title\": \"AFIS Staging Auto-Rollback\", \"text\": \"$MESSAGE\", \"footer\": \"GitHub Actions\", \"ts\": $(date +%s)}]}"

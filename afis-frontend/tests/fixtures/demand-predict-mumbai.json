@@ -1,0 +1,656 @@
+{
+  "Coal": {
+    "success": true,
+    "message": "Success",
+    "data": {
+      "predictions": [
+        {
+          "month": "November 2026",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 125,
+          "confidence": 90,
+          "dataSource": "MongoDB + regression"
+        },
+        {
+          "month": "December 2026",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 142,
+          "confidence": 83,
+          "dataSource": "MongoDB + regression"
+        },
+        {
+          "month": "January 2027",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 131,
+          "confidence": 76,
+          "dataSource": "MongoDB + regression"
+        },
+        {
+          "month": "February 2027",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 148,
+          "confidence": 69,
+          "dataSource": "MongoDB + regression"
+        }
+      ],
+      "historical": [
+        {
+          "month": "November 2025",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 252000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "December 2025",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 256667,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "January 2026",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 214667,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "February 2026",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 221667,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "March 2026",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 238000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "April 2026",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 228667,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "May 2026",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 224000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "June 2026",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 210000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "July 2026",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 205333,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "August 2026",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 207667,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "September 2026",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 0,
+          "predictedDemand": 221667,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "October 2026",
+          "station": "Mumbai",
+          "commodity": "Coal",
+          "actualDemand": 348,
+          "predictedDemand": 348,
+          "confidence": 92,
+          "dataSource": "MongoDB bookings"
+        }
+      ],
+      "topStations": [
+        {
+          "station": "Varanasi",
+          "totalDemand": 70393,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Raipur",
+          "totalDemand": 53104,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Mysuru",
+          "totalDemand": 27874,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Coimbatore",
+          "totalDemand": 20701,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Nagpur",
+          "totalDemand": 18158,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Vizag",
+          "totalDemand": 18108,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Chennai",
+          "totalDemand": 18067,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Mumbai",
+          "totalDemand": 17344,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Delhi",
+          "totalDemand": 16330,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Vijayawada",
+          "totalDemand": 15474,
+          "dataSource": "MongoDB bookings"
+        }
+      ],
+      "meta": {
+        "station": "Mumbai",
+        "commodity": "Coal",
+        "monthsAhead": 4,
+        "model": "Linear Regression Baseline",
+        "confidenceScore": 50,
+        "lowConfidence": true,
+        "status": "insufficient_data",
+        "dataSource": "baseline-estimate",
+        "message": "Fewer than 6 operational observations available (1 found). Using conservative baseline."
+      }
+    },
+    "timestamp": "2026-10-26T13:59:40.611Z"
+  },
+  "Steel": {
+    "success": true,
+    "message": "Success",
+    "data": {
+      "predictions": [
+        {
+          "month": "November 2026",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 288000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate (seasonal)"
+        },
+        {
+          "month": "December 2026",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 293333,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate (seasonal)"
+        },
+        {
+          "month": "January 2027",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 245333,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate (seasonal)"
+        },
+        {
+          "month": "February 2027",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 253333,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate (seasonal)"
+        }
+      ],
+      "historical": [
+        {
+          "month": "November 2025",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 288000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "December 2025",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 293333,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "January 2026",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 245333,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "February 2026",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 253333,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "March 2026",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 272000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "April 2026",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 261333,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "May 2026",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 256000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "June 2026",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 240000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "July 2026",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 234667,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "August 2026",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 237333,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "September 2026",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 253333,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "October 2026",
+          "station": "Mumbai",
+          "commodity": "Steel",
+          "actualDemand": 0,
+          "predictedDemand": 280000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        }
+      ],
+      "topStations": [
+        {
+          "station": "Varanasi",
+          "totalDemand": 70393,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Raipur",
+          "totalDemand": 53104,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Mysuru",
+          "totalDemand": 27874,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Coimbatore",
+          "totalDemand": 20701,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Nagpur",
+          "totalDemand": 18158,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Vizag",
+          "totalDemand": 18108,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Chennai",
+          "totalDemand": 18067,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Mumbai",
+          "totalDemand": 17344,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Delhi",
+          "totalDemand": 16330,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Vijayawada",
+          "totalDemand": 15474,
+          "dataSource": "MongoDB bookings"
+        }
+      ],
+      "meta": {
+        "station": "Mumbai",
+        "commodity": "Steel",
+        "monthsAhead": 4,
+        "model": "Linear Regression Baseline",
+        "confidenceScore": 50,
+        "lowConfidence": true,
+        "status": "insufficient_data",
+        "dataSource": "baseline-estimate",
+        "message": "Fewer than 6 operational observations available (0 found). Using conservative baseline."
+      }
+    },
+    "timestamp": "2026-10-26T13:59:40.760Z"
+  },
+  "Petroleum": {
+    "success": true,
+    "message": "Success",
+    "data": {
+      "predictions": [
+        {
+          "month": "November 2026",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 346,
+          "confidence": 90,
+          "dataSource": "MongoDB + regression"
+        },
+        {
+          "month": "December 2026",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 391,
+          "confidence": 83,
+          "dataSource": "MongoDB + regression"
+        },
+        {
+          "month": "January 2027",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 359,
+          "confidence": 76,
+          "dataSource": "MongoDB + regression"
+        },
+        {
+          "month": "February 2027",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 404,
+          "confidence": 69,
+          "dataSource": "MongoDB + regression"
+        }
+      ],
+      "historical": [
+        {
+          "month": "November 2025",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 459000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "December 2025",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 467500,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "January 2026",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 391000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "February 2026",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 403750,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "March 2026",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 433500,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "April 2026",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 416500,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "May 2026",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 408000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "June 2026",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 382500,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "July 2026",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 374000,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "August 2026",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 378250,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        },
+        {
+          "month": "September 2026",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 1113,
+          "predictedDemand": 1113,
+          "confidence": 92,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "month": "October 2026",
+          "station": "Mumbai",
+          "commodity": "Petroleum",
+          "actualDemand": 0,
+          "predictedDemand": 446250,
+          "confidence": 45,
+          "dataSource": "IR baseline estimate"
+        }
+      ],
+      "topStations": [
+        {
+          "station": "Varanasi",
+          "totalDemand": 70393,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Raipur",
+          "totalDemand": 53104,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Mysuru",
+          "totalDemand": 27874,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Coimbatore",
+          "totalDemand": 20701,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Nagpur",
+          "totalDemand": 18158,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Vizag",
+          "totalDemand": 18108,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Chennai",
+          "totalDemand": 18067,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Mumbai",
+          "totalDemand": 17344,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Delhi",
+          "totalDemand": 16330,
+          "dataSource": "MongoDB bookings"
+        },
+        {
+          "station": "Vijayawada",
+          "totalDemand": 15474,
+          "dataSource": "MongoDB bookings"
+        }
+      ],
+      "meta": {
+        "station": "Mumbai",
+        "commodity": "Petroleum",
+        "monthsAhead": 4,
+        "model": "Linear Regression Baseline",
+        "confidenceScore": 50,
+        "lowConfidence": true,
+        "status": "insufficient_data",
+        "dataSource": "baseline-estimate",
+        "message": "Fewer than 6 operational observations available (1 found). Using conservative baseline."
+      }
+    },
+    "timestamp": "2026-10-26T13:59:41.238Z"
+  }
+}

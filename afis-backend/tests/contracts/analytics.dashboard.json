@@ -1,0 +1,18 @@
+{
+  "description": "GET /api/analytics/dashboard — dashboard KPIs",
+  "status": 200,
+  "shape": {
+    "success": "boolean",
+    "message": "string",
+    "timestamp": "string",
+    "data": {
+      "kpi": "object",
+      "freightStatusBreakdown": "array",
+      "wagonUtilization": "object",
+      "routeStats": "array",
+      "alertSeverityBreakdown": "array",
+      "monthlyTrend": "array",
+      "topCommodities": "array"
+    }
+  }
+}

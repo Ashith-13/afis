@@ -1,0 +1,8 @@
+# afis-frontend .dockerignore
+node_modules
+dist
+coverage
+.env
+.env.local
+.git
+.DS_Store

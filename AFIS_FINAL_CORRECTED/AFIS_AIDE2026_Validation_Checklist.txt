@@ -1,0 +1,122 @@
+================================================================================
+AFIS AIDE 2026 — FINAL COMPREHENSIVE VALIDATION & AUDIT CHECKLIST
+================================================================================
+Timestamp: 2026-10-20
+Manuscript Artifact: AFIS_AIDE2026_Final_Corrected.docx / .pdf
+Template: Hinweis Research Word Template (media_1792409738896_547afad0.docx)
+Audit Status: Pre-Submission Scientific & Formatting Audit Complete
+Verdict: PENDING MANDATORY HUMAN AUTHOR CONFIRMATION (NOT CAMERA-READY)
+--------------------------------------------------------------------------------
+
+[SECTION 1: MANDATORY RULES & DATA HORIZON]
+  [PASS] Backup preserved of all original files; no existing files overwritten destructively.
+  [PASS] Primary manuscript identified: AFIS_AIDE2026_Revised_Manuscript_Final.
+  [PASS] Official editable Word template used: media_1792409738896_547afad0.docx.
+  [PASS] Data horizon explicitly specified as 36 monthly observations from April 2021 to March 2024 (FY 2021–22 through FY 2023–24). No unverified claims regarding later data.
+  [PASS] Zero invented citations, experimental outputs, author consents, or live railway validation claims.
+
+[SECTION 2: AUTHOR DETAILS & TITLE]
+  [PASS] Full 6-author metadata populated from author IEEE paper:
+         - S. Steffi Nivedita (steffi.nivedita@bitm.edu.in)
+         - Pratibha Mishra (prathibhamishra@bitm.edu.in)
+         - A. Keerthi (appala.akeerthi@gmail.com)
+         - A. Rashmi (apagundirashmi@gmail.com)
+         - G. Likitha (glikitha46@gmail.com)
+         - Harika K. (kapuharikareddy@gmail.com)
+         - Affiliation: Dept of CSE, Ballari Institute of Technology & Management, Ballari, Karnataka, India
+  [PENDING] Co-author order, active emails, affiliations, and written submission consent require human confirmation (extracted from earlier IEEE paper; not independently verified).
+  [PASS] Revised title verified: 'A Decision-Support Framework for Corridor Routing, Wagon Allocation and Demand Forecasting on a Representative Indian Railway Subgraph'
+  [PASS] 'Autonomous' claim removed from title to prevent misrepresentation as live train auto-pilot.
+
+[SECTION 3: ABSTRACT]
+  [PASS] Abstract word count: EXACTLY 248 WORDS (strictly within 200–250 word limit).
+  [PASS] Covers: problem context, 23-node 33-corridor representative subgraph, 506 O-D pairs, routing (Dijkstra, Yen K=3), allocation (SCIP MILP vs greedy), forecasting (36-month MoR data), headline results, and explicit limitations.
+  [PASS] No repeated figures, promotional wording, or claims of production deployment.
+
+[SECTION 4: CORRIDOR TOPOLOGY & DETOUR RECONCILIATION]
+  [PASS] Graph topology verified directly on hubs.json (23 nodes, 33 corridors, 66 directed edges).
+  [PASS] Baseline route: Mumbai -> Surat -> Ahmedabad -> Jaipur -> Delhi (1,464 km, 58.6 h at 25 km/h).
+  [PASS] Blocked link: Mumbai–Surat (d_link = 263 km).
+  [PASS] Detour route: Mumbai -> Pune -> Nagpur -> Bhopal -> Agra -> Delhi (1,879 km, 75.2 h).
+  [PASS] Stated difference: 1,879 - 1,464 = +415 km (+28.35% detour dilation).
+  [PASS] Analytical equality threshold verified: m* = 1 + 415/263 ≈ 2.578.
+  [PASS] Severe obstruction detour tested and verified at m = 10.0.
+  [PASS] Figure 2 re-rendered with exact 33 corridors; Figure 4 schematic explicitly includes Nagpur.
+
+[SECTION 5: SCENARIO F & MILP FORMULATION]
+  [PASS] Constraint (16) explicitly defined as a static inbound buffer constraint (not dynamic yard tracking).
+  [PASS] Discrete wagon payload semantics and over-allocation bound constraint (17) formulated.
+  [PASS] Post-solve reporting logic verified: actual served demand evaluated as min(Q_d, sum C_w x_wd).
+  [PASS] Nominal capacity (4,911.0 t) distinguishes from actual fulfilled tonnage (4,457.7 t; 453.3 t unutilized capacity).
+  [PASS] Weather alert in Scenario F explicitly stated as clear (omega = 0, W = 0), evaluating weather term to 0.
+  [PASS] Operational trade-off verified:
+         - Greedy: 21,622.0 empty-km, 4,222.2 t fulfilled, 733.9 t unmet (High 254.5, Med 309.5, Low 169.9), Z = 2,083,022.0 pts.
+         - MILP: 25,167.0 empty-km (+3,545 km / +16.40%), 4,457.7 t fulfilled (+235.5 t: High +56.3, Med +56.8, Low +122.4), 498.4 t unmet, Z = 1,569,067.0 pts.
+         - Unmet penalty reduction alone: 2,061,400.0 - 1,543,900.0 = 517,500.0 penalty points.
+         - Additional empty haulage cost: 25,167.0 - 21,622.0 = +3,545.0 points.
+         - Net objective reduction: 517,500.0 - 3,545.0 = 513,955.0 points (24.67% total objective cost reduction).
+  [PASS] Solver status: OPTIMAL (SCIP 9.0 solved to proven global optimality with 0.0% gap).
+
+[SECTION 6: OBJECTIVE WEIGHTS & SENSITIVITY ANALYSIS]
+  [PASS] Dimensional trade-off ratio formalized: rho = P / beta_dist in [1,000, 10,000] wagon-km/t.
+  [PASS] Penalty points clearly designated as dimensionless operational trade-off metrics, not monetary currency.
+  [PASS] Dedicated Table V added to manuscript presenting empirical sensitivity results.
+  [PASS] Live 7-point sensitivity benchmark executed on Scenario F across 0.01x to 10.00x baseline weights (against 25,167.0 km baseline):
+         - 0.01x: 12,464.0 km empty (-50.48%), 4,065.2 t fulfilled, 890.9 t unmet (OPTIMAL, 0.00% gap)
+         - 0.10x: 21,699.0 km empty (-13.78%), 4,451.6 t fulfilled, 504.5 t unmet (OPTIMAL, 0.00% gap)
+         - 0.50x: 25,167.0 km empty (+0.00%), 4,457.7 t fulfilled, 498.4 t unmet (OPTIMAL, 0.00% gap)
+         - 1.00x: 25,167.0 km empty (Baseline 0.00%), 4,457.7 t fulfilled, 498.4 t unmet (OPTIMAL, 0.00% gap)
+         - 2.00x: 25,167.0 km empty (+0.00%), 4,457.7 t fulfilled, 498.4 t unmet (OPTIMAL, 0.00% gap)
+         - 5.00x: 26,054.0 km empty (+3.52%), 4,457.9 t fulfilled, 498.2 t unmet (OPTIMAL, 0.00% gap)
+         - 10.00x: 25,811.0 km empty (+2.56%), 4,457.9 t fulfilled, 498.2 t unmet (OPTIMAL, 0.00% gap)
+  [PASS] Invariance proven across 0.50x to 2.00x baseline weights (rho in [500, 20,000]).
+  [PASS] Exact percentage deltas for 5.00x (+3.52%) and 10.00x (+2.56%) reported accurately.
+
+[SECTION 7: FORECASTING WARNING COUNTS & POL SERIES]
+  [PASS] Reconciled SARIMAX warning counts directly via Python warnings.catch_warnings() on statsmodels:
+         - Total fits: 110 (60 at h=1, 50 at h=3 across 5 commodities)
+         - Fits with at least one warning: 110 (100% of fits)
+         - Total emitted warning events: 248 (135 at h=1, 113 at h=3)
+         - Complete 4-category breakdown: 110 DeprecationWarning, 110 UserWarning, 18 ConvergenceWarning (10 at h=1, 8 at h=3), 10 RuntimeWarning (5 at h=1, 5 at h=3)
+         - Non-convergent fits: exactly 18 fits (16.36%)
+         - Numerical inversion anomaly fits: exactly 10 fits (9.09%)
+  [PASS] Convergent subset evaluated: at h=1, convergent SARIMAX (50 fits, MAPE=0.54%, MAE=0.088 MT) matches ETS (60 fits, MAPE=0.54%, MAE=0.112 MT).
+  [PASS] Holt-Winters ETS convergence reliability: 110 fits, ZERO warnings (100% numerical convergence).
+  [PASS] 3-part operational rationale for ETS established (convergence reliability, parameter simplicity, parity on well-conditioned series).
+  [PASS] POL deterministic increment mechanism proven from raw data:
+         - yt = yt-12 + 0.20 MT identically for all 36 months (std dev = 0.000000 MT)
+         - Double differencing (1 - B)(1 - B12) yt = 0.00 MT exactly across all 23 observations
+         - Fig. 7 generated and embedded showing parallel trajectories and constant +0.2 MT step.
+
+[SECTION 8: SYNTHETIC SCENARIOS DISCLOSURE]
+  [PASS] Scenarios A through F explicitly disclosed as synthetic operational benchmark instances.
+  [PASS] Generation rules, fleet sizes (50 to 500 wagons), demand orders (10 to 100), and seed=505 documented.
+
+[SECTION 9: WEATHER ROUTING INVARIANCE PROOF]
+  [PASS] Algebraic proof derived showing uniform scaling by (1 + omega_bar) > 0 preserves shortest-path order.
+  [PASS] Qualified as a mathematical property of uniform scaling, distinguishing it from localized disruptions.
+
+[SECTION 10: TERMINOLOGY & SPEED CITATION]
+  [PASS] 'Digital twin' replaced with 'kinematic progression simulation' and 'transit-time estimator'.
+  [PASS] 25 km/h freight speed correctly cited to official Ministry of Railways Year Book 2022–23 [10].
+  [PASS] OpenStreetMap correctly cited for broad-gauge track geometry and station distances [11].
+
+[SECTION 11: DATA & CODE AVAILABILITY]
+  [PASS] Removed all fabricated public GitHub URLs.
+  [PASS] Truthful availability statement: 'Datasets and optimization routines available upon reasonable request from corresponding author.'
+  [PASS] Data provenance: Ministry of Railways monthly freight loading series Resource ID: 9ef84268-d588-465a-a308-a864a43d0070.
+  [PASS] Test provenance and reproducible experimental logs archived in repository.
+
+[SECTION 12: FIGURES, TABLES & TEMPLATE COMPLIANCE]
+  [PASS] All 7 figures rendered at publication-quality 300 DPI:
+         - Fig. 1: AFIS Modular Decision-Support Architecture and Computational Workflow
+         - Fig. 2: Representative Indian Railways Broad-Gauge Trunk Network (23 Hubs, 33 Corridors)
+         - Fig. 3: Algorithmic Execution Latency Comparison (Log Scale)
+         - Fig. 4: Environmental Weather Impedance and Localized Corridor Detour Impact
+         - Fig. 5: Fleet Allocation Empty Wagon-Kilometer Comparison
+         - Fig. 6: Commodity Demand Forecasting MAPE Comparison
+         - Fig. 7: Empirical Verification of Deterministic Annual Increment in Petroleum Loading
+  [PASS] All 5 tables formatted with clean borders and light header shading (Tables I, II, III, IV, V).
+  [PASS] Word template margins (Top/Bottom 3.25 cm, Left 3.0 cm, Right 2.5 cm) and font sizes verified.
+  [PASS] Exported natively to PDF via Microsoft Word (14 pages, 2.2 MB).
+================================================================================

@@ -1,0 +1,15 @@
+{
+  "description": "GET /api/demand/predict — demand forecast",
+  "status": 200,
+  "shape": {
+    "success": "boolean",
+    "message": "string",
+    "timestamp": "string",
+    "data": {
+      "predictions": "array",
+      "historical": "array",
+      "topStations": "array",
+      "meta": "object"
+    }
+  }
+}

@@ -1,0 +1,163 @@
+ M .github/workflows/cd-production.yml
+ M .gitignore
+ M afis-backend/.env.example
+ M afis-backend/Dockerfile
+ M afis-backend/package-lock.json
+ M afis-backend/package.json
+ M afis-backend/scripts/create-admin.ts
+ M afis-backend/src/__tests__/contracts.test.ts
+ M afis-backend/src/__tests__/migrations.test.ts
+ M afis-backend/src/__tests__/security.test.ts
+ M afis-backend/src/__tests__/setup.ts
+ M afis-backend/src/__tests__/weather.test.ts
+ M afis-backend/src/app.ts
+ M afis-backend/src/config/database.ts
+ M afis-backend/src/config/env.ts
+ M afis-backend/src/config/redis.ts
+ M afis-backend/src/controllers/aiController.test.ts
+ M afis-backend/src/controllers/aiController.ts
+ M afis-backend/src/controllers/alertController.test.ts
+ M afis-backend/src/controllers/alertController.ts
+ M afis-backend/src/controllers/analyticsController.test.ts
+ M afis-backend/src/controllers/analyticsController.ts
+ M afis-backend/src/controllers/authController.test.ts
+ M afis-backend/src/controllers/authController.ts
+ M afis-backend/src/controllers/demandController.test.ts
+ M afis-backend/src/controllers/demandController.ts
+ M afis-backend/src/controllers/freightController.test.ts
+ M afis-backend/src/controllers/freightController.ts
+ M afis-backend/src/controllers/rakeController.test.ts
+ M afis-backend/src/controllers/rakeController.ts
+ M afis-backend/src/controllers/routeController.test.ts
+ M afis-backend/src/controllers/routeController.ts
+ M afis-backend/src/controllers/simulationController.test.ts
+ M afis-backend/src/controllers/simulationController.ts
+ M afis-backend/src/controllers/wagonController.test.ts
+ M afis-backend/src/controllers/wagonController.ts
+ M afis-backend/src/docs/swagger.ts
+ M afis-backend/src/metrics/prometheus.ts
+ M afis-backend/src/middleware/auditLog.test.ts
+ M afis-backend/src/middleware/auditLog.ts
+ M afis-backend/src/middleware/auth.test.ts
+ M afis-backend/src/middleware/auth.ts
+ M afis-backend/src/middleware/errorHandler.ts
+ M afis-backend/src/middleware/rateLimiter.test.ts
+ M afis-backend/src/middleware/rateLimiter.ts
+ M afis-backend/src/middleware/roleCheck.test.ts
+ M afis-backend/src/middleware/roleCheck.ts
+ M afis-backend/src/migrations/migrate.ts
+ M afis-backend/src/models/AuditLog.ts
+ M afis-backend/src/models/Forecast.ts
+ M afis-backend/src/models/FreightRequest.ts
+ M afis-backend/src/models/ModelRun.ts
+ M afis-backend/src/models/OptimizationRun.ts
+ M afis-backend/src/models/User.ts
+ M afis-backend/src/routes/authRoutes.ts
+ M afis-backend/src/routes/freightRoutes.ts
+ M afis-backend/src/routes/rakeRoutes.ts
+ M afis-backend/src/routes/wagonRoutes.ts
+ M afis-backend/src/services/congestionForecastService.test.ts
+ M afis-backend/src/services/congestionForecastService.ts
+ M afis-backend/src/services/delayPredictionService.test.ts
+ M afis-backend/src/services/delayPredictionService.ts
+ M afis-backend/src/services/demandPredictionService.test.ts
+ M afis-backend/src/services/demandPredictionService.ts
+ M afis-backend/src/services/digitalTwinService.ts
+ M afis-backend/src/services/routeOptimizationService.ts
+ M afis-backend/src/services/wagonDemandForecastService.test.ts
+ M afis-backend/src/services/wagonDemandForecastService.ts
+ M afis-backend/src/services/weatherService.ts
+ M afis-backend/src/utils/externalApiHealth.ts
+ M afis-backend/src/utils/jwt.ts
+ M afis-backend/src/utils/logger.ts
+ M afis-backend/src/utils/seedData.ts
+ M afis-backend/src/websocket/socketServer.ts
+ M afis-frontend/package-lock.json
+ M afis-frontend/src/App.tsx
+ M afis-frontend/src/components/shared/AIRecommendationsPanel.tsx
+ M afis-frontend/src/components/shared/KPICard.tsx
+ M afis-frontend/src/components/shared/StatusBadge.tsx
+ M afis-frontend/src/components/ui/sidebar.tsx
+ M afis-frontend/src/pages/Login.tsx
+ M afis-frontend/src/pages/industry/Booking.tsx
+ M afis-frontend/src/pages/industry/Dashboard.tsx
+ M afis-frontend/src/pages/industry/Tracking.tsx
+ M afis-frontend/src/pages/operations/AIControl.tsx
+ M afis-frontend/src/pages/operations/Alerts.tsx
+ M afis-frontend/src/pages/operations/Analytics.tsx
+ M afis-frontend/src/pages/operations/ApprovalWorkflow.tsx
+ M afis-frontend/src/pages/operations/Dashboard.tsx
+ M afis-frontend/src/pages/operations/DemandManagement.tsx
+ M afis-frontend/src/pages/operations/DigitalTwin.tsx
+ M afis-frontend/src/pages/operations/RakeFormation.tsx
+ M afis-frontend/src/pages/operations/RouteOptimization.tsx
+ M afis-frontend/src/pages/operations/WagonTracking.tsx
+ M prometheus/prometheus.yml
+?? .dockerignore
+?? .env.example
+?? afis-backend/.dockerignore
+?? afis-backend/scripts/audit-legacy-users-email.ts
+?? afis-backend/scripts/backfill-customer-ids.ts
+?? afis-backend/scripts/reconcile-audit-dead-letter.ts
+?? afis-backend/scripts/verify-audit-ledger.ts
+?? afis-backend/src/__tests__/auditLedger.test.ts
+?? afis-backend/src/__tests__/auditSecurity.test.ts
+?? afis-backend/src/__tests__/customerBackfill.test.ts
+?? afis-backend/src/__tests__/digitalTwinCongestionHardening.test.ts
+?? afis-backend/src/__tests__/envConfig.test.ts
+?? afis-backend/src/__tests__/fleetHardening.integration.test.ts
+?? afis-backend/src/__tests__/fleetHardening.unit.test.ts
+?? afis-backend/src/__tests__/healthCheckContract.test.ts
+?? afis-backend/src/__tests__/inboundEvents.test.ts
+?? afis-backend/src/__tests__/mlIntegration.test.ts
+?? afis-backend/src/__tests__/mongoTopologyStartup.test.ts
+?? afis-backend/src/__tests__/observabilityProductionHealth.test.ts
+?? afis-backend/src/__tests__/optimizationApproval.test.ts
+?? afis-backend/src/__tests__/redisReadiness.test.ts
+?? afis-backend/src/__tests__/socketSecurity.test.ts
+?? afis-backend/src/__tests__/spatialWeatherRouting.test.ts
+?? afis-backend/src/__tests__/steelDemandMetric.test.ts
+?? afis-backend/src/__tests__/tokenRevocation.realRedis.test.ts
+?? afis-backend/src/__tests__/tokenRevocation.test.ts
+?? afis-backend/src/__tests__/verifyFleetReplicaSet.ts
+?? afis-backend/src/__tests__/verifyRealTransactions.ts
+?? afis-backend/src/__tests__/wagonImport.test.ts
+?? afis-backend/src/config/eventProducers.ts
+?? afis-backend/src/controllers/inboundEventController.ts
+?? afis-backend/src/controllers/optimizationController.ts
+?? afis-backend/src/middleware/eventAuth.ts
+?? afis-backend/src/models/AuditBlock.ts
+?? afis-backend/src/models/InboundEvent.ts
+?? afis-backend/src/models/StationDailySlot.ts
+?? afis-backend/src/routes/eventRoutes.ts
+?? afis-backend/src/routes/optimizationRoutes.ts
+?? afis-backend/src/services/auditLedgerService.ts
+?? afis-backend/src/services/emailService.test.ts
+?? afis-backend/src/services/emailService.ts
+?? afis-backend/src/services/fleetCompatibilityService.ts
+?? afis-backend/src/services/mlClient.ts
+?? afis-backend/src/services/tariffService.test.ts
+?? afis-backend/src/services/tariffService.ts
+?? afis-backend/src/services/tokenRevocationService.ts
+?? afis-backend/src/utils/auditDeadLetter.ts
+?? afis-backend/src/utils/authPolicy.test.ts
+?? afis-backend/src/utils/authPolicy.ts
+?? afis-backend/src/utils/bookingStatePolicy.test.ts
+?? afis-backend/src/utils/bookingStatePolicy.ts
+?? afis-backend/src/utils/bookingWindowPolicy.test.ts
+?? afis-backend/src/utils/bookingWindowPolicy.ts
+?? afis-backend/src/utils/capacityGuard.test.ts
+?? afis-backend/src/utils/capacityGuard.ts
+?? afis-backend/src/utils/companyPolicy.test.ts
+?? afis-backend/src/utils/companyPolicy.ts
+?? afis-backend/src/utils/customerId.test.ts
+?? afis-backend/src/utils/customerId.ts
+?? afis-backend/src/validators/
+?? afis-frontend/.dockerignore
+?? afis-frontend/src/components/shared/FeatureExplanation.tsx
+?? afis-frontend/src/pages/Register.tsx
+?? afis-ml/
+?? docker-compose.yml
+?? docs/LIMITATIONS.md
+?? docs/RUNBOOK.md
+?? docs/research/

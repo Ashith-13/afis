@@ -1,0 +1,192 @@
+{
+  "timestamp": "2026-10-19T12:12:06Z",
+  "solver": "Google OR-Tools SCIP v9.x",
+  "scenarios": [
+    {
+      "scenario": "Scenario_A_Small",
+      "fleetWagons": 50,
+      "demandOrders": 10,
+      "fleetTonnage": 2986.0,
+      "demandTonnage": 2006.5,
+      "isDeficit": false,
+      "isTightYard": false,
+      "solverStatus": "OPTIMAL",
+      "emptyKmSavingsPct": 15.15,
+      "greedy": {
+        "emptyKm": 28556.0,
+        "loadedKm": 46776.0,
+        "utilizationPct": 72.0,
+        "fulfilledTonnes": 1872.1,
+        "unmetDemandTonnes": 134.4,
+        "runtimeMs": 0.21,
+        "assignedCount": 36,
+        "unassignedCount": 1
+      },
+      "ortoolsMip": {
+        "emptyKm": 24229.0,
+        "loadedKm": 43670.0,
+        "utilizationPct": 70.0,
+        "fulfilledTonnes": 1966.6,
+        "unmetDemandTonnes": 39.9,
+        "runtimeMs": 64.8,
+        "assignedCount": 35,
+        "unassignedCount": 3
+      }
+    },
+    {
+      "scenario": "Scenario_B_Medium",
+      "fleetWagons": 100,
+      "demandOrders": 25,
+      "fleetTonnage": 5973.0,
+      "demandTonnage": 3352.0,
+      "isDeficit": false,
+      "isTightYard": false,
+      "solverStatus": "OPTIMAL",
+      "emptyKmSavingsPct": 5.42,
+      "greedy": {
+        "emptyKm": 24357.0,
+        "loadedKm": 77890.0,
+        "utilizationPct": 55.0,
+        "fulfilledTonnes": 2824.1,
+        "unmetDemandTonnes": 527.9,
+        "runtimeMs": 0.58,
+        "assignedCount": 55,
+        "unassignedCount": 5
+      },
+      "ortoolsMip": {
+        "emptyKm": 23038.0,
+        "loadedKm": 78792.0,
+        "utilizationPct": 54.0,
+        "fulfilledTonnes": 2939.3,
+        "unmetDemandTonnes": 412.7,
+        "runtimeMs": 90.73,
+        "assignedCount": 54,
+        "unassignedCount": 7
+      }
+    },
+    {
+      "scenario": "Scenario_C_Large",
+      "fleetWagons": 250,
+      "demandOrders": 50,
+      "fleetTonnage": 15050.0,
+      "demandTonnage": 9196.4,
+      "isDeficit": false,
+      "isTightYard": false,
+      "solverStatus": "OPTIMAL",
+      "emptyKmSavingsPct": 10.44,
+      "greedy": {
+        "emptyKm": 49291.0,
+        "loadedKm": 222940.0,
+        "utilizationPct": 62.4,
+        "fulfilledTonnes": 8130.3,
+        "unmetDemandTonnes": 1066.1,
+        "runtimeMs": 2.52,
+        "assignedCount": 156,
+        "unassignedCount": 6
+      },
+      "ortoolsMip": {
+        "emptyKm": 44143.0,
+        "loadedKm": 226234.0,
+        "utilizationPct": 62.0,
+        "fulfilledTonnes": 8392.1,
+        "unmetDemandTonnes": 804.3,
+        "runtimeMs": 1757.02,
+        "assignedCount": 155,
+        "unassignedCount": 8
+      }
+    },
+    {
+      "scenario": "Scenario_D_Stress",
+      "fleetWagons": 500,
+      "demandOrders": 100,
+      "fleetTonnage": 29921.0,
+      "demandTonnage": 16990.8,
+      "isDeficit": false,
+      "isTightYard": false,
+      "solverStatus": "OPTIMAL",
+      "emptyKmSavingsPct": 5.74,
+      "greedy": {
+        "emptyKm": 41306.0,
+        "loadedKm": 391288.0,
+        "utilizationPct": 62.6,
+        "fulfilledTonnes": 16207.3,
+        "unmetDemandTonnes": 783.5,
+        "runtimeMs": 10.12,
+        "assignedCount": 313,
+        "unassignedCount": 5
+      },
+      "ortoolsMip": {
+        "emptyKm": 38936.0,
+        "loadedKm": 389007.0,
+        "utilizationPct": 62.2,
+        "fulfilledTonnes": 16886.8,
+        "unmetDemandTonnes": 104.0,
+        "runtimeMs": 3192.02,
+        "assignedCount": 311,
+        "unassignedCount": 8
+      }
+    },
+    {
+      "scenario": "Scenario_E_SupplyDeficit",
+      "fleetWagons": 100,
+      "demandOrders": 35,
+      "fleetTonnage": 5985.0,
+      "demandTonnage": 10047.0,
+      "isDeficit": true,
+      "isTightYard": false,
+      "solverStatus": "OPTIMAL",
+      "emptyKmSavingsPct": 14.91,
+      "greedy": {
+        "emptyKm": 62139.0,
+        "loadedKm": 118357.0,
+        "utilizationPct": 92.0,
+        "fulfilledTonnes": 5026.9,
+        "unmetDemandTonnes": 5020.1,
+        "runtimeMs": 0.63,
+        "assignedCount": 92,
+        "unassignedCount": 18
+      },
+      "ortoolsMip": {
+        "emptyKm": 52871.0,
+        "loadedKm": 126283.0,
+        "utilizationPct": 92.0,
+        "fulfilledTonnes": 5225.0,
+        "unmetDemandTonnes": 4822.0,
+        "runtimeMs": 114.67,
+        "assignedCount": 92,
+        "unassignedCount": 23
+      }
+    },
+    {
+      "scenario": "Scenario_F_YardConstrained",
+      "fleetWagons": 150,
+      "demandOrders": 30,
+      "fleetTonnage": 8967.0,
+      "demandTonnage": 4956.1,
+      "isDeficit": false,
+      "isTightYard": true,
+      "solverStatus": "OPTIMAL",
+      "emptyKmSavingsPct": -16.4,
+      "greedy": {
+        "emptyKm": 21622.0,
+        "loadedKm": 105460.0,
+        "utilizationPct": 55.33,
+        "fulfilledTonnes": 4222.2,
+        "unmetDemandTonnes": 733.9,
+        "runtimeMs": 1.22,
+        "assignedCount": 83,
+        "unassignedCount": 6
+      },
+      "ortoolsMip": {
+        "emptyKm": 25167.0,
+        "loadedKm": 103416.0,
+        "utilizationPct": 55.33,
+        "fulfilledTonnes": 4457.7,
+        "unmetDemandTonnes": 498.4,
+        "runtimeMs": 572.49,
+        "assignedCount": 83,
+        "unassignedCount": 6
+      }
+    }
+  ]
+}

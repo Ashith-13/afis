@@ -1,0 +1,7202 @@
+[
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 101,
+    "greedy": {
+      "total_requested_tonnes": 3352.0,
+      "total_fulfilled_tonnes": 2607.9,
+      "total_unmet_tonnes": 744.1,
+      "fulfillment_rate_pct": 77.8,
+      "empty_wagon_km": 19721.0,
+      "loaded_wagon_km": 72100.0,
+      "wagon_utilization_pct": 51.0,
+      "solver_duration_ms": 1.05,
+      "unmet_penalty_cost": 3103600.0,
+      "total_objective_z": 3123321.0,
+      "fulfilled_by_prio": {
+        "critical": 744.7,
+        "high": 793.3,
+        "medium": 512.6,
+        "low": 557.3
+      },
+      "unmet_by_prio": {
+        "critical": 186.9,
+        "high": 108.7,
+        "medium": 242.6,
+        "low": 205.9
+      },
+      "runtime_ms": 1.06
+    },
+    "milp": {
+      "total_requested_tonnes": 3352.0,
+      "total_fulfilled_tonnes": 2688.6,
+      "total_unmet_tonnes": 663.4,
+      "fulfillment_rate_pct": 80.21,
+      "empty_wagon_km": 15197.0,
+      "loaded_wagon_km": 72744.0,
+      "wagon_utilization_pct": 50.0,
+      "solver_duration_ms": 61.85,
+      "unmet_penalty_cost": 2939200.0,
+      "total_objective_z": 2954397.0,
+      "fulfilled_by_prio": {
+        "critical": 744.7,
+        "high": 794.3,
+        "medium": 592.3,
+        "low": 557.3
+      },
+      "unmet_by_prio": {
+        "critical": 186.9,
+        "high": 107.7,
+        "medium": 162.9,
+        "low": 205.9
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 65.32
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 102,
+    "greedy": {
+      "total_requested_tonnes": 3532.2,
+      "total_fulfilled_tonnes": 3098.5,
+      "total_unmet_tonnes": 433.7,
+      "fulfillment_rate_pct": 87.72,
+      "empty_wagon_km": 20716.0,
+      "loaded_wagon_km": 73052.0,
+      "wagon_utilization_pct": 62.0,
+      "solver_duration_ms": 1.02,
+      "unmet_penalty_cost": 533800.0,
+      "total_objective_z": 554516.0,
+      "fulfilled_by_prio": {
+        "critical": 107.3,
+        "high": 665.7,
+        "medium": 1571.1,
+        "low": 754.4
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 0.0,
+        "medium": 100.1,
+        "low": 333.6
+      },
+      "runtime_ms": 1.04
+    },
+    "milp": {
+      "total_requested_tonnes": 3532.2,
+      "total_fulfilled_tonnes": 3168.5,
+      "total_unmet_tonnes": 363.7,
+      "fulfillment_rate_pct": 89.7,
+      "empty_wagon_km": 19793.0,
+      "loaded_wagon_km": 73626.0,
+      "wagon_utilization_pct": 63.0,
+      "solver_duration_ms": 54.44,
+      "unmet_penalty_cost": 463800.0,
+      "total_objective_z": 483593.0,
+      "fulfilled_by_prio": {
+        "critical": 107.3,
+        "high": 665.7,
+        "medium": 1571.1,
+        "low": 824.4
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 0.0,
+        "medium": 100.1,
+        "low": 263.6
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 59.11
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 103,
+    "greedy": {
+      "total_requested_tonnes": 3476.5,
+      "total_fulfilled_tonnes": 2817.6,
+      "total_unmet_tonnes": 658.9,
+      "fulfillment_rate_pct": 81.05,
+      "empty_wagon_km": 16346.0,
+      "loaded_wagon_km": 81169.0,
+      "wagon_utilization_pct": 58.0,
+      "solver_duration_ms": 0.99,
+      "unmet_penalty_cost": 1132600.0,
+      "total_objective_z": 1148946.0,
+      "fulfilled_by_prio": {
+        "critical": 784.5,
+        "high": 423.3,
+        "medium": 746.2,
+        "low": 863.6
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 0.0,
+        "medium": 473.7,
+        "low": 185.2
+      },
+      "runtime_ms": 1.02
+    },
+    "milp": {
+      "total_requested_tonnes": 3476.5,
+      "total_fulfilled_tonnes": 2991.6,
+      "total_unmet_tonnes": 484.9,
+      "fulfillment_rate_pct": 86.05,
+      "empty_wagon_km": 21364.0,
+      "loaded_wagon_km": 81563.0,
+      "wagon_utilization_pct": 58.0,
+      "solver_duration_ms": 68.63,
+      "unmet_penalty_cost": 878600.0,
+      "total_objective_z": 899964.0,
+      "fulfilled_by_prio": {
+        "critical": 780.3,
+        "high": 404.4,
+        "medium": 939.6,
+        "low": 867.3
+      },
+      "unmet_by_prio": {
+        "critical": 4.2,
+        "high": 18.9,
+        "medium": 280.3,
+        "low": 181.5
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 72.8
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 104,
+    "greedy": {
+      "total_requested_tonnes": 3414.8,
+      "total_fulfilled_tonnes": 2557.2,
+      "total_unmet_tonnes": 857.6,
+      "fulfillment_rate_pct": 74.89,
+      "empty_wagon_km": 15017.0,
+      "loaded_wagon_km": 66704.0,
+      "wagon_utilization_pct": 51.0,
+      "solver_duration_ms": 0.94,
+      "unmet_penalty_cost": 1307200.0,
+      "total_objective_z": 1322217.0,
+      "fulfilled_by_prio": {
+        "critical": 989.0,
+        "high": 406.8,
+        "medium": 1071.9,
+        "low": 89.5
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 30.3,
+        "medium": 328.4,
+        "low": 498.9
+      },
+      "runtime_ms": 0.97
+    },
+    "milp": {
+      "total_requested_tonnes": 3414.8,
+      "total_fulfilled_tonnes": 2713.4,
+      "total_unmet_tonnes": 701.4,
+      "fulfillment_rate_pct": 79.46,
+      "empty_wagon_km": 20218.0,
+      "loaded_wagon_km": 67528.0,
+      "wagon_utilization_pct": 51.0,
+      "solver_duration_ms": 366.79,
+      "unmet_penalty_cost": 1056200.0,
+      "total_objective_z": 1076418.0,
+      "fulfilled_by_prio": {
+        "critical": 988.9,
+        "high": 386.6,
+        "medium": 1248.4,
+        "low": 89.5
+      },
+      "unmet_by_prio": {
+        "critical": 0.1,
+        "high": 50.5,
+        "medium": 151.9,
+        "low": 498.9
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 370.44
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 105,
+    "greedy": {
+      "total_requested_tonnes": 3880.3,
+      "total_fulfilled_tonnes": 2981.6,
+      "total_unmet_tonnes": 898.7,
+      "fulfillment_rate_pct": 76.84,
+      "empty_wagon_km": 21631.0,
+      "loaded_wagon_km": 76077.0,
+      "wagon_utilization_pct": 61.0,
+      "solver_duration_ms": 0.95,
+      "unmet_penalty_cost": 1494300.0,
+      "total_objective_z": 1515931.0,
+      "fulfilled_by_prio": {
+        "critical": 801.1,
+        "high": 702.4,
+        "medium": 1044.1,
+        "low": 434.0
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 0.0,
+        "medium": 595.6,
+        "low": 303.1
+      },
+      "runtime_ms": 0.97
+    },
+    "milp": {
+      "total_requested_tonnes": 3880.3,
+      "total_fulfilled_tonnes": 3068.1,
+      "total_unmet_tonnes": 812.2,
+      "fulfillment_rate_pct": 79.07,
+      "empty_wagon_km": 20073.0,
+      "loaded_wagon_km": 76123.0,
+      "wagon_utilization_pct": 61.0,
+      "solver_duration_ms": 44.65,
+      "unmet_penalty_cost": 1321300.0,
+      "total_objective_z": 1341373.0,
+      "fulfilled_by_prio": {
+        "critical": 801.1,
+        "high": 702.4,
+        "medium": 1130.6,
+        "low": 434.0
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 0.0,
+        "medium": 509.1,
+        "low": 303.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 48.14
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 106,
+    "greedy": {
+      "total_requested_tonnes": 3622.9,
+      "total_fulfilled_tonnes": 2110.2,
+      "total_unmet_tonnes": 1512.7,
+      "fulfillment_rate_pct": 58.25,
+      "empty_wagon_km": 24148.0,
+      "loaded_wagon_km": 59152.0,
+      "wagon_utilization_pct": 44.0,
+      "solver_duration_ms": 0.82,
+      "unmet_penalty_cost": 3416100.0,
+      "total_objective_z": 3440248.0,
+      "fulfilled_by_prio": {
+        "critical": 1133.7,
+        "high": 414.8,
+        "medium": 195.3,
+        "low": 366.4
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 242.0,
+        "medium": 935.4,
+        "low": 335.3
+      },
+      "runtime_ms": 0.84
+    },
+    "milp": {
+      "total_requested_tonnes": 3622.9,
+      "total_fulfilled_tonnes": 2328.8,
+      "total_unmet_tonnes": 1294.1,
+      "fulfillment_rate_pct": 64.28,
+      "empty_wagon_km": 21551.0,
+      "loaded_wagon_km": 57373.0,
+      "wagon_utilization_pct": 44.0,
+      "solver_duration_ms": 158.46,
+      "unmet_penalty_cost": 2598100.0,
+      "total_objective_z": 2619651.0,
+      "fulfilled_by_prio": {
+        "critical": 1112.3,
+        "high": 598.8,
+        "medium": 251.3,
+        "low": 366.4
+      },
+      "unmet_by_prio": {
+        "critical": 21.4,
+        "high": 58.0,
+        "medium": 879.4,
+        "low": 335.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 162.07
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 107,
+    "greedy": {
+      "total_requested_tonnes": 3452.3,
+      "total_fulfilled_tonnes": 3126.1,
+      "total_unmet_tonnes": 326.2,
+      "fulfillment_rate_pct": 90.55,
+      "empty_wagon_km": 25269.0,
+      "loaded_wagon_km": 83720.0,
+      "wagon_utilization_pct": 64.0,
+      "solver_duration_ms": 0.86,
+      "unmet_penalty_cost": 1471900.0,
+      "total_objective_z": 1497169.0,
+      "fulfilled_by_prio": {
+        "critical": 798.9,
+        "high": 1279.0,
+        "medium": 667.3,
+        "low": 380.9
+      },
+      "unmet_by_prio": {
+        "critical": 53.7,
+        "high": 165.6,
+        "medium": 0.0,
+        "low": 106.9
+      },
+      "runtime_ms": 0.88
+    },
+    "milp": {
+      "total_requested_tonnes": 3452.3,
+      "total_fulfilled_tonnes": 3179.1,
+      "total_unmet_tonnes": 273.2,
+      "fulfillment_rate_pct": 92.09,
+      "empty_wagon_km": 21734.0,
+      "loaded_wagon_km": 81615.0,
+      "wagon_utilization_pct": 63.0,
+      "solver_duration_ms": 82.56,
+      "unmet_penalty_cost": 1206900.0,
+      "total_objective_z": 1228634.0,
+      "fulfilled_by_prio": {
+        "critical": 798.9,
+        "high": 1332.0,
+        "medium": 667.3,
+        "low": 380.9
+      },
+      "unmet_by_prio": {
+        "critical": 53.7,
+        "high": 112.6,
+        "medium": 0.0,
+        "low": 106.9
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 86.27
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 108,
+    "greedy": {
+      "total_requested_tonnes": 3819.4,
+      "total_fulfilled_tonnes": 2805.1,
+      "total_unmet_tonnes": 1014.3,
+      "fulfillment_rate_pct": 73.44,
+      "empty_wagon_km": 25424.0,
+      "loaded_wagon_km": 67892.0,
+      "wagon_utilization_pct": 56.0,
+      "solver_duration_ms": 1.08,
+      "unmet_penalty_cost": 2654300.0,
+      "total_objective_z": 2679724.0,
+      "fulfilled_by_prio": {
+        "critical": 735.0,
+        "high": 1133.4,
+        "medium": 732.8,
+        "low": 203.9
+      },
+      "unmet_by_prio": {
+        "critical": 86.3,
+        "high": 129.1,
+        "medium": 346.9,
+        "low": 452.0
+      },
+      "runtime_ms": 1.13
+    },
+    "milp": {
+      "total_requested_tonnes": 3819.4,
+      "total_fulfilled_tonnes": 2956.3,
+      "total_unmet_tonnes": 863.1,
+      "fulfillment_rate_pct": 77.4,
+      "empty_wagon_km": 28565.0,
+      "loaded_wagon_km": 65822.0,
+      "wagon_utilization_pct": 54.0,
+      "solver_duration_ms": 95.15,
+      "unmet_penalty_cost": 2031800.0,
+      "total_objective_z": 2060365.0,
+      "fulfilled_by_prio": {
+        "critical": 779.7,
+        "high": 1120.9,
+        "medium": 851.8,
+        "low": 203.9
+      },
+      "unmet_by_prio": {
+        "critical": 41.6,
+        "high": 141.6,
+        "medium": 227.9,
+        "low": 452.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 98.34
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 109,
+    "greedy": {
+      "total_requested_tonnes": 3568.0,
+      "total_fulfilled_tonnes": 3048.6,
+      "total_unmet_tonnes": 519.4,
+      "fulfillment_rate_pct": 85.44,
+      "empty_wagon_km": 21386.0,
+      "loaded_wagon_km": 73613.0,
+      "wagon_utilization_pct": 60.0,
+      "solver_duration_ms": 1.24,
+      "unmet_penalty_cost": 1680900.0,
+      "total_objective_z": 1702286.0,
+      "fulfilled_by_prio": {
+        "critical": 987.4,
+        "high": 503.6,
+        "medium": 727.3,
+        "low": 830.3
+      },
+      "unmet_by_prio": {
+        "critical": 96.4,
+        "high": 2.7,
+        "medium": 283.1,
+        "low": 137.2
+      },
+      "runtime_ms": 1.28
+    },
+    "milp": {
+      "total_requested_tonnes": 3568.0,
+      "total_fulfilled_tonnes": 3160.2,
+      "total_unmet_tonnes": 407.8,
+      "fulfillment_rate_pct": 88.57,
+      "empty_wagon_km": 22077.0,
+      "loaded_wagon_km": 76833.0,
+      "wagon_utilization_pct": 61.0,
+      "solver_duration_ms": 71.26,
+      "unmet_penalty_cost": 1506900.0,
+      "total_objective_z": 1528977.0,
+      "fulfilled_by_prio": {
+        "critical": 988.0,
+        "high": 503.6,
+        "medium": 784.3,
+        "low": 884.3
+      },
+      "unmet_by_prio": {
+        "critical": 95.8,
+        "high": 2.7,
+        "medium": 226.1,
+        "low": 83.2
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 74.9
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 110,
+    "greedy": {
+      "total_requested_tonnes": 3613.9,
+      "total_fulfilled_tonnes": 2760.2,
+      "total_unmet_tonnes": 853.7,
+      "fulfillment_rate_pct": 76.38,
+      "empty_wagon_km": 22449.0,
+      "loaded_wagon_km": 78142.0,
+      "wagon_utilization_pct": 56.0,
+      "solver_duration_ms": 0.93,
+      "unmet_penalty_cost": 4871500.0,
+      "total_objective_z": 4893949.0,
+      "fulfilled_by_prio": {
+        "critical": 979.6,
+        "high": 310.4,
+        "medium": 733.2,
+        "low": 737.0
+      },
+      "unmet_by_prio": {
+        "critical": 443.3,
+        "high": 0.0,
+        "medium": 28.1,
+        "low": 382.3
+      },
+      "runtime_ms": 0.95
+    },
+    "milp": {
+      "total_requested_tonnes": 3613.9,
+      "total_fulfilled_tonnes": 2765.2,
+      "total_unmet_tonnes": 848.7,
+      "fulfillment_rate_pct": 76.52,
+      "empty_wagon_km": 20759.0,
+      "loaded_wagon_km": 77018.0,
+      "wagon_utilization_pct": 55.0,
+      "solver_duration_ms": 48.46,
+      "unmet_penalty_cost": 4829500.0,
+      "total_objective_z": 4850259.0,
+      "fulfilled_by_prio": {
+        "critical": 983.6,
+        "high": 310.4,
+        "medium": 734.2,
+        "low": 737.0
+      },
+      "unmet_by_prio": {
+        "critical": 439.3,
+        "high": 0.0,
+        "medium": 27.1,
+        "low": 382.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 51.84
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 101,
+    "greedy": {
+      "total_requested_tonnes": 3352.0,
+      "total_fulfilled_tonnes": 2605.9,
+      "total_unmet_tonnes": 746.1,
+      "fulfillment_rate_pct": 77.74,
+      "empty_wagon_km": 19974.0,
+      "loaded_wagon_km": 72584.0,
+      "wagon_utilization_pct": 51.0,
+      "solver_duration_ms": 0.87,
+      "unmet_penalty_cost": 3349600.0,
+      "total_objective_z": 3369574.0,
+      "fulfilled_by_prio": {
+        "critical": 744.7,
+        "high": 732.3,
+        "medium": 512.6,
+        "low": 616.3
+      },
+      "unmet_by_prio": {
+        "critical": 186.9,
+        "high": 169.7,
+        "medium": 242.6,
+        "low": 146.9
+      },
+      "runtime_ms": 0.89
+    },
+    "milp": {
+      "total_requested_tonnes": 3352.0,
+      "total_fulfilled_tonnes": 2715.1,
+      "total_unmet_tonnes": 636.9,
+      "fulfillment_rate_pct": 81.0,
+      "empty_wagon_km": 14043.0,
+      "loaded_wagon_km": 71939.0,
+      "wagon_utilization_pct": 50.0,
+      "solver_duration_ms": 45.11,
+      "unmet_penalty_cost": 3254800.0,
+      "total_objective_z": 3268843.0,
+      "fulfilled_by_prio": {
+        "critical": 744.7,
+        "high": 732.3,
+        "medium": 498.2,
+        "low": 739.9
+      },
+      "unmet_by_prio": {
+        "critical": 186.9,
+        "high": 169.7,
+        "medium": 257.0,
+        "low": 23.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 48.02
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 102,
+    "greedy": {
+      "total_requested_tonnes": 3532.2,
+      "total_fulfilled_tonnes": 2904.5,
+      "total_unmet_tonnes": 627.7,
+      "fulfillment_rate_pct": 82.23,
+      "empty_wagon_km": 17349.0,
+      "loaded_wagon_km": 68083.0,
+      "wagon_utilization_pct": 58.0,
+      "solver_duration_ms": 0.9,
+      "unmet_penalty_cost": 727800.0,
+      "total_objective_z": 745149.0,
+      "fulfilled_by_prio": {
+        "critical": 107.3,
+        "high": 665.7,
+        "medium": 1571.1,
+        "low": 560.4
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 0.0,
+        "medium": 100.1,
+        "low": 527.6
+      },
+      "runtime_ms": 0.92
+    },
+    "milp": {
+      "total_requested_tonnes": 3532.2,
+      "total_fulfilled_tonnes": 3019.8,
+      "total_unmet_tonnes": 512.4,
+      "fulfillment_rate_pct": 85.49,
+      "empty_wagon_km": 17802.0,
+      "loaded_wagon_km": 69464.0,
+      "wagon_utilization_pct": 59.0,
+      "solver_duration_ms": 33.06,
+      "unmet_penalty_cost": 631300.0,
+      "total_objective_z": 649102.0,
+      "fulfilled_by_prio": {
+        "critical": 107.3,
+        "high": 661.0,
+        "medium": 1571.1,
+        "low": 680.4
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 4.7,
+        "medium": 100.1,
+        "low": 407.6
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 36.87
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 103,
+    "greedy": {
+      "total_requested_tonnes": 3476.5,
+      "total_fulfilled_tonnes": 2671.5,
+      "total_unmet_tonnes": 805.0,
+      "fulfillment_rate_pct": 76.84,
+      "empty_wagon_km": 14608.0,
+      "loaded_wagon_km": 74287.0,
+      "wagon_utilization_pct": 54.0,
+      "solver_duration_ms": 0.9,
+      "unmet_penalty_cost": 1349300.0,
+      "total_objective_z": 1363908.0,
+      "fulfilled_by_prio": {
+        "critical": 784.5,
+        "high": 423.3,
+        "medium": 675.6,
+        "low": 788.1
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 0.0,
+        "medium": 544.3,
+        "low": 260.7
+      },
+      "runtime_ms": 0.92
+    },
+    "milp": {
+      "total_requested_tonnes": 3476.5,
+      "total_fulfilled_tonnes": 2907.8,
+      "total_unmet_tonnes": 568.7,
+      "fulfillment_rate_pct": 83.64,
+      "empty_wagon_km": 19462.0,
+      "loaded_wagon_km": 73862.0,
+      "wagon_utilization_pct": 54.0,
+      "solver_duration_ms": 42.2,
+      "unmet_penalty_cost": 968000.0,
+      "total_objective_z": 987462.0,
+      "fulfilled_by_prio": {
+        "critical": 780.3,
+        "high": 404.4,
+        "medium": 934.0,
+        "low": 789.1
+      },
+      "unmet_by_prio": {
+        "critical": 4.2,
+        "high": 18.9,
+        "medium": 285.9,
+        "low": 259.7
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 45.61
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 104,
+    "greedy": {
+      "total_requested_tonnes": 3414.8,
+      "total_fulfilled_tonnes": 2469.4,
+      "total_unmet_tonnes": 945.4,
+      "fulfillment_rate_pct": 72.31,
+      "empty_wagon_km": 16796.0,
+      "loaded_wagon_km": 67041.0,
+      "wagon_utilization_pct": 50.0,
+      "solver_duration_ms": 0.86,
+      "unmet_penalty_cost": 1659800.0,
+      "total_objective_z": 1676596.0,
+      "fulfilled_by_prio": {
+        "critical": 989.0,
+        "high": 347.8,
+        "medium": 1043.1,
+        "low": 89.5
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 89.3,
+        "medium": 357.2,
+        "low": 498.9
+      },
+      "runtime_ms": 0.88
+    },
+    "milp": {
+      "total_requested_tonnes": 3414.8,
+      "total_fulfilled_tonnes": 2659.6,
+      "total_unmet_tonnes": 755.2,
+      "fulfillment_rate_pct": 77.88,
+      "empty_wagon_km": 16807.0,
+      "loaded_wagon_km": 65986.0,
+      "wagon_utilization_pct": 50.0,
+      "solver_duration_ms": 142.45,
+      "unmet_penalty_cost": 1461800.0,
+      "total_objective_z": 1478607.0,
+      "fulfilled_by_prio": {
+        "critical": 988.9,
+        "high": 326.6,
+        "medium": 1136.6,
+        "low": 207.5
+      },
+      "unmet_by_prio": {
+        "critical": 0.1,
+        "high": 110.5,
+        "medium": 263.7,
+        "low": 380.9
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 147.03
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 105,
+    "greedy": {
+      "total_requested_tonnes": 3880.3,
+      "total_fulfilled_tonnes": 2947.1,
+      "total_unmet_tonnes": 933.2,
+      "fulfillment_rate_pct": 75.95,
+      "empty_wagon_km": 20559.0,
+      "loaded_wagon_km": 73824.0,
+      "wagon_utilization_pct": 59.0,
+      "solver_duration_ms": 0.87,
+      "unmet_penalty_cost": 1613400.0,
+      "total_objective_z": 1633959.0,
+      "fulfilled_by_prio": {
+        "critical": 791.7,
+        "high": 702.4,
+        "medium": 1044.1,
+        "low": 408.9
+      },
+      "unmet_by_prio": {
+        "critical": 9.4,
+        "high": 0.0,
+        "medium": 595.6,
+        "low": 328.2
+      },
+      "runtime_ms": 0.89
+    },
+    "milp": {
+      "total_requested_tonnes": 3880.3,
+      "total_fulfilled_tonnes": 3035.6,
+      "total_unmet_tonnes": 844.7,
+      "fulfillment_rate_pct": 78.23,
+      "empty_wagon_km": 22141.0,
+      "loaded_wagon_km": 73606.0,
+      "wagon_utilization_pct": 59.0,
+      "solver_duration_ms": 165.33,
+      "unmet_penalty_cost": 1420400.0,
+      "total_objective_z": 1442541.0,
+      "fulfilled_by_prio": {
+        "critical": 793.7,
+        "high": 702.4,
+        "medium": 1130.6,
+        "low": 408.9
+      },
+      "unmet_by_prio": {
+        "critical": 7.4,
+        "high": 0.0,
+        "medium": 509.1,
+        "low": 328.2
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 169.6
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 106,
+    "greedy": {
+      "total_requested_tonnes": 3622.9,
+      "total_fulfilled_tonnes": 2056.6,
+      "total_unmet_tonnes": 1566.3,
+      "fulfillment_rate_pct": 56.77,
+      "empty_wagon_km": 22165.0,
+      "loaded_wagon_km": 55251.0,
+      "wagon_utilization_pct": 42.0,
+      "solver_duration_ms": 0.8,
+      "unmet_penalty_cost": 3543500.0,
+      "total_objective_z": 3565665.0,
+      "fulfilled_by_prio": {
+        "critical": 1125.5,
+        "high": 414.8,
+        "medium": 195.3,
+        "low": 321.0
+      },
+      "unmet_by_prio": {
+        "critical": 8.2,
+        "high": 242.0,
+        "medium": 935.4,
+        "low": 380.7
+      },
+      "runtime_ms": 0.82
+    },
+    "milp": {
+      "total_requested_tonnes": 3622.9,
+      "total_fulfilled_tonnes": 2224.9,
+      "total_unmet_tonnes": 1398.0,
+      "fulfillment_rate_pct": 61.41,
+      "empty_wagon_km": 19117.0,
+      "loaded_wagon_km": 52561.0,
+      "wagon_utilization_pct": 41.0,
+      "solver_duration_ms": 130.65,
+      "unmet_penalty_cost": 2794500.0,
+      "total_objective_z": 2813617.0,
+      "fulfilled_by_prio": {
+        "critical": 1107.8,
+        "high": 599.8,
+        "medium": 195.3,
+        "low": 322.0
+      },
+      "unmet_by_prio": {
+        "critical": 25.9,
+        "high": 57.0,
+        "medium": 935.4,
+        "low": 379.7
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 135.32
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 107,
+    "greedy": {
+      "total_requested_tonnes": 3452.3,
+      "total_fulfilled_tonnes": 3172.4,
+      "total_unmet_tonnes": 279.9,
+      "fulfillment_rate_pct": 91.89,
+      "empty_wagon_km": 23943.0,
+      "loaded_wagon_km": 83105.0,
+      "wagon_utilization_pct": 63.0,
+      "solver_duration_ms": 0.98,
+      "unmet_penalty_cost": 1596000.0,
+      "total_objective_z": 1619943.0,
+      "fulfilled_by_prio": {
+        "critical": 790.8,
+        "high": 1264.0,
+        "medium": 629.8,
+        "low": 487.8
+      },
+      "unmet_by_prio": {
+        "critical": 61.8,
+        "high": 180.6,
+        "medium": 37.5,
+        "low": 0.0
+      },
+      "runtime_ms": 1.0
+    },
+    "milp": {
+      "total_requested_tonnes": 3452.3,
+      "total_fulfilled_tonnes": 3197.5,
+      "total_unmet_tonnes": 254.8,
+      "fulfillment_rate_pct": 92.62,
+      "empty_wagon_km": 23099.0,
+      "loaded_wagon_km": 80084.0,
+      "wagon_utilization_pct": 62.0,
+      "solver_duration_ms": 82.06,
+      "unmet_penalty_cost": 1279900.0,
+      "total_objective_z": 1302999.0,
+      "fulfilled_by_prio": {
+        "critical": 792.8,
+        "high": 1332.0,
+        "medium": 630.8,
+        "low": 441.9
+      },
+      "unmet_by_prio": {
+        "critical": 59.8,
+        "high": 112.6,
+        "medium": 36.5,
+        "low": 45.9
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 85.79
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 108,
+    "greedy": {
+      "total_requested_tonnes": 3819.4,
+      "total_fulfilled_tonnes": 2716.3,
+      "total_unmet_tonnes": 1103.1,
+      "fulfillment_rate_pct": 71.12,
+      "empty_wagon_km": 22534.0,
+      "loaded_wagon_km": 62957.0,
+      "wagon_utilization_pct": 52.0,
+      "solver_duration_ms": 1.04,
+      "unmet_penalty_cost": 3397800.0,
+      "total_objective_z": 3420334.0,
+      "fulfilled_by_prio": {
+        "critical": 711.7,
+        "high": 1006.9,
+        "medium": 793.8,
+        "low": 203.9
+      },
+      "unmet_by_prio": {
+        "critical": 109.6,
+        "high": 255.6,
+        "medium": 285.9,
+        "low": 452.0
+      },
+      "runtime_ms": 1.07
+    },
+    "milp": {
+      "total_requested_tonnes": 3819.4,
+      "total_fulfilled_tonnes": 2829.9,
+      "total_unmet_tonnes": 989.5,
+      "fulfillment_rate_pct": 74.09,
+      "empty_wagon_km": 26768.0,
+      "loaded_wagon_km": 62225.0,
+      "wagon_utilization_pct": 51.0,
+      "solver_duration_ms": 148.99,
+      "unmet_penalty_cost": 3142600.0,
+      "total_objective_z": 3169368.0,
+      "fulfilled_by_prio": {
+        "critical": 719.7,
+        "high": 994.9,
+        "medium": 911.4,
+        "low": 203.9
+      },
+      "unmet_by_prio": {
+        "critical": 101.6,
+        "high": 267.6,
+        "medium": 168.3,
+        "low": 452.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 152.54
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 109,
+    "greedy": {
+      "total_requested_tonnes": 3568.0,
+      "total_fulfilled_tonnes": 2948.2,
+      "total_unmet_tonnes": 619.8,
+      "fulfillment_rate_pct": 82.63,
+      "empty_wagon_km": 18450.0,
+      "loaded_wagon_km": 71420.0,
+      "wagon_utilization_pct": 57.0,
+      "solver_duration_ms": 0.96,
+      "unmet_penalty_cost": 2718900.0,
+      "total_objective_z": 2737350.0,
+      "fulfilled_by_prio": {
+        "critical": 890.0,
+        "high": 503.6,
+        "medium": 666.3,
+        "low": 888.3
+      },
+      "unmet_by_prio": {
+        "critical": 193.8,
+        "high": 2.7,
+        "medium": 344.1,
+        "low": 79.2
+      },
+      "runtime_ms": 0.98
+    },
+    "milp": {
+      "total_requested_tonnes": 3568.0,
+      "total_fulfilled_tonnes": 2963.2,
+      "total_unmet_tonnes": 604.8,
+      "fulfillment_rate_pct": 83.05,
+      "empty_wagon_km": 20294.0,
+      "loaded_wagon_km": 71420.0,
+      "wagon_utilization_pct": 57.0,
+      "solver_duration_ms": 36.38,
+      "unmet_penalty_cost": 2586900.0,
+      "total_objective_z": 2607194.0,
+      "fulfilled_by_prio": {
+        "critical": 903.0,
+        "high": 503.6,
+        "medium": 666.3,
+        "low": 890.3
+      },
+      "unmet_by_prio": {
+        "critical": 180.8,
+        "high": 2.7,
+        "medium": 344.1,
+        "low": 77.2
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 40.06
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 110,
+    "greedy": {
+      "total_requested_tonnes": 3613.9,
+      "total_fulfilled_tonnes": 2502.9,
+      "total_unmet_tonnes": 1111.0,
+      "fulfillment_rate_pct": 69.26,
+      "empty_wagon_km": 16235.0,
+      "loaded_wagon_km": 68124.0,
+      "wagon_utilization_pct": 50.0,
+      "solver_duration_ms": 0.91,
+      "unmet_penalty_cost": 5845000.0,
+      "total_objective_z": 5861235.0,
+      "fulfilled_by_prio": {
+        "critical": 906.8,
+        "high": 310.4,
+        "medium": 672.2,
+        "low": 613.5
+      },
+      "unmet_by_prio": {
+        "critical": 516.1,
+        "high": 0.0,
+        "medium": 89.1,
+        "low": 505.8
+      },
+      "runtime_ms": 0.92
+    },
+    "milp": {
+      "total_requested_tonnes": 3613.9,
+      "total_fulfilled_tonnes": 2567.4,
+      "total_unmet_tonnes": 1046.5,
+      "fulfillment_rate_pct": 71.04,
+      "empty_wagon_km": 18573.0,
+      "loaded_wagon_km": 66198.0,
+      "wagon_utilization_pct": 49.0,
+      "solver_duration_ms": 38.35,
+      "unmet_penalty_cost": 5725000.0,
+      "total_objective_z": 5743573.0,
+      "fulfilled_by_prio": {
+        "critical": 913.8,
+        "high": 310.4,
+        "medium": 664.7,
+        "low": 678.5
+      },
+      "unmet_by_prio": {
+        "critical": 509.1,
+        "high": 0.0,
+        "medium": 96.6,
+        "low": 440.8
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 41.26
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 101,
+    "greedy": {
+      "total_requested_tonnes": 3352.0,
+      "total_fulfilled_tonnes": 2633.4,
+      "total_unmet_tonnes": 718.6,
+      "fulfillment_rate_pct": 78.56,
+      "empty_wagon_km": 18278.0,
+      "loaded_wagon_km": 70567.0,
+      "wagon_utilization_pct": 50.0,
+      "solver_duration_ms": 1.03,
+      "unmet_penalty_cost": 4250300.0,
+      "total_objective_z": 4268578.0,
+      "fulfilled_by_prio": {
+        "critical": 643.5,
+        "high": 732.3,
+        "medium": 495.2,
+        "low": 762.4
+      },
+      "unmet_by_prio": {
+        "critical": 288.1,
+        "high": 169.7,
+        "medium": 260.0,
+        "low": 0.8
+      },
+      "runtime_ms": 1.06
+    },
+    "milp": {
+      "total_requested_tonnes": 3352.0,
+      "total_fulfilled_tonnes": 2639.2,
+      "total_unmet_tonnes": 712.8,
+      "fulfillment_rate_pct": 78.74,
+      "empty_wagon_km": 15984.0,
+      "loaded_wagon_km": 70567.0,
+      "wagon_utilization_pct": 50.0,
+      "solver_duration_ms": 31.92,
+      "unmet_penalty_cost": 4215500.0,
+      "total_objective_z": 4231484.0,
+      "fulfilled_by_prio": {
+        "critical": 646.5,
+        "high": 732.3,
+        "medium": 497.2,
+        "low": 763.2
+      },
+      "unmet_by_prio": {
+        "critical": 285.1,
+        "high": 169.7,
+        "medium": 258.0,
+        "low": 0.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 34.59
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 102,
+    "greedy": {
+      "total_requested_tonnes": 3532.2,
+      "total_fulfilled_tonnes": 2780.3,
+      "total_unmet_tonnes": 751.9,
+      "fulfillment_rate_pct": 78.71,
+      "empty_wagon_km": 14823.0,
+      "loaded_wagon_km": 63713.0,
+      "wagon_utilization_pct": 54.0,
+      "solver_duration_ms": 0.91,
+      "unmet_penalty_cost": 890800.0,
+      "total_objective_z": 905623.0,
+      "fulfilled_by_prio": {
+        "critical": 107.3,
+        "high": 656.0,
+        "medium": 1571.1,
+        "low": 445.9
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 9.7,
+        "medium": 100.1,
+        "low": 642.1
+      },
+      "runtime_ms": 0.93
+    },
+    "milp": {
+      "total_requested_tonnes": 3532.2,
+      "total_fulfilled_tonnes": 2842.3,
+      "total_unmet_tonnes": 689.9,
+      "fulfillment_rate_pct": 80.47,
+      "empty_wagon_km": 15050.0,
+      "loaded_wagon_km": 64287.0,
+      "wagon_utilization_pct": 55.0,
+      "solver_duration_ms": 36.52,
+      "unmet_penalty_cost": 808800.0,
+      "total_objective_z": 823850.0,
+      "fulfilled_by_prio": {
+        "critical": 107.3,
+        "high": 661.0,
+        "medium": 1571.1,
+        "low": 502.9
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 4.7,
+        "medium": 100.1,
+        "low": 585.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 40.12
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 103,
+    "greedy": {
+      "total_requested_tonnes": 3476.5,
+      "total_fulfilled_tonnes": 2515.6,
+      "total_unmet_tonnes": 960.9,
+      "fulfillment_rate_pct": 72.36,
+      "empty_wagon_km": 13164.0,
+      "loaded_wagon_km": 67743.0,
+      "wagon_utilization_pct": 50.0,
+      "solver_duration_ms": 0.9,
+      "unmet_penalty_cost": 1846000.0,
+      "total_objective_z": 1859164.0,
+      "fulfilled_by_prio": {
+        "critical": 784.5,
+        "high": 324.1,
+        "medium": 731.6,
+        "low": 675.4
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 99.2,
+        "medium": 488.3,
+        "low": 373.4
+      },
+      "runtime_ms": 0.92
+    },
+    "milp": {
+      "total_requested_tonnes": 3476.5,
+      "total_fulfilled_tonnes": 2660.8,
+      "total_unmet_tonnes": 815.7,
+      "fulfillment_rate_pct": 76.54,
+      "empty_wagon_km": 16195.0,
+      "loaded_wagon_km": 66752.0,
+      "wagon_utilization_pct": 50.0,
+      "solver_duration_ms": 157.92,
+      "unmet_penalty_cost": 1571200.0,
+      "total_objective_z": 1587395.0,
+      "fulfilled_by_prio": {
+        "critical": 780.3,
+        "high": 330.1,
+        "medium": 875.0,
+        "low": 675.4
+      },
+      "unmet_by_prio": {
+        "critical": 4.2,
+        "high": 93.2,
+        "medium": 344.9,
+        "low": 373.4
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 161.58
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 104,
+    "greedy": {
+      "total_requested_tonnes": 3414.8,
+      "total_fulfilled_tonnes": 2460.9,
+      "total_unmet_tonnes": 953.9,
+      "fulfillment_rate_pct": 72.07,
+      "empty_wagon_km": 14502.0,
+      "loaded_wagon_km": 61960.0,
+      "wagon_utilization_pct": 49.0,
+      "solver_duration_ms": 0.86,
+      "unmet_penalty_cost": 1923200.0,
+      "total_objective_z": 1937702.0,
+      "fulfilled_by_prio": {
+        "critical": 983.9,
+        "high": 323.6,
+        "medium": 930.9,
+        "low": 222.5
+      },
+      "unmet_by_prio": {
+        "critical": 5.1,
+        "high": 113.5,
+        "medium": 469.4,
+        "low": 365.9
+      },
+      "runtime_ms": 0.87
+    },
+    "milp": {
+      "total_requested_tonnes": 3414.8,
+      "total_fulfilled_tonnes": 2562.4,
+      "total_unmet_tonnes": 852.4,
+      "fulfillment_rate_pct": 75.04,
+      "empty_wagon_km": 12847.0,
+      "loaded_wagon_km": 64049.0,
+      "wagon_utilization_pct": 49.0,
+      "solver_duration_ms": 82.4,
+      "unmet_penalty_cost": 1716200.0,
+      "total_objective_z": 1729047.0,
+      "fulfilled_by_prio": {
+        "critical": 988.9,
+        "high": 326.6,
+        "medium": 979.4,
+        "low": 267.5
+      },
+      "unmet_by_prio": {
+        "critical": 0.1,
+        "high": 110.5,
+        "medium": 420.9,
+        "low": 320.9
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 86.51
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 105,
+    "greedy": {
+      "total_requested_tonnes": 3880.3,
+      "total_fulfilled_tonnes": 2714.3,
+      "total_unmet_tonnes": 1166.0,
+      "fulfillment_rate_pct": 69.95,
+      "empty_wagon_km": 17682.0,
+      "loaded_wagon_km": 67911.0,
+      "wagon_utilization_pct": 54.0,
+      "solver_duration_ms": 0.87,
+      "unmet_penalty_cost": 3024000.0,
+      "total_objective_z": 3041682.0,
+      "fulfilled_by_prio": {
+        "critical": 665.7,
+        "high": 702.4,
+        "medium": 1000.3,
+        "low": 345.9
+      },
+      "unmet_by_prio": {
+        "critical": 135.4,
+        "high": 0.0,
+        "medium": 639.4,
+        "low": 391.2
+      },
+      "runtime_ms": 0.89
+    },
+    "milp": {
+      "total_requested_tonnes": 3880.3,
+      "total_fulfilled_tonnes": 2958.1,
+      "total_unmet_tonnes": 922.2,
+      "fulfillment_rate_pct": 76.23,
+      "empty_wagon_km": 25489.0,
+      "loaded_wagon_km": 69230.0,
+      "wagon_utilization_pct": 56.0,
+      "solver_duration_ms": 143.53,
+      "unmet_penalty_cost": 2424100.0,
+      "total_objective_z": 2449589.0,
+      "fulfilled_by_prio": {
+        "critical": 683.6,
+        "high": 692.1,
+        "medium": 1236.5,
+        "low": 345.9
+      },
+      "unmet_by_prio": {
+        "critical": 117.5,
+        "high": 10.3,
+        "medium": 403.2,
+        "low": 391.2
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 147.74
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 106,
+    "greedy": {
+      "total_requested_tonnes": 3622.9,
+      "total_fulfilled_tonnes": 2021.3,
+      "total_unmet_tonnes": 1601.6,
+      "fulfillment_rate_pct": 55.79,
+      "empty_wagon_km": 15603.0,
+      "loaded_wagon_km": 52882.0,
+      "wagon_utilization_pct": 40.0,
+      "solver_duration_ms": 0.76,
+      "unmet_penalty_cost": 4145100.0,
+      "total_objective_z": 4160703.0,
+      "fulfilled_by_prio": {
+        "critical": 1010.4,
+        "high": 532.2,
+        "medium": 195.3,
+        "low": 283.4
+      },
+      "unmet_by_prio": {
+        "critical": 123.3,
+        "high": 124.6,
+        "medium": 935.4,
+        "low": 418.3
+      },
+      "runtime_ms": 0.78
+    },
+    "milp": {
+      "total_requested_tonnes": 3622.9,
+      "total_fulfilled_tonnes": 2268.0,
+      "total_unmet_tonnes": 1354.9,
+      "fulfillment_rate_pct": 62.6,
+      "empty_wagon_km": 21164.0,
+      "loaded_wagon_km": 53230.0,
+      "wagon_utilization_pct": 41.0,
+      "solver_duration_ms": 64.78,
+      "unmet_penalty_cost": 3024500.0,
+      "total_objective_z": 3045664.0,
+      "fulfilled_by_prio": {
+        "critical": 1054.7,
+        "high": 636.0,
+        "medium": 255.3,
+        "low": 322.0
+      },
+      "unmet_by_prio": {
+        "critical": 79.0,
+        "high": 20.8,
+        "medium": 875.4,
+        "low": 379.7
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 67.9
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 107,
+    "greedy": {
+      "total_requested_tonnes": 3452.3,
+      "total_fulfilled_tonnes": 2891.8,
+      "total_unmet_tonnes": 560.5,
+      "fulfillment_rate_pct": 83.76,
+      "empty_wagon_km": 20284.0,
+      "loaded_wagon_km": 78928.0,
+      "wagon_utilization_pct": 58.0,
+      "solver_duration_ms": 0.88,
+      "unmet_penalty_cost": 2816000.0,
+      "total_objective_z": 2836284.0,
+      "fulfilled_by_prio": {
+        "critical": 790.8,
+        "high": 1044.4,
+        "medium": 568.8,
+        "low": 487.8
+      },
+      "unmet_by_prio": {
+        "critical": 61.8,
+        "high": 400.2,
+        "medium": 98.5,
+        "low": 0.0
+      },
+      "runtime_ms": 0.89
+    },
+    "milp": {
+      "total_requested_tonnes": 3452.3,
+      "total_fulfilled_tonnes": 3002.6,
+      "total_unmet_tonnes": 449.7,
+      "fulfillment_rate_pct": 86.97,
+      "empty_wagon_km": 22020.0,
+      "loaded_wagon_km": 76493.0,
+      "wagon_utilization_pct": 58.0,
+      "solver_duration_ms": 53.29,
+      "unmet_penalty_cost": 2252000.0,
+      "total_objective_z": 2274020.0,
+      "fulfilled_by_prio": {
+        "critical": 792.8,
+        "high": 1153.2,
+        "medium": 568.8,
+        "low": 487.8
+      },
+      "unmet_by_prio": {
+        "critical": 59.8,
+        "high": 291.4,
+        "medium": 98.5,
+        "low": 0.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 56.37
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 108,
+    "greedy": {
+      "total_requested_tonnes": 3819.4,
+      "total_fulfilled_tonnes": 2431.2,
+      "total_unmet_tonnes": 1388.2,
+      "fulfillment_rate_pct": 63.65,
+      "empty_wagon_km": 18388.0,
+      "loaded_wagon_km": 53938.0,
+      "wagon_utilization_pct": 46.0,
+      "solver_duration_ms": 0.84,
+      "unmet_penalty_cost": 5070900.0,
+      "total_objective_z": 5089288.0,
+      "fulfilled_by_prio": {
+        "critical": 652.7,
+        "high": 796.6,
+        "medium": 778.0,
+        "low": 203.9
+      },
+      "unmet_by_prio": {
+        "critical": 168.6,
+        "high": 465.9,
+        "medium": 301.7,
+        "low": 452.0
+      },
+      "runtime_ms": 0.86
+    },
+    "milp": {
+      "total_requested_tonnes": 3819.4,
+      "total_fulfilled_tonnes": 2678.2,
+      "total_unmet_tonnes": 1141.2,
+      "fulfillment_rate_pct": 70.12,
+      "empty_wagon_km": 24050.0,
+      "loaded_wagon_km": 55457.0,
+      "wagon_utilization_pct": 48.0,
+      "solver_duration_ms": 197.78,
+      "unmet_penalty_cost": 4548600.0,
+      "total_objective_z": 4572650.0,
+      "fulfilled_by_prio": {
+        "critical": 639.4,
+        "high": 861.5,
+        "medium": 913.4,
+        "low": 263.9
+      },
+      "unmet_by_prio": {
+        "critical": 181.9,
+        "high": 401.0,
+        "medium": 166.3,
+        "low": 392.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 200.52
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 109,
+    "greedy": {
+      "total_requested_tonnes": 3568.0,
+      "total_fulfilled_tonnes": 2510.6,
+      "total_unmet_tonnes": 1057.4,
+      "fulfillment_rate_pct": 70.36,
+      "empty_wagon_km": 12087.0,
+      "loaded_wagon_km": 58830.0,
+      "wagon_utilization_pct": 48.0,
+      "solver_duration_ms": 0.87,
+      "unmet_penalty_cost": 4263500.0,
+      "total_objective_z": 4275587.0,
+      "fulfilled_by_prio": {
+        "critical": 767.0,
+        "high": 503.6,
+        "medium": 666.3,
+        "low": 573.7
+      },
+      "unmet_by_prio": {
+        "critical": 316.8,
+        "high": 2.7,
+        "medium": 344.1,
+        "low": 393.8
+      },
+      "runtime_ms": 0.88
+    },
+    "milp": {
+      "total_requested_tonnes": 3568.0,
+      "total_fulfilled_tonnes": 2646.0,
+      "total_unmet_tonnes": 922.0,
+      "fulfillment_rate_pct": 74.16,
+      "empty_wagon_km": 16260.0,
+      "loaded_wagon_km": 62224.0,
+      "wagon_utilization_pct": 49.0,
+      "solver_duration_ms": 49.7,
+      "unmet_penalty_cost": 4045000.0,
+      "total_objective_z": 4061260.0,
+      "fulfilled_by_prio": {
+        "critical": 778.0,
+        "high": 503.6,
+        "medium": 650.4,
+        "low": 714.0
+      },
+      "unmet_by_prio": {
+        "critical": 305.8,
+        "high": 2.7,
+        "medium": 360.0,
+        "low": 253.5
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 53.39
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 110,
+    "greedy": {
+      "total_requested_tonnes": 3613.9,
+      "total_fulfilled_tonnes": 2277.8,
+      "total_unmet_tonnes": 1336.1,
+      "fulfillment_rate_pct": 63.03,
+      "empty_wagon_km": 12932.0,
+      "loaded_wagon_km": 60989.0,
+      "wagon_utilization_pct": 45.0,
+      "solver_duration_ms": 0.92,
+      "unmet_penalty_cost": 6836900.0,
+      "total_objective_z": 6849832.0,
+      "fulfilled_by_prio": {
+        "critical": 821.6,
+        "high": 310.4,
+        "medium": 672.2,
+        "low": 473.6
+      },
+      "unmet_by_prio": {
+        "critical": 601.3,
+        "high": 0.0,
+        "medium": 89.1,
+        "low": 645.7
+      },
+      "runtime_ms": 0.93
+    },
+    "milp": {
+      "total_requested_tonnes": 3613.9,
+      "total_fulfilled_tonnes": 2382.4,
+      "total_unmet_tonnes": 1231.5,
+      "fulfillment_rate_pct": 65.92,
+      "empty_wagon_km": 14200.0,
+      "loaded_wagon_km": 62445.0,
+      "wagon_utilization_pct": 46.0,
+      "solver_duration_ms": 33.84,
+      "unmet_penalty_cost": 6468000.0,
+      "total_objective_z": 6482200.0,
+      "fulfilled_by_prio": {
+        "critical": 851.8,
+        "high": 310.4,
+        "medium": 664.7,
+        "low": 555.5
+      },
+      "unmet_by_prio": {
+        "critical": 571.1,
+        "high": 0.0,
+        "medium": 96.6,
+        "low": 563.8
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 36.41
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 101,
+    "greedy": {
+      "total_requested_tonnes": 3352.0,
+      "total_fulfilled_tonnes": 2293.3,
+      "total_unmet_tonnes": 1058.7,
+      "fulfillment_rate_pct": 68.42,
+      "empty_wagon_km": 9549.0,
+      "loaded_wagon_km": 59548.0,
+      "wagon_utilization_pct": 42.0,
+      "solver_duration_ms": 1.19,
+      "unmet_penalty_cost": 5942300.0,
+      "total_objective_z": 5951849.0,
+      "fulfilled_by_prio": {
+        "critical": 522.5,
+        "high": 695.7,
+        "medium": 378.7,
+        "low": 696.4
+      },
+      "unmet_by_prio": {
+        "critical": 409.1,
+        "high": 206.3,
+        "medium": 376.5,
+        "low": 66.8
+      },
+      "runtime_ms": 1.21
+    },
+    "milp": {
+      "total_requested_tonnes": 3352.0,
+      "total_fulfilled_tonnes": 2396.2,
+      "total_unmet_tonnes": 955.8,
+      "fulfillment_rate_pct": 71.49,
+      "empty_wagon_km": 10989.0,
+      "loaded_wagon_km": 62196.0,
+      "wagon_utilization_pct": 44.0,
+      "solver_duration_ms": 30.93,
+      "unmet_penalty_cost": 5583300.0,
+      "total_objective_z": 5594289.0,
+      "fulfilled_by_prio": {
+        "critical": 528.3,
+        "high": 732.3,
+        "medium": 436.2,
+        "low": 699.4
+      },
+      "unmet_by_prio": {
+        "critical": 403.3,
+        "high": 169.7,
+        "medium": 319.0,
+        "low": 63.8
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 33.45
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 102,
+    "greedy": {
+      "total_requested_tonnes": 3532.2,
+      "total_fulfilled_tonnes": 2233.7,
+      "total_unmet_tonnes": 1298.5,
+      "fulfillment_rate_pct": 63.24,
+      "empty_wagon_km": 7040.0,
+      "loaded_wagon_km": 49211.0,
+      "wagon_utilization_pct": 41.0,
+      "solver_duration_ms": 0.93,
+      "unmet_penalty_cost": 2073100.0,
+      "total_objective_z": 2080140.0,
+      "fulfilled_by_prio": {
+        "critical": 107.3,
+        "high": 540.0,
+        "medium": 1399.4,
+        "low": 187.0
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 125.7,
+        "medium": 271.8,
+        "low": 901.0
+      },
+      "runtime_ms": 0.96
+    },
+    "milp": {
+      "total_requested_tonnes": 3532.2,
+      "total_fulfilled_tonnes": 2335.1,
+      "total_unmet_tonnes": 1197.1,
+      "fulfillment_rate_pct": 66.11,
+      "empty_wagon_km": 10417.0,
+      "loaded_wagon_km": 47211.0,
+      "wagon_utilization_pct": 42.0,
+      "solver_duration_ms": 45.72,
+      "unmet_penalty_cost": 1887400.0,
+      "total_objective_z": 1897817.0,
+      "fulfilled_by_prio": {
+        "critical": 107.3,
+        "high": 554.3,
+        "medium": 1426.5,
+        "low": 247.0
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 111.4,
+        "medium": 244.7,
+        "low": 841.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 49.32
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 103,
+    "greedy": {
+      "total_requested_tonnes": 3476.5,
+      "total_fulfilled_tonnes": 2162.7,
+      "total_unmet_tonnes": 1313.8,
+      "fulfillment_rate_pct": 62.21,
+      "empty_wagon_km": 8341.0,
+      "loaded_wagon_km": 54628.0,
+      "wagon_utilization_pct": 41.0,
+      "solver_duration_ms": 0.86,
+      "unmet_penalty_cost": 4362000.0,
+      "total_objective_z": 4370341.0,
+      "fulfilled_by_prio": {
+        "critical": 592.8,
+        "high": 231.9,
+        "medium": 662.6,
+        "low": 675.4
+      },
+      "unmet_by_prio": {
+        "critical": 191.7,
+        "high": 191.4,
+        "medium": 557.3,
+        "low": 373.4
+      },
+      "runtime_ms": 0.88
+    },
+    "milp": {
+      "total_requested_tonnes": 3476.5,
+      "total_fulfilled_tonnes": 2394.9,
+      "total_unmet_tonnes": 1081.6,
+      "fulfillment_rate_pct": 68.89,
+      "empty_wagon_km": 11663.0,
+      "loaded_wagon_km": 59223.0,
+      "wagon_utilization_pct": 44.0,
+      "solver_duration_ms": 44.26,
+      "unmet_penalty_cost": 3392400.0,
+      "total_objective_z": 3404063.0,
+      "fulfilled_by_prio": {
+        "critical": 663.2,
+        "high": 231.9,
+        "medium": 766.4,
+        "low": 733.4
+      },
+      "unmet_by_prio": {
+        "critical": 121.3,
+        "high": 191.4,
+        "medium": 453.5,
+        "low": 315.4
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 47.03
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 104,
+    "greedy": {
+      "total_requested_tonnes": 3414.8,
+      "total_fulfilled_tonnes": 2025.3,
+      "total_unmet_tonnes": 1389.5,
+      "fulfillment_rate_pct": 59.31,
+      "empty_wagon_km": 6659.0,
+      "loaded_wagon_km": 46358.0,
+      "wagon_utilization_pct": 40.0,
+      "solver_duration_ms": 0.82,
+      "unmet_penalty_cost": 4807400.0,
+      "total_objective_z": 4814059.0,
+      "fulfilled_by_prio": {
+        "critical": 754.4,
+        "high": 264.6,
+        "medium": 783.8,
+        "low": 222.5
+      },
+      "unmet_by_prio": {
+        "critical": 234.6,
+        "high": 172.5,
+        "medium": 616.5,
+        "low": 365.9
+      },
+      "runtime_ms": 0.83
+    },
+    "milp": {
+      "total_requested_tonnes": 3414.8,
+      "total_fulfilled_tonnes": 2085.8,
+      "total_unmet_tonnes": 1329.0,
+      "fulfillment_rate_pct": 61.08,
+      "empty_wagon_km": 9349.0,
+      "loaded_wagon_km": 48120.0,
+      "wagon_utilization_pct": 40.0,
+      "solver_duration_ms": 28.96,
+      "unmet_penalty_cost": 4713400.0,
+      "total_objective_z": 4722749.0,
+      "fulfilled_by_prio": {
+        "critical": 758.4,
+        "high": 264.6,
+        "medium": 781.3,
+        "low": 281.5
+      },
+      "unmet_by_prio": {
+        "critical": 230.6,
+        "high": 172.5,
+        "medium": 619.0,
+        "low": 306.9
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 31.22
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 105,
+    "greedy": {
+      "total_requested_tonnes": 3880.3,
+      "total_fulfilled_tonnes": 2271.0,
+      "total_unmet_tonnes": 1609.3,
+      "fulfillment_rate_pct": 58.53,
+      "empty_wagon_km": 12806.0,
+      "loaded_wagon_km": 54352.0,
+      "wagon_utilization_pct": 43.0,
+      "solver_duration_ms": 0.86,
+      "unmet_penalty_cost": 5478300.0,
+      "total_objective_z": 5491106.0,
+      "fulfilled_by_prio": {
+        "critical": 531.2,
+        "high": 519.2,
+        "medium": 932.6,
+        "low": 288.0
+      },
+      "unmet_by_prio": {
+        "critical": 269.9,
+        "high": 183.2,
+        "medium": 707.1,
+        "low": 449.1
+      },
+      "runtime_ms": 0.88
+    },
+    "milp": {
+      "total_requested_tonnes": 3880.3,
+      "total_fulfilled_tonnes": 2451.0,
+      "total_unmet_tonnes": 1429.3,
+      "fulfillment_rate_pct": 63.17,
+      "empty_wagon_km": 15135.0,
+      "loaded_wagon_km": 53960.0,
+      "wagon_utilization_pct": 44.0,
+      "solver_duration_ms": 38.19,
+      "unmet_penalty_cost": 4943200.0,
+      "total_objective_z": 4958335.0,
+      "fulfilled_by_prio": {
+        "critical": 527.8,
+        "high": 608.3,
+        "medium": 961.9,
+        "low": 353.0
+      },
+      "unmet_by_prio": {
+        "critical": 273.3,
+        "high": 94.1,
+        "medium": 677.8,
+        "low": 384.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 40.91
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 106,
+    "greedy": {
+      "total_requested_tonnes": 3622.9,
+      "total_fulfilled_tonnes": 1851.3,
+      "total_unmet_tonnes": 1771.6,
+      "fulfillment_rate_pct": 51.1,
+      "empty_wagon_km": 9166.0,
+      "loaded_wagon_km": 45384.0,
+      "wagon_utilization_pct": 34.0,
+      "solver_duration_ms": 0.79,
+      "unmet_penalty_cost": 6845700.0,
+      "total_objective_z": 6854866.0,
+      "fulfilled_by_prio": {
+        "critical": 744.7,
+        "high": 474.2,
+        "medium": 288.0,
+        "low": 344.4
+      },
+      "unmet_by_prio": {
+        "critical": 389.0,
+        "high": 182.6,
+        "medium": 842.7,
+        "low": 357.3
+      },
+      "runtime_ms": 0.8
+    },
+    "milp": {
+      "total_requested_tonnes": 3622.9,
+      "total_fulfilled_tonnes": 1977.3,
+      "total_unmet_tonnes": 1645.6,
+      "fulfillment_rate_pct": 54.58,
+      "empty_wagon_km": 15564.0,
+      "loaded_wagon_km": 43448.0,
+      "wagon_utilization_pct": 35.0,
+      "solver_duration_ms": 27.53,
+      "unmet_penalty_cost": 5890700.0,
+      "total_objective_z": 5906264.0,
+      "fulfilled_by_prio": {
+        "critical": 802.7,
+        "high": 533.2,
+        "medium": 359.0,
+        "low": 282.4
+      },
+      "unmet_by_prio": {
+        "critical": 331.0,
+        "high": 123.6,
+        "medium": 771.7,
+        "low": 419.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 30.05
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 107,
+    "greedy": {
+      "total_requested_tonnes": 3452.3,
+      "total_fulfilled_tonnes": 2402.0,
+      "total_unmet_tonnes": 1050.3,
+      "fulfillment_rate_pct": 69.58,
+      "empty_wagon_km": 11867.0,
+      "loaded_wagon_km": 65098.0,
+      "wagon_utilization_pct": 48.0,
+      "solver_duration_ms": 0.88,
+      "unmet_penalty_cost": 5728800.0,
+      "total_objective_z": 5740667.0,
+      "fulfilled_by_prio": {
+        "critical": 673.5,
+        "high": 712.8,
+        "medium": 527.9,
+        "low": 487.8
+      },
+      "unmet_by_prio": {
+        "critical": 179.1,
+        "high": 731.8,
+        "medium": 139.4,
+        "low": 0.0
+      },
+      "runtime_ms": 0.9
+    },
+    "milp": {
+      "total_requested_tonnes": 3452.3,
+      "total_fulfilled_tonnes": 2520.7,
+      "total_unmet_tonnes": 931.6,
+      "fulfillment_rate_pct": 73.02,
+      "empty_wagon_km": 14910.0,
+      "loaded_wagon_km": 65113.0,
+      "wagon_utilization_pct": 49.0,
+      "solver_duration_ms": 32.42,
+      "unmet_penalty_cost": 5260000.0,
+      "total_objective_z": 5274910.0,
+      "fulfilled_by_prio": {
+        "critical": 673.1,
+        "high": 791.0,
+        "medium": 568.8,
+        "low": 487.8
+      },
+      "unmet_by_prio": {
+        "critical": 179.5,
+        "high": 653.6,
+        "medium": 98.5,
+        "low": 0.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 35.06
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 108,
+    "greedy": {
+      "total_requested_tonnes": 3819.4,
+      "total_fulfilled_tonnes": 2056.2,
+      "total_unmet_tonnes": 1763.2,
+      "fulfillment_rate_pct": 53.84,
+      "empty_wagon_km": 9748.0,
+      "loaded_wagon_km": 42229.0,
+      "wagon_utilization_pct": 36.0,
+      "solver_duration_ms": 0.84,
+      "unmet_penalty_cost": 8070300.0,
+      "total_objective_z": 8080048.0,
+      "fulfilled_by_prio": {
+        "critical": 514.4,
+        "high": 488.0,
+        "medium": 632.7,
+        "low": 421.1
+      },
+      "unmet_by_prio": {
+        "critical": 306.9,
+        "high": 774.5,
+        "medium": 447.0,
+        "low": 234.8
+      },
+      "runtime_ms": 0.86
+    },
+    "milp": {
+      "total_requested_tonnes": 3819.4,
+      "total_fulfilled_tonnes": 2359.5,
+      "total_unmet_tonnes": 1459.9,
+      "fulfillment_rate_pct": 61.78,
+      "empty_wagon_km": 15153.0,
+      "loaded_wagon_km": 45281.0,
+      "wagon_utilization_pct": 40.0,
+      "solver_duration_ms": 34.42,
+      "unmet_penalty_cost": 7434700.0,
+      "total_objective_z": 7449853.0,
+      "fulfilled_by_prio": {
+        "critical": 515.4,
+        "high": 555.0,
+        "medium": 688.0,
+        "low": 601.1
+      },
+      "unmet_by_prio": {
+        "critical": 305.9,
+        "high": 707.5,
+        "medium": 391.7,
+        "low": 54.8
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 36.84
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 109,
+    "greedy": {
+      "total_requested_tonnes": 3568.0,
+      "total_fulfilled_tonnes": 2023.7,
+      "total_unmet_tonnes": 1544.3,
+      "fulfillment_rate_pct": 56.72,
+      "empty_wagon_km": 6271.0,
+      "loaded_wagon_km": 44759.0,
+      "wagon_utilization_pct": 36.0,
+      "solver_duration_ms": 1.04,
+      "unmet_penalty_cost": 7031000.0,
+      "total_objective_z": 7037271.0,
+      "fulfilled_by_prio": {
+        "critical": 525.1,
+        "high": 497.2,
+        "medium": 588.4,
+        "low": 413.0
+      },
+      "unmet_by_prio": {
+        "critical": 558.7,
+        "high": 9.1,
+        "medium": 422.0,
+        "low": 554.5
+      },
+      "runtime_ms": 1.06
+    },
+    "milp": {
+      "total_requested_tonnes": 3568.0,
+      "total_fulfilled_tonnes": 2034.7,
+      "total_unmet_tonnes": 1533.3,
+      "fulfillment_rate_pct": 57.03,
+      "empty_wagon_km": 8791.0,
+      "loaded_wagon_km": 44759.0,
+      "wagon_utilization_pct": 36.0,
+      "solver_duration_ms": 39.17,
+      "unmet_penalty_cost": 6967000.0,
+      "total_objective_z": 6975791.0,
+      "fulfilled_by_prio": {
+        "critical": 530.1,
+        "high": 499.2,
+        "medium": 588.4,
+        "low": 417.0
+      },
+      "unmet_by_prio": {
+        "critical": 553.7,
+        "high": 7.1,
+        "medium": 422.0,
+        "low": 550.5
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 42.47
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 110,
+    "greedy": {
+      "total_requested_tonnes": 3613.9,
+      "total_fulfilled_tonnes": 1901.2,
+      "total_unmet_tonnes": 1712.7,
+      "fulfillment_rate_pct": 52.61,
+      "empty_wagon_km": 7517.0,
+      "loaded_wagon_km": 46393.0,
+      "wagon_utilization_pct": 36.0,
+      "solver_duration_ms": 0.83,
+      "unmet_penalty_cost": 9374100.0,
+      "total_objective_z": 9381617.0,
+      "fulfilled_by_prio": {
+        "critical": 607.1,
+        "high": 255.0,
+        "medium": 663.7,
+        "low": 375.4
+      },
+      "unmet_by_prio": {
+        "critical": 815.8,
+        "high": 55.4,
+        "medium": 97.6,
+        "low": 743.9
+      },
+      "runtime_ms": 0.84
+    },
+    "milp": {
+      "total_requested_tonnes": 3613.9,
+      "total_fulfilled_tonnes": 1911.2,
+      "total_unmet_tonnes": 1702.7,
+      "fulfillment_rate_pct": 52.88,
+      "empty_wagon_km": 7368.0,
+      "loaded_wagon_km": 47231.0,
+      "wagon_utilization_pct": 37.0,
+      "solver_duration_ms": 19.65,
+      "unmet_penalty_cost": 9299100.0,
+      "total_objective_z": 9306468.0,
+      "fulfilled_by_prio": {
+        "critical": 612.1,
+        "high": 260.0,
+        "medium": 663.7,
+        "low": 375.4
+      },
+      "unmet_by_prio": {
+        "critical": 810.8,
+        "high": 50.4,
+        "medium": 97.6,
+        "low": 743.9
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 21.93
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 101,
+    "greedy": {
+      "total_requested_tonnes": 3352.0,
+      "total_fulfilled_tonnes": 1697.0,
+      "total_unmet_tonnes": 1655.0,
+      "fulfillment_rate_pct": 50.63,
+      "empty_wagon_km": 1793.0,
+      "loaded_wagon_km": 43348.0,
+      "wagon_utilization_pct": 30.0,
+      "solver_duration_ms": 0.91,
+      "unmet_penalty_cost": 8077800.0,
+      "total_objective_z": 8079593.0,
+      "fulfilled_by_prio": {
+        "critical": 423.4,
+        "high": 555.7,
+        "medium": 291.4,
+        "low": 426.5
+      },
+      "unmet_by_prio": {
+        "critical": 508.2,
+        "high": 346.3,
+        "medium": 463.8,
+        "low": 336.7
+      },
+      "runtime_ms": 0.93
+    },
+    "milp": {
+      "total_requested_tonnes": 3352.0,
+      "total_fulfilled_tonnes": 1762.0,
+      "total_unmet_tonnes": 1590.0,
+      "fulfillment_rate_pct": 52.57,
+      "empty_wagon_km": 3296.0,
+      "loaded_wagon_km": 44815.0,
+      "wagon_utilization_pct": 32.0,
+      "solver_duration_ms": 13.29,
+      "unmet_penalty_cost": 7960800.0,
+      "total_objective_z": 7964096.0,
+      "fulfilled_by_prio": {
+        "critical": 427.4,
+        "high": 559.7,
+        "medium": 291.4,
+        "low": 483.5
+      },
+      "unmet_by_prio": {
+        "critical": 504.2,
+        "high": 342.3,
+        "medium": 463.8,
+        "low": 279.7
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 15.37
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 102,
+    "greedy": {
+      "total_requested_tonnes": 3532.2,
+      "total_fulfilled_tonnes": 1496.5,
+      "total_unmet_tonnes": 2035.7,
+      "fulfillment_rate_pct": 42.37,
+      "empty_wagon_km": 1267.0,
+      "loaded_wagon_km": 30306.0,
+      "wagon_utilization_pct": 27.0,
+      "solver_duration_ms": 0.84,
+      "unmet_penalty_cost": 3955300.0,
+      "total_objective_z": 3956567.0,
+      "fulfilled_by_prio": {
+        "critical": 107.3,
+        "high": 382.4,
+        "medium": 884.8,
+        "low": 122.0
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 283.3,
+        "medium": 786.4,
+        "low": 966.0
+      },
+      "runtime_ms": 0.86
+    },
+    "milp": {
+      "total_requested_tonnes": 3532.2,
+      "total_fulfilled_tonnes": 1516.8,
+      "total_unmet_tonnes": 2015.4,
+      "fulfillment_rate_pct": 42.94,
+      "empty_wagon_km": 2784.0,
+      "loaded_wagon_km": 27630.0,
+      "wagon_utilization_pct": 27.0,
+      "solver_duration_ms": 18.74,
+      "unmet_penalty_cost": 3874800.0,
+      "total_objective_z": 3877584.0,
+      "fulfilled_by_prio": {
+        "critical": 107.3,
+        "high": 395.7,
+        "medium": 891.8,
+        "low": 122.0
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 270.0,
+        "medium": 779.4,
+        "low": 966.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 20.98
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 103,
+    "greedy": {
+      "total_requested_tonnes": 3476.5,
+      "total_fulfilled_tonnes": 1765.6,
+      "total_unmet_tonnes": 1710.9,
+      "fulfillment_rate_pct": 50.79,
+      "empty_wagon_km": 2061.0,
+      "loaded_wagon_km": 43890.0,
+      "wagon_utilization_pct": 33.0,
+      "solver_duration_ms": 0.85,
+      "unmet_penalty_cost": 6771900.0,
+      "total_objective_z": 6773961.0,
+      "fulfilled_by_prio": {
+        "critical": 417.6,
+        "high": 169.9,
+        "medium": 474.6,
+        "low": 703.5
+      },
+      "unmet_by_prio": {
+        "critical": 366.9,
+        "high": 253.4,
+        "medium": 745.3,
+        "low": 345.3
+      },
+      "runtime_ms": 0.86
+    },
+    "milp": {
+      "total_requested_tonnes": 3476.5,
+      "total_fulfilled_tonnes": 1905.0,
+      "total_unmet_tonnes": 1571.5,
+      "fulfillment_rate_pct": 54.8,
+      "empty_wagon_km": 4634.0,
+      "loaded_wagon_km": 45554.0,
+      "wagon_utilization_pct": 35.0,
+      "solver_duration_ms": 22.12,
+      "unmet_penalty_cost": 6456100.0,
+      "total_objective_z": 6460734.0,
+      "fulfilled_by_prio": {
+        "critical": 422.6,
+        "high": 169.9,
+        "medium": 606.0,
+        "low": 706.5
+      },
+      "unmet_by_prio": {
+        "critical": 361.9,
+        "high": 253.4,
+        "medium": 613.9,
+        "low": 342.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 24.34
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 104,
+    "greedy": {
+      "total_requested_tonnes": 3414.8,
+      "total_fulfilled_tonnes": 1578.3,
+      "total_unmet_tonnes": 1836.5,
+      "fulfillment_rate_pct": 46.22,
+      "empty_wagon_km": 808.0,
+      "loaded_wagon_km": 33731.0,
+      "wagon_utilization_pct": 30.0,
+      "solver_duration_ms": 0.82,
+      "unmet_penalty_cost": 7413000.0,
+      "total_objective_z": 7413808.0,
+      "fulfilled_by_prio": {
+        "critical": 538.7,
+        "high": 264.6,
+        "medium": 566.5,
+        "low": 208.5
+      },
+      "unmet_by_prio": {
+        "critical": 450.3,
+        "high": 172.5,
+        "medium": 833.8,
+        "low": 379.9
+      },
+      "runtime_ms": 0.86
+    },
+    "milp": {
+      "total_requested_tonnes": 3414.8,
+      "total_fulfilled_tonnes": 1581.3,
+      "total_unmet_tonnes": 1833.5,
+      "fulfillment_rate_pct": 46.31,
+      "empty_wagon_km": 2851.0,
+      "loaded_wagon_km": 33731.0,
+      "wagon_utilization_pct": 30.0,
+      "solver_duration_ms": 15.3,
+      "unmet_penalty_cost": 7407000.0,
+      "total_objective_z": 7409851.0,
+      "fulfilled_by_prio": {
+        "critical": 538.7,
+        "high": 264.6,
+        "medium": 569.5,
+        "low": 208.5
+      },
+      "unmet_by_prio": {
+        "critical": 450.3,
+        "high": 172.5,
+        "medium": 830.8,
+        "low": 379.9
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 17.47
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 105,
+    "greedy": {
+      "total_requested_tonnes": 3880.3,
+      "total_fulfilled_tonnes": 1589.2,
+      "total_unmet_tonnes": 2291.1,
+      "fulfillment_rate_pct": 40.96,
+      "empty_wagon_km": 1651.0,
+      "loaded_wagon_km": 34880.0,
+      "wagon_utilization_pct": 28.0,
+      "solver_duration_ms": 0.79,
+      "unmet_penalty_cost": 8551500.0,
+      "total_objective_z": 8553151.0,
+      "fulfilled_by_prio": {
+        "critical": 374.0,
+        "high": 351.2,
+        "medium": 628.0,
+        "low": 236.0
+      },
+      "unmet_by_prio": {
+        "critical": 427.1,
+        "high": 351.2,
+        "medium": 1011.7,
+        "low": 501.1
+      },
+      "runtime_ms": 0.8
+    },
+    "milp": {
+      "total_requested_tonnes": 3880.3,
+      "total_fulfilled_tonnes": 1644.0,
+      "total_unmet_tonnes": 2236.3,
+      "fulfillment_rate_pct": 42.37,
+      "empty_wagon_km": 2701.0,
+      "loaded_wagon_km": 35740.0,
+      "wagon_utilization_pct": 28.0,
+      "solver_duration_ms": 18.14,
+      "unmet_penalty_cost": 8283500.0,
+      "total_objective_z": 8286201.0,
+      "fulfilled_by_prio": {
+        "critical": 374.0,
+        "high": 404.0,
+        "medium": 630.0,
+        "low": 236.0
+      },
+      "unmet_by_prio": {
+        "critical": 427.1,
+        "high": 298.4,
+        "medium": 1009.7,
+        "low": 501.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 20.09
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 106,
+    "greedy": {
+      "total_requested_tonnes": 3622.9,
+      "total_fulfilled_tonnes": 1317.4,
+      "total_unmet_tonnes": 2305.5,
+      "fulfillment_rate_pct": 36.36,
+      "empty_wagon_km": 1688.0,
+      "loaded_wagon_km": 34558.0,
+      "wagon_utilization_pct": 24.0,
+      "solver_duration_ms": 0.77,
+      "unmet_penalty_cost": 10120700.0,
+      "total_objective_z": 10122388.0,
+      "fulfilled_by_prio": {
+        "critical": 476.0,
+        "high": 436.0,
+        "medium": 118.0,
+        "low": 287.4
+      },
+      "unmet_by_prio": {
+        "critical": 657.7,
+        "high": 220.8,
+        "medium": 1012.7,
+        "low": 414.3
+      },
+      "runtime_ms": 0.78
+    },
+    "milp": {
+      "total_requested_tonnes": 3622.9,
+      "total_fulfilled_tonnes": 1372.4,
+      "total_unmet_tonnes": 2250.5,
+      "fulfillment_rate_pct": 37.88,
+      "empty_wagon_km": 2214.0,
+      "loaded_wagon_km": 33222.0,
+      "wagon_utilization_pct": 24.0,
+      "solver_duration_ms": 15.45,
+      "unmet_penalty_cost": 9575700.0,
+      "total_objective_z": 9577914.0,
+      "fulfilled_by_prio": {
+        "critical": 530.0,
+        "high": 437.0,
+        "medium": 118.0,
+        "low": 287.4
+      },
+      "unmet_by_prio": {
+        "critical": 603.7,
+        "high": 219.8,
+        "medium": 1012.7,
+        "low": 414.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 17.34
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 107,
+    "greedy": {
+      "total_requested_tonnes": 3452.3,
+      "total_fulfilled_tonnes": 1730.2,
+      "total_unmet_tonnes": 1722.1,
+      "fulfillment_rate_pct": 50.12,
+      "empty_wagon_km": 2063.0,
+      "loaded_wagon_km": 43789.0,
+      "wagon_utilization_pct": 32.0,
+      "solver_duration_ms": 0.76,
+      "unmet_penalty_cost": 8177300.0,
+      "total_objective_z": 8179363.0,
+      "fulfilled_by_prio": {
+        "critical": 603.4,
+        "high": 462.0,
+        "medium": 385.3,
+        "low": 279.5
+      },
+      "unmet_by_prio": {
+        "critical": 249.2,
+        "high": 982.6,
+        "medium": 282.0,
+        "low": 208.3
+      },
+      "runtime_ms": 0.78
+    },
+    "milp": {
+      "total_requested_tonnes": 3452.3,
+      "total_fulfilled_tonnes": 1888.5,
+      "total_unmet_tonnes": 1563.8,
+      "fulfillment_rate_pct": 54.7,
+      "empty_wagon_km": 3520.0,
+      "loaded_wagon_km": 43248.0,
+      "wagon_utilization_pct": 33.0,
+      "solver_duration_ms": 18.64,
+      "unmet_penalty_cost": 7748900.0,
+      "total_objective_z": 7752420.0,
+      "fulfilled_by_prio": {
+        "critical": 602.0,
+        "high": 524.0,
+        "medium": 420.0,
+        "low": 342.5
+      },
+      "unmet_by_prio": {
+        "critical": 250.6,
+        "high": 920.6,
+        "medium": 247.3,
+        "low": 145.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 20.76
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 108,
+    "greedy": {
+      "total_requested_tonnes": 3819.4,
+      "total_fulfilled_tonnes": 1363.1,
+      "total_unmet_tonnes": 2456.3,
+      "fulfillment_rate_pct": 35.69,
+      "empty_wagon_km": 1251.0,
+      "loaded_wagon_km": 25994.0,
+      "wagon_utilization_pct": 23.0,
+      "solver_duration_ms": 0.81,
+      "unmet_penalty_cost": 11473600.0,
+      "total_objective_z": 11474851.0,
+      "fulfilled_by_prio": {
+        "critical": 348.9,
+        "high": 248.0,
+        "medium": 372.0,
+        "low": 394.2
+      },
+      "unmet_by_prio": {
+        "critical": 472.4,
+        "high": 1014.5,
+        "medium": 707.7,
+        "low": 261.7
+      },
+      "runtime_ms": 0.82
+    },
+    "milp": {
+      "total_requested_tonnes": 3819.4,
+      "total_fulfilled_tonnes": 1430.1,
+      "total_unmet_tonnes": 2389.3,
+      "fulfillment_rate_pct": 37.44,
+      "empty_wagon_km": 2442.0,
+      "loaded_wagon_km": 26364.0,
+      "wagon_utilization_pct": 24.0,
+      "solver_duration_ms": 13.55,
+      "unmet_penalty_cost": 11402600.0,
+      "total_objective_z": 11405042.0,
+      "fulfilled_by_prio": {
+        "critical": 348.9,
+        "high": 248.0,
+        "medium": 376.0,
+        "low": 457.2
+      },
+      "unmet_by_prio": {
+        "critical": 472.4,
+        "high": 1014.5,
+        "medium": 703.7,
+        "low": 198.7
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 15.5
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 109,
+    "greedy": {
+      "total_requested_tonnes": 3568.0,
+      "total_fulfilled_tonnes": 1354.9,
+      "total_unmet_tonnes": 2213.1,
+      "fulfillment_rate_pct": 37.97,
+      "empty_wagon_km": 539.0,
+      "loaded_wagon_km": 29312.0,
+      "wagon_utilization_pct": 23.0,
+      "solver_duration_ms": 0.84,
+      "unmet_penalty_cost": 10806500.0,
+      "total_objective_z": 10807039.0,
+      "fulfilled_by_prio": {
+        "critical": 239.0,
+        "high": 408.5,
+        "medium": 411.4,
+        "low": 296.0
+      },
+      "unmet_by_prio": {
+        "critical": 844.8,
+        "high": 97.8,
+        "medium": 599.0,
+        "low": 671.5
+      },
+      "runtime_ms": 0.85
+    },
+    "milp": {
+      "total_requested_tonnes": 3568.0,
+      "total_fulfilled_tonnes": 1354.9,
+      "total_unmet_tonnes": 2213.1,
+      "fulfillment_rate_pct": 37.97,
+      "empty_wagon_km": 539.0,
+      "loaded_wagon_km": 29312.0,
+      "wagon_utilization_pct": 23.0,
+      "solver_duration_ms": 16.52,
+      "unmet_penalty_cost": 10806500.0,
+      "total_objective_z": 10807039.0,
+      "fulfilled_by_prio": {
+        "critical": 239.0,
+        "high": 408.5,
+        "medium": 411.4,
+        "low": 296.0
+      },
+      "unmet_by_prio": {
+        "critical": 844.8,
+        "high": 97.8,
+        "medium": 599.0,
+        "low": 671.5
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 18.7
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 110,
+    "greedy": {
+      "total_requested_tonnes": 3613.9,
+      "total_fulfilled_tonnes": 1413.5,
+      "total_unmet_tonnes": 2200.4,
+      "fulfillment_rate_pct": 39.11,
+      "empty_wagon_km": 1223.0,
+      "loaded_wagon_km": 30207.0,
+      "wagon_utilization_pct": 25.0,
+      "solver_duration_ms": 0.8,
+      "unmet_penalty_cost": 12589900.0,
+      "total_objective_z": 12591123.0,
+      "fulfilled_by_prio": {
+        "critical": 341.0,
+        "high": 191.0,
+        "medium": 586.5,
+        "low": 295.0
+      },
+      "unmet_by_prio": {
+        "critical": 1081.9,
+        "high": 119.4,
+        "medium": 174.8,
+        "low": 824.3
+      },
+      "runtime_ms": 0.81
+    },
+    "milp": {
+      "total_requested_tonnes": 3613.9,
+      "total_fulfilled_tonnes": 1419.5,
+      "total_unmet_tonnes": 2194.4,
+      "fulfillment_rate_pct": 39.28,
+      "empty_wagon_km": 1500.0,
+      "loaded_wagon_km": 30207.0,
+      "wagon_utilization_pct": 25.0,
+      "solver_duration_ms": 17.6,
+      "unmet_penalty_cost": 12545900.0,
+      "total_objective_z": 12547400.0,
+      "fulfilled_by_prio": {
+        "critical": 345.0,
+        "high": 191.0,
+        "medium": 588.5,
+        "low": 295.0
+      },
+      "unmet_by_prio": {
+        "critical": 1077.9,
+        "high": 119.4,
+        "medium": 172.8,
+        "low": 824.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 19.75
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 101,
+    "greedy": {
+      "total_requested_tonnes": 3352.0,
+      "total_fulfilled_tonnes": 1548.4,
+      "total_unmet_tonnes": 1803.6,
+      "fulfillment_rate_pct": 46.19,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 39913.0,
+      "wagon_utilization_pct": 27.0,
+      "solver_duration_ms": 0.76,
+      "unmet_penalty_cost": 9016400.0,
+      "total_objective_z": 9016400.0,
+      "fulfilled_by_prio": {
+        "critical": 361.4,
+        "high": 497.7,
+        "medium": 291.4,
+        "low": 397.9
+      },
+      "unmet_by_prio": {
+        "critical": 570.2,
+        "high": 404.3,
+        "medium": 463.8,
+        "low": 365.3
+      },
+      "runtime_ms": 0.77
+    },
+    "milp": {
+      "total_requested_tonnes": 3352.0,
+      "total_fulfilled_tonnes": 1548.4,
+      "total_unmet_tonnes": 1803.6,
+      "fulfillment_rate_pct": 46.19,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 40105.0,
+      "wagon_utilization_pct": 28.0,
+      "solver_duration_ms": 8.92,
+      "unmet_penalty_cost": 9016400.0,
+      "total_objective_z": 9016400.0,
+      "fulfilled_by_prio": {
+        "critical": 361.4,
+        "high": 497.7,
+        "medium": 291.4,
+        "low": 397.9
+      },
+      "unmet_by_prio": {
+        "critical": 570.2,
+        "high": 404.3,
+        "medium": 463.8,
+        "low": 365.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 11.02
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 102,
+    "greedy": {
+      "total_requested_tonnes": 3532.2,
+      "total_fulfilled_tonnes": 1254.5,
+      "total_unmet_tonnes": 2277.7,
+      "fulfillment_rate_pct": 35.52,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 26696.0,
+      "wagon_utilization_pct": 23.0,
+      "solver_duration_ms": 0.83,
+      "unmet_penalty_cost": 4616300.0,
+      "total_objective_z": 4616300.0,
+      "fulfilled_by_prio": {
+        "critical": 107.3,
+        "high": 323.4,
+        "medium": 701.8,
+        "low": 122.0
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 342.3,
+        "medium": 969.4,
+        "low": 966.0
+      },
+      "runtime_ms": 0.84
+    },
+    "milp": {
+      "total_requested_tonnes": 3532.2,
+      "total_fulfilled_tonnes": 1266.8,
+      "total_unmet_tonnes": 2265.4,
+      "fulfillment_rate_pct": 35.86,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 24020.0,
+      "wagon_utilization_pct": 23.0,
+      "solver_duration_ms": 9.59,
+      "unmet_penalty_cost": 4554800.0,
+      "total_objective_z": 4554800.0,
+      "fulfilled_by_prio": {
+        "critical": 107.3,
+        "high": 335.7,
+        "medium": 701.8,
+        "low": 122.0
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 330.0,
+        "medium": 969.4,
+        "low": 966.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 11.38
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 103,
+    "greedy": {
+      "total_requested_tonnes": 3476.5,
+      "total_fulfilled_tonnes": 1652.7,
+      "total_unmet_tonnes": 1823.8,
+      "fulfillment_rate_pct": 47.54,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 38717.0,
+      "wagon_utilization_pct": 30.0,
+      "solver_duration_ms": 0.78,
+      "unmet_penalty_cost": 8023400.0,
+      "total_objective_z": 8023400.0,
+      "fulfilled_by_prio": {
+        "critical": 300.6,
+        "high": 119.0,
+        "medium": 592.6,
+        "low": 640.5
+      },
+      "unmet_by_prio": {
+        "critical": 483.9,
+        "high": 304.3,
+        "medium": 627.3,
+        "low": 408.3
+      },
+      "runtime_ms": 0.79
+    },
+    "milp": {
+      "total_requested_tonnes": 3476.5,
+      "total_fulfilled_tonnes": 1666.1,
+      "total_unmet_tonnes": 1810.4,
+      "fulfillment_rate_pct": 47.92,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 38255.0,
+      "wagon_utilization_pct": 30.0,
+      "solver_duration_ms": 9.68,
+      "unmet_penalty_cost": 7996600.0,
+      "total_objective_z": 7996600.0,
+      "fulfilled_by_prio": {
+        "critical": 300.6,
+        "high": 119.0,
+        "medium": 606.0,
+        "low": 640.5
+      },
+      "unmet_by_prio": {
+        "critical": 483.9,
+        "high": 304.3,
+        "medium": 613.9,
+        "low": 408.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 11.62
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 104,
+    "greedy": {
+      "total_requested_tonnes": 3414.8,
+      "total_fulfilled_tonnes": 1423.8,
+      "total_unmet_tonnes": 1991.0,
+      "fulfillment_rate_pct": 41.69,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 30513.0,
+      "wagon_utilization_pct": 27.0,
+      "solver_duration_ms": 0.82,
+      "unmet_penalty_cost": 8182500.0,
+      "total_objective_z": 8182500.0,
+      "fulfilled_by_prio": {
+        "critical": 476.7,
+        "high": 264.6,
+        "medium": 509.5,
+        "low": 173.0
+      },
+      "unmet_by_prio": {
+        "critical": 512.3,
+        "high": 172.5,
+        "medium": 890.8,
+        "low": 415.4
+      },
+      "runtime_ms": 0.83
+    },
+    "milp": {
+      "total_requested_tonnes": 3414.8,
+      "total_fulfilled_tonnes": 1423.8,
+      "total_unmet_tonnes": 1991.0,
+      "fulfillment_rate_pct": 41.69,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 30513.0,
+      "wagon_utilization_pct": 27.0,
+      "solver_duration_ms": 9.44,
+      "unmet_penalty_cost": 8182500.0,
+      "total_objective_z": 8182500.0,
+      "fulfilled_by_prio": {
+        "critical": 476.7,
+        "high": 264.6,
+        "medium": 509.5,
+        "low": 173.0
+      },
+      "unmet_by_prio": {
+        "critical": 512.3,
+        "high": 172.5,
+        "medium": 890.8,
+        "low": 415.4
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 11.24
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 105,
+    "greedy": {
+      "total_requested_tonnes": 3880.3,
+      "total_fulfilled_tonnes": 1401.0,
+      "total_unmet_tonnes": 2479.3,
+      "fulfillment_rate_pct": 36.11,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 30380.0,
+      "wagon_utilization_pct": 24.0,
+      "solver_duration_ms": 0.76,
+      "unmet_penalty_cost": 9126500.0,
+      "total_objective_z": 9126500.0,
+      "fulfilled_by_prio": {
+        "critical": 374.0,
+        "high": 285.0,
+        "medium": 506.0,
+        "low": 236.0
+      },
+      "unmet_by_prio": {
+        "critical": 427.1,
+        "high": 417.4,
+        "medium": 1133.7,
+        "low": 501.1
+      },
+      "runtime_ms": 0.77
+    },
+    "milp": {
+      "total_requested_tonnes": 3880.3,
+      "total_fulfilled_tonnes": 1401.0,
+      "total_unmet_tonnes": 2479.3,
+      "fulfillment_rate_pct": 36.11,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 30380.0,
+      "wagon_utilization_pct": 24.0,
+      "solver_duration_ms": 9.24,
+      "unmet_penalty_cost": 9126500.0,
+      "total_objective_z": 9126500.0,
+      "fulfilled_by_prio": {
+        "critical": 374.0,
+        "high": 285.0,
+        "medium": 506.0,
+        "low": 236.0
+      },
+      "unmet_by_prio": {
+        "critical": 427.1,
+        "high": 417.4,
+        "medium": 1133.7,
+        "low": 501.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 11.51
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 106,
+    "greedy": {
+      "total_requested_tonnes": 3622.9,
+      "total_fulfilled_tonnes": 1062.4,
+      "total_unmet_tonnes": 2560.5,
+      "fulfillment_rate_pct": 29.32,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 28692.0,
+      "wagon_utilization_pct": 19.0,
+      "solver_duration_ms": 0.81,
+      "unmet_penalty_cost": 11807700.0,
+      "total_objective_z": 11807700.0,
+      "fulfilled_by_prio": {
+        "critical": 344.0,
+        "high": 375.0,
+        "medium": 118.0,
+        "low": 225.4
+      },
+      "unmet_by_prio": {
+        "critical": 789.7,
+        "high": 281.8,
+        "medium": 1012.7,
+        "low": 476.3
+      },
+      "runtime_ms": 0.82
+    },
+    "milp": {
+      "total_requested_tonnes": 3622.9,
+      "total_fulfilled_tonnes": 1062.4,
+      "total_unmet_tonnes": 2560.5,
+      "fulfillment_rate_pct": 29.32,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 28692.0,
+      "wagon_utilization_pct": 19.0,
+      "solver_duration_ms": 8.33,
+      "unmet_penalty_cost": 11807700.0,
+      "total_objective_z": 11807700.0,
+      "fulfilled_by_prio": {
+        "critical": 344.0,
+        "high": 375.0,
+        "medium": 118.0,
+        "low": 225.4
+      },
+      "unmet_by_prio": {
+        "critical": 789.7,
+        "high": 281.8,
+        "medium": 1012.7,
+        "low": 476.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 10.01
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 107,
+    "greedy": {
+      "total_requested_tonnes": 3452.3,
+      "total_fulfilled_tonnes": 1564.5,
+      "total_unmet_tonnes": 1887.8,
+      "fulfillment_rate_pct": 45.32,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 36899.0,
+      "wagon_utilization_pct": 28.0,
+      "solver_duration_ms": 0.72,
+      "unmet_penalty_cost": 9473800.0,
+      "total_objective_z": 9473800.0,
+      "fulfilled_by_prio": {
+        "critical": 472.0,
+        "high": 490.7,
+        "medium": 322.3,
+        "low": 279.5
+      },
+      "unmet_by_prio": {
+        "critical": 380.6,
+        "high": 953.9,
+        "medium": 345.0,
+        "low": 208.3
+      },
+      "runtime_ms": 0.73
+    },
+    "milp": {
+      "total_requested_tonnes": 3452.3,
+      "total_fulfilled_tonnes": 1606.2,
+      "total_unmet_tonnes": 1846.1,
+      "fulfillment_rate_pct": 46.53,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 36770.0,
+      "wagon_utilization_pct": 28.0,
+      "solver_duration_ms": 9.17,
+      "unmet_penalty_cost": 9453400.0,
+      "total_objective_z": 9453400.0,
+      "fulfilled_by_prio": {
+        "critical": 472.0,
+        "high": 490.7,
+        "medium": 301.0,
+        "low": 342.5
+      },
+      "unmet_by_prio": {
+        "critical": 380.6,
+        "high": 953.9,
+        "medium": 366.3,
+        "low": 145.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 11.05
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 108,
+    "greedy": {
+      "total_requested_tonnes": 3819.4,
+      "total_fulfilled_tonnes": 1247.1,
+      "total_unmet_tonnes": 2572.3,
+      "fulfillment_rate_pct": 32.65,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 22010.0,
+      "wagon_utilization_pct": 21.0,
+      "solver_duration_ms": 0.76,
+      "unmet_penalty_cost": 11647600.0,
+      "total_objective_z": 11647600.0,
+      "fulfilled_by_prio": {
+        "critical": 348.9,
+        "high": 248.0,
+        "medium": 314.0,
+        "low": 336.2
+      },
+      "unmet_by_prio": {
+        "critical": 472.4,
+        "high": 1014.5,
+        "medium": 765.7,
+        "low": 319.7
+      },
+      "runtime_ms": 0.77
+    },
+    "milp": {
+      "total_requested_tonnes": 3819.4,
+      "total_fulfilled_tonnes": 1247.1,
+      "total_unmet_tonnes": 2572.3,
+      "fulfillment_rate_pct": 32.65,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 22789.0,
+      "wagon_utilization_pct": 22.0,
+      "solver_duration_ms": 8.31,
+      "unmet_penalty_cost": 11647600.0,
+      "total_objective_z": 11647600.0,
+      "fulfilled_by_prio": {
+        "critical": 348.9,
+        "high": 248.0,
+        "medium": 314.0,
+        "low": 336.2
+      },
+      "unmet_by_prio": {
+        "critical": 472.4,
+        "high": 1014.5,
+        "medium": 765.7,
+        "low": 319.7
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 9.95
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 109,
+    "greedy": {
+      "total_requested_tonnes": 3568.0,
+      "total_fulfilled_tonnes": 1164.9,
+      "total_unmet_tonnes": 2403.1,
+      "fulfillment_rate_pct": 32.65,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 25588.0,
+      "wagon_utilization_pct": 20.0,
+      "solver_duration_ms": 0.79,
+      "unmet_penalty_cost": 11564500.0,
+      "total_objective_z": 11564500.0,
+      "fulfilled_by_prio": {
+        "critical": 239.0,
+        "high": 282.5,
+        "medium": 347.4,
+        "low": 296.0
+      },
+      "unmet_by_prio": {
+        "critical": 844.8,
+        "high": 223.8,
+        "medium": 663.0,
+        "low": 671.5
+      },
+      "runtime_ms": 0.8
+    },
+    "milp": {
+      "total_requested_tonnes": 3568.0,
+      "total_fulfilled_tonnes": 1164.9,
+      "total_unmet_tonnes": 2403.1,
+      "fulfillment_rate_pct": 32.65,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 27052.0,
+      "wagon_utilization_pct": 21.0,
+      "solver_duration_ms": 9.29,
+      "unmet_penalty_cost": 11564500.0,
+      "total_objective_z": 11564500.0,
+      "fulfilled_by_prio": {
+        "critical": 239.0,
+        "high": 282.5,
+        "medium": 347.4,
+        "low": 296.0
+      },
+      "unmet_by_prio": {
+        "critical": 844.8,
+        "high": 223.8,
+        "medium": 663.0,
+        "low": 671.5
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 10.96
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Medium",
+    "num_wagons": 100,
+    "num_demands": 25,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 110,
+    "greedy": {
+      "total_requested_tonnes": 3613.9,
+      "total_fulfilled_tonnes": 1215.2,
+      "total_unmet_tonnes": 2398.7,
+      "fulfillment_rate_pct": 33.63,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 24765.0,
+      "wagon_utilization_pct": 21.0,
+      "solver_duration_ms": 0.96,
+      "unmet_penalty_cost": 13374500.0,
+      "total_objective_z": 13374500.0,
+      "fulfilled_by_prio": {
+        "critical": 285.0,
+        "high": 191.0,
+        "medium": 504.2,
+        "low": 235.0
+      },
+      "unmet_by_prio": {
+        "critical": 1137.9,
+        "high": 119.4,
+        "medium": 257.1,
+        "low": 884.3
+      },
+      "runtime_ms": 0.98
+    },
+    "milp": {
+      "total_requested_tonnes": 3613.9,
+      "total_fulfilled_tonnes": 1215.2,
+      "total_unmet_tonnes": 2398.7,
+      "fulfillment_rate_pct": 33.63,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 24765.0,
+      "wagon_utilization_pct": 21.0,
+      "solver_duration_ms": 8.68,
+      "unmet_penalty_cost": 13374500.0,
+      "total_objective_z": 13374500.0,
+      "fulfilled_by_prio": {
+        "critical": 285.0,
+        "high": 191.0,
+        "medium": 504.2,
+        "low": 235.0
+      },
+      "unmet_by_prio": {
+        "critical": 1137.9,
+        "high": 119.4,
+        "medium": 257.1,
+        "low": 884.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 10.33
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 101,
+    "greedy": {
+      "total_requested_tonnes": 8826.8,
+      "total_fulfilled_tonnes": 6438.2,
+      "total_unmet_tonnes": 2388.6,
+      "fulfillment_rate_pct": 72.94,
+      "empty_wagon_km": 29262.0,
+      "loaded_wagon_km": 149619.0,
+      "wagon_utilization_pct": 48.4,
+      "solver_duration_ms": 3.4,
+      "unmet_penalty_cost": 4748800.0,
+      "total_objective_z": 4778062.0,
+      "fulfilled_by_prio": {
+        "critical": 2777.9,
+        "high": 1482.9,
+        "medium": 1408.4,
+        "low": 769.0
+      },
+      "unmet_by_prio": {
+        "critical": 137.2,
+        "high": 192.4,
+        "medium": 355.8,
+        "low": 1703.2
+      },
+      "runtime_ms": 3.41
+    },
+    "milp": {
+      "total_requested_tonnes": 8826.8,
+      "total_fulfilled_tonnes": 6809.8,
+      "total_unmet_tonnes": 2017.0,
+      "fulfillment_rate_pct": 77.15,
+      "empty_wagon_km": 25754.0,
+      "loaded_wagon_km": 149788.0,
+      "wagon_utilization_pct": 49.6,
+      "solver_duration_ms": 329.84,
+      "unmet_penalty_cost": 3975900.0,
+      "total_objective_z": 4001654.0,
+      "fulfilled_by_prio": {
+        "critical": 2794.6,
+        "high": 1489.3,
+        "medium": 1633.8,
+        "low": 892.1
+      },
+      "unmet_by_prio": {
+        "critical": 120.5,
+        "high": 186.0,
+        "medium": 130.4,
+        "low": 1580.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 340.72
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 102,
+    "greedy": {
+      "total_requested_tonnes": 9086.6,
+      "total_fulfilled_tonnes": 7269.9,
+      "total_unmet_tonnes": 1816.7,
+      "fulfillment_rate_pct": 80.01,
+      "empty_wagon_km": 20935.0,
+      "loaded_wagon_km": 171923.0,
+      "wagon_utilization_pct": 55.2,
+      "solver_duration_ms": 3.44,
+      "unmet_penalty_cost": 4976100.0,
+      "total_objective_z": 4997035.0,
+      "fulfilled_by_prio": {
+        "critical": 2179.4,
+        "high": 1417.5,
+        "medium": 1669.5,
+        "low": 2003.5
+      },
+      "unmet_by_prio": {
+        "critical": 185.7,
+        "high": 305.9,
+        "medium": 264.5,
+        "low": 1060.6
+      },
+      "runtime_ms": 3.47
+    },
+    "milp": {
+      "total_requested_tonnes": 9086.6,
+      "total_fulfilled_tonnes": 8064.3,
+      "total_unmet_tonnes": 1022.3,
+      "fulfillment_rate_pct": 88.75,
+      "empty_wagon_km": 28974.0,
+      "loaded_wagon_km": 183944.0,
+      "wagon_utilization_pct": 60.0,
+      "solver_duration_ms": 381.47,
+      "unmet_penalty_cost": 2944000.0,
+      "total_objective_z": 2972974.0,
+      "fulfilled_by_prio": {
+        "critical": 2297.1,
+        "high": 1417.5,
+        "medium": 1847.9,
+        "low": 2501.8
+      },
+      "unmet_by_prio": {
+        "critical": 68.0,
+        "high": 305.9,
+        "medium": 86.1,
+        "low": 562.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 395.11
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 103,
+    "greedy": {
+      "total_requested_tonnes": 8991.4,
+      "total_fulfilled_tonnes": 6790.7,
+      "total_unmet_tonnes": 2200.7,
+      "fulfillment_rate_pct": 75.52,
+      "empty_wagon_km": 48883.0,
+      "loaded_wagon_km": 171612.0,
+      "wagon_utilization_pct": 52.0,
+      "solver_duration_ms": 3.58,
+      "unmet_penalty_cost": 5177500.0,
+      "total_objective_z": 5226383.0,
+      "fulfilled_by_prio": {
+        "critical": 2361.6,
+        "high": 1825.2,
+        "medium": 1542.1,
+        "low": 1061.8
+      },
+      "unmet_by_prio": {
+        "critical": 277.3,
+        "high": 0.0,
+        "medium": 481.1,
+        "low": 1442.3
+      },
+      "runtime_ms": 3.62
+    },
+    "milp": {
+      "total_requested_tonnes": 8991.4,
+      "total_fulfilled_tonnes": 7283.1,
+      "total_unmet_tonnes": 1708.3,
+      "fulfillment_rate_pct": 81.0,
+      "empty_wagon_km": 43629.0,
+      "loaded_wagon_km": 168390.0,
+      "wagon_utilization_pct": 52.8,
+      "solver_duration_ms": 838.99,
+      "unmet_penalty_cost": 4495700.0,
+      "total_objective_z": 4539329.0,
+      "fulfilled_by_prio": {
+        "critical": 2361.6,
+        "high": 1789.8,
+        "medium": 1873.1,
+        "low": 1258.6
+      },
+      "unmet_by_prio": {
+        "critical": 277.3,
+        "high": 35.4,
+        "medium": 150.1,
+        "low": 1245.5
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 890.53
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 104,
+    "greedy": {
+      "total_requested_tonnes": 9206.5,
+      "total_fulfilled_tonnes": 7008.2,
+      "total_unmet_tonnes": 2198.3,
+      "fulfillment_rate_pct": 76.12,
+      "empty_wagon_km": 21885.0,
+      "loaded_wagon_km": 164921.0,
+      "wagon_utilization_pct": 52.0,
+      "solver_duration_ms": 8.15,
+      "unmet_penalty_cost": 4611800.0,
+      "total_objective_z": 4633685.0,
+      "fulfilled_by_prio": {
+        "critical": 2046.1,
+        "high": 2264.9,
+        "medium": 1336.1,
+        "low": 1361.1
+      },
+      "unmet_by_prio": {
+        "critical": 36.9,
+        "high": 330.3,
+        "medium": 760.2,
+        "low": 1070.9
+      },
+      "runtime_ms": 8.23
+    },
+    "milp": {
+      "total_requested_tonnes": 9206.5,
+      "total_fulfilled_tonnes": 7271.3,
+      "total_unmet_tonnes": 1935.2,
+      "fulfillment_rate_pct": 78.98,
+      "empty_wagon_km": 25846.0,
+      "loaded_wagon_km": 170409.0,
+      "wagon_utilization_pct": 52.8,
+      "solver_duration_ms": 465.28,
+      "unmet_penalty_cost": 4107200.0,
+      "total_objective_z": 4133046.0,
+      "fulfilled_by_prio": {
+        "critical": 2015.8,
+        "high": 2372.9,
+        "medium": 1418.3,
+        "low": 1464.3
+      },
+      "unmet_by_prio": {
+        "critical": 67.2,
+        "high": 222.3,
+        "medium": 678.0,
+        "low": 967.7
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 480.32
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 105,
+    "greedy": {
+      "total_requested_tonnes": 8477.6,
+      "total_fulfilled_tonnes": 7556.7,
+      "total_unmet_tonnes": 920.9,
+      "fulfillment_rate_pct": 89.14,
+      "empty_wagon_km": 30242.0,
+      "loaded_wagon_km": 209401.0,
+      "wagon_utilization_pct": 58.0,
+      "solver_duration_ms": 5.08,
+      "unmet_penalty_cost": 2665100.0,
+      "total_objective_z": 2695342.0,
+      "fulfilled_by_prio": {
+        "critical": 1966.6,
+        "high": 1405.4,
+        "medium": 2191.4,
+        "low": 1993.3
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 330.0,
+        "medium": 424.2,
+        "low": 166.7
+      },
+      "runtime_ms": 5.13
+    },
+    "milp": {
+      "total_requested_tonnes": 8477.6,
+      "total_fulfilled_tonnes": 7777.0,
+      "total_unmet_tonnes": 700.6,
+      "fulfillment_rate_pct": 91.74,
+      "empty_wagon_km": 30335.0,
+      "loaded_wagon_km": 210211.0,
+      "wagon_utilization_pct": 58.0,
+      "solver_duration_ms": 1653.37,
+      "unmet_penalty_cost": 2126100.0,
+      "total_objective_z": 2156435.0,
+      "fulfilled_by_prio": {
+        "critical": 1966.6,
+        "high": 1472.8,
+        "medium": 2240.5,
+        "low": 2097.1
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 262.6,
+        "medium": 375.1,
+        "low": 62.9
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 1679.53
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 106,
+    "greedy": {
+      "total_requested_tonnes": 8057.1,
+      "total_fulfilled_tonnes": 7137.8,
+      "total_unmet_tonnes": 919.3,
+      "fulfillment_rate_pct": 88.59,
+      "empty_wagon_km": 45365.0,
+      "loaded_wagon_km": 183904.0,
+      "wagon_utilization_pct": 56.0,
+      "solver_duration_ms": 5.92,
+      "unmet_penalty_cost": 1626600.0,
+      "total_objective_z": 1671965.0,
+      "fulfilled_by_prio": {
+        "critical": 1796.9,
+        "high": 2644.9,
+        "medium": 1458.9,
+        "low": 1237.1
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 78.6,
+        "medium": 392.9,
+        "low": 447.8
+      },
+      "runtime_ms": 6.0
+    },
+    "milp": {
+      "total_requested_tonnes": 8057.1,
+      "total_fulfilled_tonnes": 7722.6,
+      "total_unmet_tonnes": 334.5,
+      "fulfillment_rate_pct": 95.85,
+      "empty_wagon_km": 41681.0,
+      "loaded_wagon_km": 185638.0,
+      "wagon_utilization_pct": 56.8,
+      "solver_duration_ms": 906.88,
+      "unmet_penalty_cost": 946500.0,
+      "total_objective_z": 988181.0,
+      "fulfilled_by_prio": {
+        "critical": 1784.8,
+        "high": 2644.9,
+        "medium": 1663.1,
+        "low": 1629.8
+      },
+      "unmet_by_prio": {
+        "critical": 12.1,
+        "high": 78.6,
+        "medium": 188.7,
+        "low": 55.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 914.13
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 107,
+    "greedy": {
+      "total_requested_tonnes": 9482.1,
+      "total_fulfilled_tonnes": 6661.0,
+      "total_unmet_tonnes": 2821.1,
+      "fulfillment_rate_pct": 70.25,
+      "empty_wagon_km": 36074.0,
+      "loaded_wagon_km": 147663.0,
+      "wagon_utilization_pct": 48.8,
+      "solver_duration_ms": 3.61,
+      "unmet_penalty_cost": 6184200.0,
+      "total_objective_z": 6220274.0,
+      "fulfilled_by_prio": {
+        "critical": 1404.0,
+        "high": 3062.5,
+        "medium": 973.6,
+        "low": 1220.9
+      },
+      "unmet_by_prio": {
+        "critical": 65.5,
+        "high": 448.0,
+        "medium": 981.6,
+        "low": 1326.0
+      },
+      "runtime_ms": 3.66
+    },
+    "milp": {
+      "total_requested_tonnes": 9482.1,
+      "total_fulfilled_tonnes": 7615.2,
+      "total_unmet_tonnes": 1866.9,
+      "fulfillment_rate_pct": 80.31,
+      "empty_wagon_km": 35207.0,
+      "loaded_wagon_km": 166135.0,
+      "wagon_utilization_pct": 53.6,
+      "solver_duration_ms": 823.36,
+      "unmet_penalty_cost": 3728100.0,
+      "total_objective_z": 3763307.0,
+      "fulfilled_by_prio": {
+        "critical": 1403.0,
+        "high": 3290.4,
+        "medium": 1572.9,
+        "low": 1348.9
+      },
+      "unmet_by_prio": {
+        "critical": 66.5,
+        "high": 220.1,
+        "medium": 382.3,
+        "low": 1198.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 837.96
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 108,
+    "greedy": {
+      "total_requested_tonnes": 8818.3,
+      "total_fulfilled_tonnes": 6839.1,
+      "total_unmet_tonnes": 1979.2,
+      "fulfillment_rate_pct": 77.56,
+      "empty_wagon_km": 23859.0,
+      "loaded_wagon_km": 168652.0,
+      "wagon_utilization_pct": 53.6,
+      "solver_duration_ms": 3.14,
+      "unmet_penalty_cost": 6594800.0,
+      "total_objective_z": 6618659.0,
+      "fulfilled_by_prio": {
+        "critical": 2329.4,
+        "high": 2135.8,
+        "medium": 1079.4,
+        "low": 1294.5
+      },
+      "unmet_by_prio": {
+        "critical": 367.0,
+        "high": 95.3,
+        "medium": 931.4,
+        "low": 585.5
+      },
+      "runtime_ms": 3.16
+    },
+    "milp": {
+      "total_requested_tonnes": 8818.3,
+      "total_fulfilled_tonnes": 7401.5,
+      "total_unmet_tonnes": 1416.8,
+      "fulfillment_rate_pct": 83.93,
+      "empty_wagon_km": 30690.0,
+      "loaded_wagon_km": 165919.0,
+      "wagon_utilization_pct": 54.4,
+      "solver_duration_ms": 890.95,
+      "unmet_penalty_cost": 5699200.0,
+      "total_objective_z": 5729890.0,
+      "fulfilled_by_prio": {
+        "critical": 2330.4,
+        "high": 2124.6,
+        "medium": 1448.4,
+        "low": 1498.1
+      },
+      "unmet_by_prio": {
+        "critical": 366.0,
+        "high": 106.5,
+        "medium": 562.4,
+        "low": 381.9
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 898.32
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 109,
+    "greedy": {
+      "total_requested_tonnes": 8913.8,
+      "total_fulfilled_tonnes": 7558.0,
+      "total_unmet_tonnes": 1355.8,
+      "fulfillment_rate_pct": 84.79,
+      "empty_wagon_km": 35948.0,
+      "loaded_wagon_km": 180570.0,
+      "wagon_utilization_pct": 57.2,
+      "solver_duration_ms": 2.97,
+      "unmet_penalty_cost": 1748500.0,
+      "total_objective_z": 1784448.0,
+      "fulfilled_by_prio": {
+        "critical": 2701.3,
+        "high": 1888.7,
+        "medium": 2579.3,
+        "low": 388.7
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 0.0,
+        "medium": 392.7,
+        "low": 963.1
+      },
+      "runtime_ms": 3.01
+    },
+    "milp": {
+      "total_requested_tonnes": 8913.8,
+      "total_fulfilled_tonnes": 8136.8,
+      "total_unmet_tonnes": 777.0,
+      "fulfillment_rate_pct": 91.28,
+      "empty_wagon_km": 39049.0,
+      "loaded_wagon_km": 185368.0,
+      "wagon_utilization_pct": 58.0,
+      "solver_duration_ms": 1537.69,
+      "unmet_penalty_cost": 930800.0,
+      "total_objective_z": 969849.0,
+      "fulfilled_by_prio": {
+        "critical": 2701.3,
+        "high": 1861.4,
+        "medium": 2927.4,
+        "low": 646.7
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 27.3,
+        "medium": 44.6,
+        "low": 705.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 1545.78
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 1.0,
+    "yard_label": "100% Buffer",
+    "seed": 110,
+    "greedy": {
+      "total_requested_tonnes": 8883.9,
+      "total_fulfilled_tonnes": 7348.1,
+      "total_unmet_tonnes": 1535.8,
+      "fulfillment_rate_pct": 82.71,
+      "empty_wagon_km": 19801.0,
+      "loaded_wagon_km": 201524.0,
+      "wagon_utilization_pct": 56.4,
+      "solver_duration_ms": 2.79,
+      "unmet_penalty_cost": 6165600.0,
+      "total_objective_z": 6185401.0,
+      "fulfilled_by_prio": {
+        "critical": 2970.7,
+        "high": 1261.4,
+        "medium": 1637.6,
+        "low": 1478.4
+      },
+      "unmet_by_prio": {
+        "critical": 227.2,
+        "high": 599.6,
+        "medium": 186.6,
+        "low": 522.4
+      },
+      "runtime_ms": 2.82
+    },
+    "milp": {
+      "total_requested_tonnes": 8883.9,
+      "total_fulfilled_tonnes": 7876.3,
+      "total_unmet_tonnes": 1007.6,
+      "fulfillment_rate_pct": 88.66,
+      "empty_wagon_km": 28832.0,
+      "loaded_wagon_km": 207280.0,
+      "wagon_utilization_pct": 58.0,
+      "solver_duration_ms": 556.27,
+      "unmet_penalty_cost": 3830800.0,
+      "total_objective_z": 3859632.0,
+      "fulfilled_by_prio": {
+        "critical": 3028.0,
+        "high": 1571.4,
+        "medium": 1688.5,
+        "low": 1588.4
+      },
+      "unmet_by_prio": {
+        "critical": 169.9,
+        "high": 289.6,
+        "medium": 135.7,
+        "low": 412.4
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 565.21
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 101,
+    "greedy": {
+      "total_requested_tonnes": 8826.8,
+      "total_fulfilled_tonnes": 6316.8,
+      "total_unmet_tonnes": 2510.0,
+      "fulfillment_rate_pct": 71.56,
+      "empty_wagon_km": 24671.0,
+      "loaded_wagon_km": 149435.0,
+      "wagon_utilization_pct": 47.2,
+      "solver_duration_ms": 2.68,
+      "unmet_penalty_cost": 6181500.0,
+      "total_objective_z": 6206171.0,
+      "fulfilled_by_prio": {
+        "critical": 2716.9,
+        "high": 1278.4,
+        "medium": 1464.1,
+        "low": 857.4
+      },
+      "unmet_by_prio": {
+        "critical": 198.2,
+        "high": 396.9,
+        "medium": 300.1,
+        "low": 1614.8
+      },
+      "runtime_ms": 2.71
+    },
+    "milp": {
+      "total_requested_tonnes": 8826.8,
+      "total_fulfilled_tonnes": 6764.7,
+      "total_unmet_tonnes": 2062.1,
+      "fulfillment_rate_pct": 76.64,
+      "empty_wagon_km": 24217.0,
+      "loaded_wagon_km": 148281.0,
+      "wagon_utilization_pct": 48.8,
+      "solver_duration_ms": 383.16,
+      "unmet_penalty_cost": 4985700.0,
+      "total_objective_z": 5009917.0,
+      "fulfilled_by_prio": {
+        "critical": 2747.6,
+        "high": 1365.3,
+        "medium": 1588.1,
+        "low": 1063.7
+      },
+      "unmet_by_prio": {
+        "critical": 167.5,
+        "high": 310.0,
+        "medium": 176.1,
+        "low": 1408.5
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 392.71
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 102,
+    "greedy": {
+      "total_requested_tonnes": 9086.6,
+      "total_fulfilled_tonnes": 7033.6,
+      "total_unmet_tonnes": 2053.0,
+      "fulfillment_rate_pct": 77.41,
+      "empty_wagon_km": 15013.0,
+      "loaded_wagon_km": 166087.0,
+      "wagon_utilization_pct": 53.2,
+      "solver_duration_ms": 2.84,
+      "unmet_penalty_cost": 6678300.0,
+      "total_objective_z": 6693313.0,
+      "fulfilled_by_prio": {
+        "critical": 2047.7,
+        "high": 1417.5,
+        "medium": 1388.9,
+        "low": 2179.5
+      },
+      "unmet_by_prio": {
+        "critical": 317.4,
+        "high": 305.9,
+        "medium": 545.1,
+        "low": 884.6
+      },
+      "runtime_ms": 2.87
+    },
+    "milp": {
+      "total_requested_tonnes": 9086.6,
+      "total_fulfilled_tonnes": 7712.7,
+      "total_unmet_tonnes": 1373.9,
+      "fulfillment_rate_pct": 84.88,
+      "empty_wagon_km": 21451.0,
+      "loaded_wagon_km": 173724.0,
+      "wagon_utilization_pct": 57.2,
+      "solver_duration_ms": 290.36,
+      "unmet_penalty_cost": 5151200.0,
+      "total_objective_z": 5172651.0,
+      "fulfilled_by_prio": {
+        "critical": 2109.1,
+        "high": 1417.5,
+        "medium": 1684.3,
+        "low": 2501.8
+      },
+      "unmet_by_prio": {
+        "critical": 256.0,
+        "high": 305.9,
+        "medium": 249.7,
+        "low": 562.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 299.42
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 103,
+    "greedy": {
+      "total_requested_tonnes": 8991.4,
+      "total_fulfilled_tonnes": 6598.0,
+      "total_unmet_tonnes": 2393.4,
+      "fulfillment_rate_pct": 73.38,
+      "empty_wagon_km": 47851.0,
+      "loaded_wagon_km": 167719.0,
+      "wagon_utilization_pct": 50.0,
+      "solver_duration_ms": 2.88,
+      "unmet_penalty_cost": 5529300.0,
+      "total_objective_z": 5577151.0,
+      "fulfilled_by_prio": {
+        "critical": 2361.6,
+        "high": 1806.8,
+        "medium": 1456.6,
+        "low": 973.0
+      },
+      "unmet_by_prio": {
+        "critical": 277.3,
+        "high": 18.4,
+        "medium": 566.6,
+        "low": 1531.1
+      },
+      "runtime_ms": 2.91
+    },
+    "milp": {
+      "total_requested_tonnes": 8991.4,
+      "total_fulfilled_tonnes": 7102.1,
+      "total_unmet_tonnes": 1889.3,
+      "fulfillment_rate_pct": 78.99,
+      "empty_wagon_km": 36935.0,
+      "loaded_wagon_km": 165861.0,
+      "wagon_utilization_pct": 51.6,
+      "solver_duration_ms": 315.88,
+      "unmet_penalty_cost": 4812700.0,
+      "total_objective_z": 4849635.0,
+      "fulfilled_by_prio": {
+        "critical": 2361.6,
+        "high": 1789.8,
+        "medium": 1737.1,
+        "low": 1213.6
+      },
+      "unmet_by_prio": {
+        "critical": 277.3,
+        "high": 35.4,
+        "medium": 286.1,
+        "low": 1290.5
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 326.25
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 104,
+    "greedy": {
+      "total_requested_tonnes": 9206.5,
+      "total_fulfilled_tonnes": 6472.3,
+      "total_unmet_tonnes": 2734.2,
+      "fulfillment_rate_pct": 70.3,
+      "empty_wagon_km": 16991.0,
+      "loaded_wagon_km": 153373.0,
+      "wagon_utilization_pct": 48.0,
+      "solver_duration_ms": 2.65,
+      "unmet_penalty_cost": 7207800.0,
+      "total_objective_z": 7224791.0,
+      "fulfilled_by_prio": {
+        "critical": 1867.2,
+        "high": 2180.9,
+        "medium": 1222.1,
+        "low": 1202.1
+      },
+      "unmet_by_prio": {
+        "critical": 215.8,
+        "high": 414.3,
+        "medium": 874.2,
+        "low": 1229.9
+      },
+      "runtime_ms": 2.67
+    },
+    "milp": {
+      "total_requested_tonnes": 9206.5,
+      "total_fulfilled_tonnes": 6715.6,
+      "total_unmet_tonnes": 2490.9,
+      "fulfillment_rate_pct": 72.94,
+      "empty_wagon_km": 18728.0,
+      "loaded_wagon_km": 158571.0,
+      "wagon_utilization_pct": 48.8,
+      "solver_duration_ms": 217.13,
+      "unmet_penalty_cost": 6415600.0,
+      "total_objective_z": 6434328.0,
+      "fulfilled_by_prio": {
+        "critical": 1895.9,
+        "high": 2248.9,
+        "medium": 1240.7,
+        "low": 1330.1
+      },
+      "unmet_by_prio": {
+        "critical": 187.1,
+        "high": 346.3,
+        "medium": 855.6,
+        "low": 1101.9
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 224.01
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 105,
+    "greedy": {
+      "total_requested_tonnes": 8477.6,
+      "total_fulfilled_tonnes": 7087.3,
+      "total_unmet_tonnes": 1390.3,
+      "fulfillment_rate_pct": 83.6,
+      "empty_wagon_km": 23723.0,
+      "loaded_wagon_km": 194359.0,
+      "wagon_utilization_pct": 54.4,
+      "solver_duration_ms": 2.79,
+      "unmet_penalty_cost": 3964500.0,
+      "total_objective_z": 3988223.0,
+      "fulfilled_by_prio": {
+        "critical": 1966.6,
+        "high": 1228.4,
+        "medium": 2069.4,
+        "low": 1822.9
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 507.0,
+        "medium": 546.2,
+        "low": 337.1
+      },
+      "runtime_ms": 2.82
+    },
+    "milp": {
+      "total_requested_tonnes": 8477.6,
+      "total_fulfilled_tonnes": 7321.7,
+      "total_unmet_tonnes": 1155.9,
+      "fulfillment_rate_pct": 86.37,
+      "empty_wagon_km": 20951.0,
+      "loaded_wagon_km": 196467.0,
+      "wagon_utilization_pct": 54.8,
+      "solver_duration_ms": 160.75,
+      "unmet_penalty_cost": 3396800.0,
+      "total_objective_z": 3417751.0,
+      "fulfilled_by_prio": {
+        "critical": 1966.6,
+        "high": 1286.8,
+        "medium": 2169.1,
+        "low": 1899.2
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 448.6,
+        "medium": 446.5,
+        "low": 260.8
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 168.22
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 106,
+    "greedy": {
+      "total_requested_tonnes": 8057.1,
+      "total_fulfilled_tonnes": 6426.0,
+      "total_unmet_tonnes": 1631.1,
+      "fulfillment_rate_pct": 79.76,
+      "empty_wagon_km": 29605.0,
+      "loaded_wagon_km": 160745.0,
+      "wagon_utilization_pct": 49.6,
+      "solver_duration_ms": 2.77,
+      "unmet_penalty_cost": 3593200.0,
+      "total_objective_z": 3622805.0,
+      "fulfilled_by_prio": {
+        "critical": 1735.7,
+        "high": 2540.2,
+        "medium": 1173.7,
+        "low": 976.4
+      },
+      "unmet_by_prio": {
+        "critical": 61.2,
+        "high": 183.3,
+        "medium": 678.1,
+        "low": 708.5
+      },
+      "runtime_ms": 2.8
+    },
+    "milp": {
+      "total_requested_tonnes": 8057.1,
+      "total_fulfilled_tonnes": 7327.2,
+      "total_unmet_tonnes": 729.9,
+      "fulfillment_rate_pct": 90.94,
+      "empty_wagon_km": 36484.0,
+      "loaded_wagon_km": 174768.0,
+      "wagon_utilization_pct": 53.2,
+      "solver_duration_ms": 447.27,
+      "unmet_penalty_cost": 2007500.0,
+      "total_objective_z": 2043984.0,
+      "fulfilled_by_prio": {
+        "critical": 1729.1,
+        "high": 2642.7,
+        "medium": 1507.6,
+        "low": 1447.8
+      },
+      "unmet_by_prio": {
+        "critical": 67.8,
+        "high": 80.8,
+        "medium": 344.2,
+        "low": 237.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 456.32
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 107,
+    "greedy": {
+      "total_requested_tonnes": 9482.1,
+      "total_fulfilled_tonnes": 6519.1,
+      "total_unmet_tonnes": 2963.0,
+      "fulfillment_rate_pct": 68.75,
+      "empty_wagon_km": 31823.0,
+      "loaded_wagon_km": 142660.0,
+      "wagon_utilization_pct": 47.2,
+      "solver_duration_ms": 2.6,
+      "unmet_penalty_cost": 7371200.0,
+      "total_objective_z": 7403023.0,
+      "fulfilled_by_prio": {
+        "critical": 1367.1,
+        "high": 2899.5,
+        "medium": 912.6,
+        "low": 1339.9
+      },
+      "unmet_by_prio": {
+        "critical": 102.4,
+        "high": 611.0,
+        "medium": 1042.6,
+        "low": 1207.0
+      },
+      "runtime_ms": 2.64
+    },
+    "milp": {
+      "total_requested_tonnes": 9482.1,
+      "total_fulfilled_tonnes": 7346.3,
+      "total_unmet_tonnes": 2135.8,
+      "fulfillment_rate_pct": 77.48,
+      "empty_wagon_km": 32062.0,
+      "loaded_wagon_km": 157956.0,
+      "wagon_utilization_pct": 51.6,
+      "solver_duration_ms": 4334.36,
+      "unmet_penalty_cost": 5012300.0,
+      "total_objective_z": 5044362.0,
+      "fulfilled_by_prio": {
+        "critical": 1379.1,
+        "high": 3146.0,
+        "medium": 1350.3,
+        "low": 1470.9
+      },
+      "unmet_by_prio": {
+        "critical": 90.4,
+        "high": 364.5,
+        "medium": 604.9,
+        "low": 1076.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 4359.73
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 108,
+    "greedy": {
+      "total_requested_tonnes": 8818.3,
+      "total_fulfilled_tonnes": 6599.1,
+      "total_unmet_tonnes": 2219.2,
+      "fulfillment_rate_pct": 74.83,
+      "empty_wagon_km": 20357.0,
+      "loaded_wagon_km": 164604.0,
+      "wagon_utilization_pct": 52.0,
+      "solver_duration_ms": 2.94,
+      "unmet_penalty_cost": 7430800.0,
+      "total_objective_z": 7451157.0,
+      "fulfilled_by_prio": {
+        "critical": 2269.4,
+        "high": 2135.8,
+        "medium": 1023.4,
+        "low": 1170.5
+      },
+      "unmet_by_prio": {
+        "critical": 427.0,
+        "high": 95.3,
+        "medium": 987.4,
+        "low": 709.5
+      },
+      "runtime_ms": 2.97
+    },
+    "milp": {
+      "total_requested_tonnes": 8818.3,
+      "total_fulfilled_tonnes": 7254.3,
+      "total_unmet_tonnes": 1564.0,
+      "fulfillment_rate_pct": 82.26,
+      "empty_wagon_km": 28531.0,
+      "loaded_wagon_km": 160932.0,
+      "wagon_utilization_pct": 52.8,
+      "solver_duration_ms": 384.59,
+      "unmet_penalty_cost": 6403600.0,
+      "total_objective_z": 6432131.0,
+      "fulfilled_by_prio": {
+        "critical": 2267.7,
+        "high": 2124.6,
+        "medium": 1455.5,
+        "low": 1406.5
+      },
+      "unmet_by_prio": {
+        "critical": 428.7,
+        "high": 106.5,
+        "medium": 555.3,
+        "low": 473.5
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 392.84
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 109,
+    "greedy": {
+      "total_requested_tonnes": 8913.8,
+      "total_fulfilled_tonnes": 7390.9,
+      "total_unmet_tonnes": 1522.9,
+      "fulfillment_rate_pct": 82.92,
+      "empty_wagon_km": 31096.0,
+      "loaded_wagon_km": 180150.0,
+      "wagon_utilization_pct": 55.6,
+      "solver_duration_ms": 2.86,
+      "unmet_penalty_cost": 2234100.0,
+      "total_objective_z": 2265196.0,
+      "fulfilled_by_prio": {
+        "critical": 2701.3,
+        "high": 1888.7,
+        "medium": 2260.8,
+        "low": 540.1
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 0.0,
+        "medium": 711.2,
+        "low": 811.7
+      },
+      "runtime_ms": 2.89
+    },
+    "milp": {
+      "total_requested_tonnes": 8913.8,
+      "total_fulfilled_tonnes": 8039.4,
+      "total_unmet_tonnes": 874.4,
+      "fulfillment_rate_pct": 90.19,
+      "empty_wagon_km": 34003.0,
+      "loaded_wagon_km": 181284.0,
+      "wagon_utilization_pct": 56.4,
+      "solver_duration_ms": 1506.83,
+      "unmet_penalty_cost": 1298900.0,
+      "total_objective_z": 1332903.0,
+      "fulfilled_by_prio": {
+        "critical": 2701.3,
+        "high": 1846.9,
+        "medium": 2714.7,
+        "low": 776.5
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 41.8,
+        "medium": 257.3,
+        "low": 575.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 1513.11
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.75,
+    "yard_label": "75% Buffer",
+    "seed": 110,
+    "greedy": {
+      "total_requested_tonnes": 8883.9,
+      "total_fulfilled_tonnes": 7079.0,
+      "total_unmet_tonnes": 1804.9,
+      "fulfillment_rate_pct": 79.68,
+      "empty_wagon_km": 13520.0,
+      "loaded_wagon_km": 188197.0,
+      "wagon_utilization_pct": 53.2,
+      "solver_duration_ms": 2.74,
+      "unmet_penalty_cost": 7693100.0,
+      "total_objective_z": 7706620.0,
+      "fulfilled_by_prio": {
+        "critical": 2833.7,
+        "high": 1266.4,
+        "medium": 1592.2,
+        "low": 1386.7
+      },
+      "unmet_by_prio": {
+        "critical": 364.2,
+        "high": 594.6,
+        "medium": 232.0,
+        "low": 614.1
+      },
+      "runtime_ms": 2.76
+    },
+    "milp": {
+      "total_requested_tonnes": 8883.9,
+      "total_fulfilled_tonnes": 7356.1,
+      "total_unmet_tonnes": 1527.8,
+      "fulfillment_rate_pct": 82.8,
+      "empty_wagon_km": 19569.0,
+      "loaded_wagon_km": 187770.0,
+      "wagon_utilization_pct": 53.6,
+      "solver_duration_ms": 257.73,
+      "unmet_penalty_cost": 6329100.0,
+      "total_objective_z": 6348669.0,
+      "fulfilled_by_prio": {
+        "critical": 2875.8,
+        "high": 1443.4,
+        "medium": 1592.2,
+        "low": 1444.7
+      },
+      "unmet_by_prio": {
+        "critical": 322.1,
+        "high": 417.6,
+        "medium": 232.0,
+        "low": 556.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 265.15
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 101,
+    "greedy": {
+      "total_requested_tonnes": 8826.8,
+      "total_fulfilled_tonnes": 6225.2,
+      "total_unmet_tonnes": 2601.6,
+      "fulfillment_rate_pct": 70.53,
+      "empty_wagon_km": 21112.0,
+      "loaded_wagon_km": 147246.0,
+      "wagon_utilization_pct": 46.8,
+      "solver_duration_ms": 2.68,
+      "unmet_penalty_cost": 7116100.0,
+      "total_objective_z": 7137212.0,
+      "fulfilled_by_prio": {
+        "critical": 2716.9,
+        "high": 1097.4,
+        "medium": 1345.1,
+        "low": 1065.8
+      },
+      "unmet_by_prio": {
+        "critical": 198.2,
+        "high": 577.9,
+        "medium": 419.1,
+        "low": 1406.4
+      },
+      "runtime_ms": 2.71
+    },
+    "milp": {
+      "total_requested_tonnes": 8826.8,
+      "total_fulfilled_tonnes": 6721.3,
+      "total_unmet_tonnes": 2105.5,
+      "fulfillment_rate_pct": 76.15,
+      "empty_wagon_km": 26395.0,
+      "loaded_wagon_km": 143608.0,
+      "wagon_utilization_pct": 47.6,
+      "solver_duration_ms": 224.78,
+      "unmet_penalty_cost": 5670700.0,
+      "total_objective_z": 5697095.0,
+      "fulfilled_by_prio": {
+        "critical": 2743.2,
+        "high": 1220.4,
+        "medium": 1565.7,
+        "low": 1192.0
+      },
+      "unmet_by_prio": {
+        "critical": 171.9,
+        "high": 454.9,
+        "medium": 198.5,
+        "low": 1280.2
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 231.72
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 102,
+    "greedy": {
+      "total_requested_tonnes": 9086.6,
+      "total_fulfilled_tonnes": 6908.2,
+      "total_unmet_tonnes": 2178.4,
+      "fulfillment_rate_pct": 76.03,
+      "empty_wagon_km": 11597.0,
+      "loaded_wagon_km": 159712.0,
+      "wagon_utilization_pct": 51.6,
+      "solver_duration_ms": 2.72,
+      "unmet_penalty_cost": 8044300.0,
+      "total_objective_z": 8055897.0,
+      "fulfilled_by_prio": {
+        "critical": 1926.5,
+        "high": 1409.3,
+        "medium": 1271.9,
+        "low": 2300.5
+      },
+      "unmet_by_prio": {
+        "critical": 438.6,
+        "high": 314.1,
+        "medium": 662.1,
+        "low": 763.6
+      },
+      "runtime_ms": 2.75
+    },
+    "milp": {
+      "total_requested_tonnes": 9086.6,
+      "total_fulfilled_tonnes": 7494.6,
+      "total_unmet_tonnes": 1592.0,
+      "fulfillment_rate_pct": 82.48,
+      "empty_wagon_km": 20018.0,
+      "loaded_wagon_km": 169345.0,
+      "wagon_utilization_pct": 55.6,
+      "solver_duration_ms": 199.73,
+      "unmet_penalty_cost": 6377200.0,
+      "total_objective_z": 6397218.0,
+      "fulfilled_by_prio": {
+        "critical": 2011.2,
+        "high": 1415.3,
+        "medium": 1566.3,
+        "low": 2501.8
+      },
+      "unmet_by_prio": {
+        "critical": 353.9,
+        "high": 308.1,
+        "medium": 367.7,
+        "low": 562.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 207.09
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 103,
+    "greedy": {
+      "total_requested_tonnes": 8991.4,
+      "total_fulfilled_tonnes": 6326.6,
+      "total_unmet_tonnes": 2664.8,
+      "fulfillment_rate_pct": 70.36,
+      "empty_wagon_km": 30715.0,
+      "loaded_wagon_km": 154334.0,
+      "wagon_utilization_pct": 47.2,
+      "solver_duration_ms": 2.83,
+      "unmet_penalty_cost": 7131900.0,
+      "total_objective_z": 7162615.0,
+      "fulfilled_by_prio": {
+        "critical": 2310.1,
+        "high": 1616.8,
+        "medium": 1348.9,
+        "low": 1050.8
+      },
+      "unmet_by_prio": {
+        "critical": 328.8,
+        "high": 208.4,
+        "medium": 674.3,
+        "low": 1453.3
+      },
+      "runtime_ms": 2.85
+    },
+    "milp": {
+      "total_requested_tonnes": 8991.4,
+      "total_fulfilled_tonnes": 6941.0,
+      "total_unmet_tonnes": 2050.4,
+      "fulfillment_rate_pct": 77.2,
+      "empty_wagon_km": 38664.0,
+      "loaded_wagon_km": 163202.0,
+      "wagon_utilization_pct": 50.0,
+      "solver_duration_ms": 332.16,
+      "unmet_penalty_cost": 5770000.0,
+      "total_objective_z": 5808664.0,
+      "fulfilled_by_prio": {
+        "critical": 2295.8,
+        "high": 1783.8,
+        "medium": 1557.1,
+        "low": 1304.3
+      },
+      "unmet_by_prio": {
+        "critical": 343.1,
+        "high": 41.4,
+        "medium": 466.1,
+        "low": 1199.8
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 341.81
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 104,
+    "greedy": {
+      "total_requested_tonnes": 9206.5,
+      "total_fulfilled_tonnes": 6252.5,
+      "total_unmet_tonnes": 2954.0,
+      "fulfillment_rate_pct": 67.91,
+      "empty_wagon_km": 14781.0,
+      "loaded_wagon_km": 144728.0,
+      "wagon_utilization_pct": 45.6,
+      "solver_duration_ms": 2.75,
+      "unmet_penalty_cost": 7870300.0,
+      "total_objective_z": 7885081.0,
+      "fulfilled_by_prio": {
+        "critical": 1857.3,
+        "high": 2103.2,
+        "medium": 1179.3,
+        "low": 1112.7
+      },
+      "unmet_by_prio": {
+        "critical": 225.7,
+        "high": 492.0,
+        "medium": 917.0,
+        "low": 1319.3
+      },
+      "runtime_ms": 2.78
+    },
+    "milp": {
+      "total_requested_tonnes": 9206.5,
+      "total_fulfilled_tonnes": 6461.5,
+      "total_unmet_tonnes": 2745.0,
+      "fulfillment_rate_pct": 70.18,
+      "empty_wagon_km": 16701.0,
+      "loaded_wagon_km": 151893.0,
+      "wagon_utilization_pct": 46.8,
+      "solver_duration_ms": 404.92,
+      "unmet_penalty_cost": 7553900.0,
+      "total_objective_z": 7570601.0,
+      "fulfilled_by_prio": {
+        "critical": 1835.9,
+        "high": 2178.2,
+        "medium": 1179.3,
+        "low": 1268.1
+      },
+      "unmet_by_prio": {
+        "critical": 247.1,
+        "high": 417.0,
+        "medium": 917.0,
+        "low": 1163.9
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 410.52
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 105,
+    "greedy": {
+      "total_requested_tonnes": 8477.6,
+      "total_fulfilled_tonnes": 6645.2,
+      "total_unmet_tonnes": 1832.4,
+      "fulfillment_rate_pct": 78.39,
+      "empty_wagon_km": 17176.0,
+      "loaded_wagon_km": 179177.0,
+      "wagon_utilization_pct": 50.8,
+      "solver_duration_ms": 2.8,
+      "unmet_penalty_cost": 5254800.0,
+      "total_objective_z": 5271976.0,
+      "fulfilled_by_prio": {
+        "critical": 1918.7,
+        "high": 1174.4,
+        "medium": 1868.3,
+        "low": 1683.8
+      },
+      "unmet_by_prio": {
+        "critical": 47.9,
+        "high": 561.0,
+        "medium": 747.3,
+        "low": 476.2
+      },
+      "runtime_ms": 2.82
+    },
+    "milp": {
+      "total_requested_tonnes": 8477.6,
+      "total_fulfilled_tonnes": 6946.0,
+      "total_unmet_tonnes": 1531.6,
+      "fulfillment_rate_pct": 81.93,
+      "empty_wagon_km": 18085.0,
+      "loaded_wagon_km": 182415.0,
+      "wagon_utilization_pct": 51.6,
+      "solver_duration_ms": 326.31,
+      "unmet_penalty_cost": 4605800.0,
+      "total_objective_z": 4623885.0,
+      "fulfilled_by_prio": {
+        "critical": 1918.7,
+        "high": 1226.8,
+        "medium": 2006.9,
+        "low": 1793.6
+      },
+      "unmet_by_prio": {
+        "critical": 47.9,
+        "high": 508.6,
+        "medium": 608.7,
+        "low": 366.4
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 335.22
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 106,
+    "greedy": {
+      "total_requested_tonnes": 8057.1,
+      "total_fulfilled_tonnes": 5726.3,
+      "total_unmet_tonnes": 2330.8,
+      "fulfillment_rate_pct": 71.07,
+      "empty_wagon_km": 19478.0,
+      "loaded_wagon_km": 141629.0,
+      "wagon_utilization_pct": 44.0,
+      "solver_duration_ms": 2.77,
+      "unmet_penalty_cost": 5873600.0,
+      "total_objective_z": 5893078.0,
+      "fulfilled_by_prio": {
+        "critical": 1661.8,
+        "high": 2387.3,
+        "medium": 869.7,
+        "low": 807.5
+      },
+      "unmet_by_prio": {
+        "critical": 135.1,
+        "high": 336.2,
+        "medium": 982.1,
+        "low": 877.4
+      },
+      "runtime_ms": 2.8
+    },
+    "milp": {
+      "total_requested_tonnes": 8057.1,
+      "total_fulfilled_tonnes": 6612.7,
+      "total_unmet_tonnes": 1444.4,
+      "fulfillment_rate_pct": 82.07,
+      "empty_wagon_km": 26981.0,
+      "loaded_wagon_km": 156186.0,
+      "wagon_utilization_pct": 47.6,
+      "solver_duration_ms": 220.33,
+      "unmet_penalty_cost": 4059300.0,
+      "total_objective_z": 4086281.0,
+      "fulfilled_by_prio": {
+        "critical": 1663.1,
+        "high": 2524.1,
+        "medium": 1238.7,
+        "low": 1186.8
+      },
+      "unmet_by_prio": {
+        "critical": 133.8,
+        "high": 199.4,
+        "medium": 613.1,
+        "low": 498.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 227.82
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 107,
+    "greedy": {
+      "total_requested_tonnes": 9482.1,
+      "total_fulfilled_tonnes": 6218.3,
+      "total_unmet_tonnes": 3263.8,
+      "fulfillment_rate_pct": 65.58,
+      "empty_wagon_km": 18638.0,
+      "loaded_wagon_km": 138637.0,
+      "wagon_utilization_pct": 44.4,
+      "solver_duration_ms": 2.68,
+      "unmet_penalty_cost": 9144500.0,
+      "total_objective_z": 9163138.0,
+      "fulfilled_by_prio": {
+        "critical": 1245.1,
+        "high": 2845.7,
+        "medium": 753.3,
+        "low": 1374.2
+      },
+      "unmet_by_prio": {
+        "critical": 224.4,
+        "high": 664.8,
+        "medium": 1201.9,
+        "low": 1172.7
+      },
+      "runtime_ms": 2.71
+    },
+    "milp": {
+      "total_requested_tonnes": 9482.1,
+      "total_fulfilled_tonnes": 6803.0,
+      "total_unmet_tonnes": 2679.1,
+      "fulfillment_rate_pct": 71.75,
+      "empty_wagon_km": 24940.0,
+      "loaded_wagon_km": 146822.0,
+      "wagon_utilization_pct": 47.2,
+      "solver_duration_ms": 162.23,
+      "unmet_penalty_cost": 7211800.0,
+      "total_objective_z": 7236740.0,
+      "fulfilled_by_prio": {
+        "critical": 1250.9,
+        "high": 3107.0,
+        "medium": 1003.9,
+        "low": 1441.2
+      },
+      "unmet_by_prio": {
+        "critical": 218.6,
+        "high": 403.5,
+        "medium": 951.3,
+        "low": 1105.7
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 169.26
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 108,
+    "greedy": {
+      "total_requested_tonnes": 8818.3,
+      "total_fulfilled_tonnes": 6493.7,
+      "total_unmet_tonnes": 2324.6,
+      "fulfillment_rate_pct": 73.64,
+      "empty_wagon_km": 15569.0,
+      "loaded_wagon_km": 155767.0,
+      "wagon_utilization_pct": 50.4,
+      "solver_duration_ms": 2.78,
+      "unmet_penalty_cost": 7861100.0,
+      "total_objective_z": 7876669.0,
+      "fulfilled_by_prio": {
+        "critical": 2242.6,
+        "high": 2124.6,
+        "medium": 984.5,
+        "low": 1142.0
+      },
+      "unmet_by_prio": {
+        "critical": 453.8,
+        "high": 106.5,
+        "medium": 1026.3,
+        "low": 738.0
+      },
+      "runtime_ms": 2.81
+    },
+    "milp": {
+      "total_requested_tonnes": 8818.3,
+      "total_fulfilled_tonnes": 7032.2,
+      "total_unmet_tonnes": 1786.1,
+      "fulfillment_rate_pct": 79.75,
+      "empty_wagon_km": 25400.0,
+      "loaded_wagon_km": 154935.0,
+      "wagon_utilization_pct": 50.8,
+      "solver_duration_ms": 426.12,
+      "unmet_penalty_cost": 6943300.0,
+      "total_objective_z": 6968700.0,
+      "fulfilled_by_prio": {
+        "critical": 2254.9,
+        "high": 2121.0,
+        "medium": 1267.5,
+        "low": 1388.8
+      },
+      "unmet_by_prio": {
+        "critical": 441.5,
+        "high": 110.1,
+        "medium": 743.3,
+        "low": 491.2
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 434.83
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 109,
+    "greedy": {
+      "total_requested_tonnes": 8913.8,
+      "total_fulfilled_tonnes": 7240.0,
+      "total_unmet_tonnes": 1673.8,
+      "fulfillment_rate_pct": 81.22,
+      "empty_wagon_km": 23256.0,
+      "loaded_wagon_km": 175933.0,
+      "wagon_utilization_pct": 53.6,
+      "solver_duration_ms": 2.74,
+      "unmet_penalty_cost": 2578200.0,
+      "total_objective_z": 2601456.0,
+      "fulfilled_by_prio": {
+        "critical": 2701.3,
+        "high": 1874.6,
+        "medium": 2124.0,
+        "low": 540.1
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 14.1,
+        "medium": 848.0,
+        "low": 811.7
+      },
+      "runtime_ms": 2.77
+    },
+    "milp": {
+      "total_requested_tonnes": 8913.8,
+      "total_fulfilled_tonnes": 7777.3,
+      "total_unmet_tonnes": 1136.5,
+      "fulfillment_rate_pct": 87.25,
+      "empty_wagon_km": 27760.0,
+      "loaded_wagon_km": 174823.0,
+      "wagon_utilization_pct": 55.2,
+      "solver_duration_ms": 561.28,
+      "unmet_penalty_cost": 1878400.0,
+      "total_objective_z": 1906160.0,
+      "fulfilled_by_prio": {
+        "critical": 2701.3,
+        "high": 1853.0,
+        "medium": 2372.9,
+        "low": 850.1
+      },
+      "unmet_by_prio": {
+        "critical": 0.0,
+        "high": 35.7,
+        "medium": 599.1,
+        "low": 501.7
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 570.73
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.5,
+    "yard_label": "50% Buffer",
+    "seed": 110,
+    "greedy": {
+      "total_requested_tonnes": 8883.9,
+      "total_fulfilled_tonnes": 6700.5,
+      "total_unmet_tonnes": 2183.4,
+      "fulfillment_rate_pct": 75.42,
+      "empty_wagon_km": 9467.0,
+      "loaded_wagon_km": 176025.0,
+      "wagon_utilization_pct": 50.0,
+      "solver_duration_ms": 2.79,
+      "unmet_penalty_cost": 10673700.0,
+      "total_objective_z": 10683167.0,
+      "fulfilled_by_prio": {
+        "critical": 2548.5,
+        "high": 1266.4,
+        "medium": 1556.9,
+        "low": 1328.7
+      },
+      "unmet_by_prio": {
+        "critical": 649.4,
+        "high": 594.6,
+        "medium": 267.3,
+        "low": 672.1
+      },
+      "runtime_ms": 2.81
+    },
+    "milp": {
+      "total_requested_tonnes": 8883.9,
+      "total_fulfilled_tonnes": 6889.9,
+      "total_unmet_tonnes": 1994.0,
+      "fulfillment_rate_pct": 77.55,
+      "empty_wagon_km": 15817.0,
+      "loaded_wagon_km": 175412.0,
+      "wagon_utilization_pct": 50.4,
+      "solver_duration_ms": 113.62,
+      "unmet_penalty_cost": 9359700.0,
+      "total_objective_z": 9375517.0,
+      "fulfilled_by_prio": {
+        "critical": 2621.9,
+        "high": 1382.4,
+        "medium": 1556.9,
+        "low": 1328.7
+      },
+      "unmet_by_prio": {
+        "critical": 576.0,
+        "high": 478.6,
+        "medium": 267.3,
+        "low": 672.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 119.29
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 101,
+    "greedy": {
+      "total_requested_tonnes": 8826.8,
+      "total_fulfilled_tonnes": 5544.2,
+      "total_unmet_tonnes": 3282.6,
+      "fulfillment_rate_pct": 62.81,
+      "empty_wagon_km": 9335.0,
+      "loaded_wagon_km": 129076.0,
+      "wagon_utilization_pct": 41.2,
+      "solver_duration_ms": 2.71,
+      "unmet_penalty_cost": 10734900.0,
+      "total_objective_z": 10744235.0,
+      "fulfilled_by_prio": {
+        "critical": 2461.5,
+        "high": 944.2,
+        "medium": 1318.7,
+        "low": 819.8
+      },
+      "unmet_by_prio": {
+        "critical": 453.6,
+        "high": 731.1,
+        "medium": 445.5,
+        "low": 1652.4
+      },
+      "runtime_ms": 2.74
+    },
+    "milp": {
+      "total_requested_tonnes": 8826.8,
+      "total_fulfilled_tonnes": 6041.2,
+      "total_unmet_tonnes": 2785.6,
+      "fulfillment_rate_pct": 68.44,
+      "empty_wagon_km": 13512.0,
+      "loaded_wagon_km": 131710.0,
+      "wagon_utilization_pct": 42.4,
+      "solver_duration_ms": 184.49,
+      "unmet_penalty_cost": 8689900.0,
+      "total_objective_z": 8703412.0,
+      "fulfilled_by_prio": {
+        "critical": 2560.5,
+        "high": 1062.2,
+        "medium": 1503.7,
+        "low": 914.8
+      },
+      "unmet_by_prio": {
+        "critical": 354.6,
+        "high": 613.1,
+        "medium": 260.5,
+        "low": 1557.4
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 190.16
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 102,
+    "greedy": {
+      "total_requested_tonnes": 9086.6,
+      "total_fulfilled_tonnes": 6334.4,
+      "total_unmet_tonnes": 2752.2,
+      "fulfillment_rate_pct": 69.71,
+      "empty_wagon_km": 6799.0,
+      "loaded_wagon_km": 146587.0,
+      "wagon_utilization_pct": 47.6,
+      "solver_duration_ms": 2.82,
+      "unmet_penalty_cost": 12186800.0,
+      "total_objective_z": 12193599.0,
+      "fulfilled_by_prio": {
+        "critical": 1559.7,
+        "high": 1370.9,
+        "medium": 1158.0,
+        "low": 2245.8
+      },
+      "unmet_by_prio": {
+        "critical": 805.4,
+        "high": 352.5,
+        "medium": 776.0,
+        "low": 818.3
+      },
+      "runtime_ms": 2.85
+    },
+    "milp": {
+      "total_requested_tonnes": 9086.6,
+      "total_fulfilled_tonnes": 6872.9,
+      "total_unmet_tonnes": 2213.7,
+      "fulfillment_rate_pct": 75.64,
+      "empty_wagon_km": 12977.0,
+      "loaded_wagon_km": 152815.0,
+      "wagon_utilization_pct": 50.4,
+      "solver_duration_ms": 158.15,
+      "unmet_penalty_cost": 10629800.0,
+      "total_objective_z": 10642777.0,
+      "fulfilled_by_prio": {
+        "critical": 1647.2,
+        "high": 1367.8,
+        "medium": 1401.4,
+        "low": 2456.5
+      },
+      "unmet_by_prio": {
+        "critical": 717.9,
+        "high": 355.6,
+        "medium": 532.6,
+        "low": 607.6
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 164.16
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 103,
+    "greedy": {
+      "total_requested_tonnes": 8991.4,
+      "total_fulfilled_tonnes": 5530.3,
+      "total_unmet_tonnes": 3461.1,
+      "fulfillment_rate_pct": 61.51,
+      "empty_wagon_km": 9861.0,
+      "loaded_wagon_km": 130201.0,
+      "wagon_utilization_pct": 41.2,
+      "solver_duration_ms": 3.15,
+      "unmet_penalty_cost": 11596800.0,
+      "total_objective_z": 11606661.0,
+      "fulfilled_by_prio": {
+        "critical": 2062.5,
+        "high": 1320.3,
+        "medium": 1094.7,
+        "low": 1052.8
+      },
+      "unmet_by_prio": {
+        "critical": 576.4,
+        "high": 504.9,
+        "medium": 928.5,
+        "low": 1451.3
+      },
+      "runtime_ms": 3.18
+    },
+    "milp": {
+      "total_requested_tonnes": 8991.4,
+      "total_fulfilled_tonnes": 5995.1,
+      "total_unmet_tonnes": 2996.3,
+      "fulfillment_rate_pct": 66.68,
+      "empty_wagon_km": 20034.0,
+      "loaded_wagon_km": 141571.0,
+      "wagon_utilization_pct": 43.6,
+      "solver_duration_ms": 239.09,
+      "unmet_penalty_cost": 9794100.0,
+      "total_objective_z": 9814134.0,
+      "fulfilled_by_prio": {
+        "critical": 2135.6,
+        "high": 1442.3,
+        "medium": 1286.7,
+        "low": 1130.5
+      },
+      "unmet_by_prio": {
+        "critical": 503.3,
+        "high": 382.9,
+        "medium": 736.5,
+        "low": 1373.6
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 245.98
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 104,
+    "greedy": {
+      "total_requested_tonnes": 9206.5,
+      "total_fulfilled_tonnes": 5302.4,
+      "total_unmet_tonnes": 3904.1,
+      "fulfillment_rate_pct": 57.59,
+      "empty_wagon_km": 5473.0,
+      "loaded_wagon_km": 122936.0,
+      "wagon_utilization_pct": 38.0,
+      "solver_duration_ms": 3.06,
+      "unmet_penalty_cost": 13289000.0,
+      "total_objective_z": 13294473.0,
+      "fulfilled_by_prio": {
+        "critical": 1583.9,
+        "high": 1601.2,
+        "medium": 1179.3,
+        "low": 938.0
+      },
+      "unmet_by_prio": {
+        "critical": 499.1,
+        "high": 994.0,
+        "medium": 917.0,
+        "low": 1494.0
+      },
+      "runtime_ms": 3.08
+    },
+    "milp": {
+      "total_requested_tonnes": 9206.5,
+      "total_fulfilled_tonnes": 5516.7,
+      "total_unmet_tonnes": 3689.8,
+      "fulfillment_rate_pct": 59.92,
+      "empty_wagon_km": 7298.0,
+      "loaded_wagon_km": 127147.0,
+      "wagon_utilization_pct": 38.8,
+      "solver_duration_ms": 626.2,
+      "unmet_penalty_cost": 12473500.0,
+      "total_objective_z": 12480798.0,
+      "fulfilled_by_prio": {
+        "critical": 1581.5,
+        "high": 1756.9,
+        "medium": 1179.3,
+        "low": 999.0
+      },
+      "unmet_by_prio": {
+        "critical": 501.5,
+        "high": 838.3,
+        "medium": 917.0,
+        "low": 1433.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 633.07
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 105,
+    "greedy": {
+      "total_requested_tonnes": 8477.6,
+      "total_fulfilled_tonnes": 5990.8,
+      "total_unmet_tonnes": 2486.8,
+      "fulfillment_rate_pct": 70.67,
+      "empty_wagon_km": 6317.0,
+      "loaded_wagon_km": 156602.0,
+      "wagon_utilization_pct": 44.4,
+      "solver_duration_ms": 3.94,
+      "unmet_penalty_cost": 7211100.0,
+      "total_objective_z": 7217417.0,
+      "fulfilled_by_prio": {
+        "critical": 1811.4,
+        "high": 1165.8,
+        "medium": 1566.5,
+        "low": 1447.1
+      },
+      "unmet_by_prio": {
+        "critical": 155.2,
+        "high": 569.6,
+        "medium": 1049.1,
+        "low": 712.9
+      },
+      "runtime_ms": 3.97
+    },
+    "milp": {
+      "total_requested_tonnes": 8477.6,
+      "total_fulfilled_tonnes": 6208.9,
+      "total_unmet_tonnes": 2268.7,
+      "fulfillment_rate_pct": 73.24,
+      "empty_wagon_km": 12396.0,
+      "loaded_wagon_km": 155079.0,
+      "wagon_utilization_pct": 44.8,
+      "solver_duration_ms": 297.33,
+      "unmet_penalty_cost": 6859500.0,
+      "total_objective_z": 6871896.0,
+      "fulfilled_by_prio": {
+        "critical": 1816.4,
+        "high": 1162.2,
+        "medium": 1669.4,
+        "low": 1560.9
+      },
+      "unmet_by_prio": {
+        "critical": 150.2,
+        "high": 573.2,
+        "medium": 946.2,
+        "low": 599.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 305.72
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 106,
+    "greedy": {
+      "total_requested_tonnes": 8057.1,
+      "total_fulfilled_tonnes": 4934.0,
+      "total_unmet_tonnes": 3123.1,
+      "fulfillment_rate_pct": 61.24,
+      "empty_wagon_km": 7867.0,
+      "loaded_wagon_km": 120224.0,
+      "wagon_utilization_pct": 36.8,
+      "solver_duration_ms": 3.56,
+      "unmet_penalty_cost": 9118600.0,
+      "total_objective_z": 9126467.0,
+      "fulfilled_by_prio": {
+        "critical": 1540.8,
+        "high": 2085.1,
+        "medium": 714.8,
+        "low": 593.3
+      },
+      "unmet_by_prio": {
+        "critical": 256.1,
+        "high": 638.4,
+        "medium": 1137.0,
+        "low": 1091.6
+      },
+      "runtime_ms": 3.58
+    },
+    "milp": {
+      "total_requested_tonnes": 8057.1,
+      "total_fulfilled_tonnes": 5429.3,
+      "total_unmet_tonnes": 2627.8,
+      "fulfillment_rate_pct": 67.39,
+      "empty_wagon_km": 13097.0,
+      "loaded_wagon_km": 129072.0,
+      "wagon_utilization_pct": 39.2,
+      "solver_duration_ms": 247.87,
+      "unmet_penalty_cost": 8115700.0,
+      "total_objective_z": 8128797.0,
+      "fulfilled_by_prio": {
+        "critical": 1536.1,
+        "high": 2165.6,
+        "medium": 942.7,
+        "low": 784.9
+      },
+      "unmet_by_prio": {
+        "critical": 260.8,
+        "high": 557.9,
+        "medium": 909.1,
+        "low": 900.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 256.72
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 107,
+    "greedy": {
+      "total_requested_tonnes": 9482.1,
+      "total_fulfilled_tonnes": 5351.8,
+      "total_unmet_tonnes": 4130.3,
+      "fulfillment_rate_pct": 56.44,
+      "empty_wagon_km": 6230.0,
+      "loaded_wagon_km": 115435.0,
+      "wagon_utilization_pct": 37.6,
+      "solver_duration_ms": 3.78,
+      "unmet_penalty_cost": 13561600.0,
+      "total_objective_z": 13567830.0,
+      "fulfilled_by_prio": {
+        "critical": 973.4,
+        "high": 2619.9,
+        "medium": 551.2,
+        "low": 1207.3
+      },
+      "unmet_by_prio": {
+        "critical": 496.1,
+        "high": 890.6,
+        "medium": 1404.0,
+        "low": 1339.6
+      },
+      "runtime_ms": 3.8
+    },
+    "milp": {
+      "total_requested_tonnes": 9482.1,
+      "total_fulfilled_tonnes": 5877.7,
+      "total_unmet_tonnes": 3604.4,
+      "fulfillment_rate_pct": 61.99,
+      "empty_wagon_km": 13188.0,
+      "loaded_wagon_km": 125528.0,
+      "wagon_utilization_pct": 40.0,
+      "solver_duration_ms": 273.44,
+      "unmet_penalty_cost": 11460700.0,
+      "total_objective_z": 11473888.0,
+      "fulfilled_by_prio": {
+        "critical": 1024.9,
+        "high": 2877.1,
+        "medium": 633.9,
+        "low": 1341.8
+      },
+      "unmet_by_prio": {
+        "critical": 444.6,
+        "high": 633.4,
+        "medium": 1321.3,
+        "low": 1205.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 281.07
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 108,
+    "greedy": {
+      "total_requested_tonnes": 8818.3,
+      "total_fulfilled_tonnes": 6002.4,
+      "total_unmet_tonnes": 2815.9,
+      "fulfillment_rate_pct": 68.07,
+      "empty_wagon_km": 6207.0,
+      "loaded_wagon_km": 141932.0,
+      "wagon_utilization_pct": 45.6,
+      "solver_duration_ms": 3.63,
+      "unmet_penalty_cost": 10638200.0,
+      "total_objective_z": 10644407.0,
+      "fulfilled_by_prio": {
+        "critical": 2053.6,
+        "high": 2007.4,
+        "medium": 868.5,
+        "low": 1072.9
+      },
+      "unmet_by_prio": {
+        "critical": 642.8,
+        "high": 223.7,
+        "medium": 1142.3,
+        "low": 807.1
+      },
+      "runtime_ms": 3.66
+    },
+    "milp": {
+      "total_requested_tonnes": 8818.3,
+      "total_fulfilled_tonnes": 6406.3,
+      "total_unmet_tonnes": 2412.0,
+      "fulfillment_rate_pct": 72.65,
+      "empty_wagon_km": 15602.0,
+      "loaded_wagon_km": 145564.0,
+      "wagon_utilization_pct": 46.4,
+      "solver_duration_ms": 295.78,
+      "unmet_penalty_cost": 9534400.0,
+      "total_objective_z": 9550002.0,
+      "fulfilled_by_prio": {
+        "critical": 2104.7,
+        "high": 2050.0,
+        "medium": 938.1,
+        "low": 1313.5
+      },
+      "unmet_by_prio": {
+        "critical": 591.7,
+        "high": 181.1,
+        "medium": 1072.7,
+        "low": 566.5
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 303.75
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 109,
+    "greedy": {
+      "total_requested_tonnes": 8913.8,
+      "total_fulfilled_tonnes": 6456.5,
+      "total_unmet_tonnes": 2457.3,
+      "fulfillment_rate_pct": 72.43,
+      "empty_wagon_km": 7967.0,
+      "loaded_wagon_km": 155526.0,
+      "wagon_utilization_pct": 47.2,
+      "solver_duration_ms": 3.16,
+      "unmet_penalty_cost": 7282300.0,
+      "total_objective_z": 7290267.0,
+      "fulfilled_by_prio": {
+        "critical": 2510.5,
+        "high": 1397.7,
+        "medium": 1828.2,
+        "low": 720.1
+      },
+      "unmet_by_prio": {
+        "critical": 190.8,
+        "high": 491.0,
+        "medium": 1143.8,
+        "low": 631.7
+      },
+      "runtime_ms": 3.18
+    },
+    "milp": {
+      "total_requested_tonnes": 8913.8,
+      "total_fulfilled_tonnes": 6730.2,
+      "total_unmet_tonnes": 2183.6,
+      "fulfillment_rate_pct": 75.5,
+      "empty_wagon_km": 10930.0,
+      "loaded_wagon_km": 151453.0,
+      "wagon_utilization_pct": 47.6,
+      "solver_duration_ms": 213.41,
+      "unmet_penalty_cost": 6439000.0,
+      "total_objective_z": 6449930.0,
+      "fulfilled_by_prio": {
+        "critical": 2512.5,
+        "high": 1491.0,
+        "medium": 2006.6,
+        "low": 720.1
+      },
+      "unmet_by_prio": {
+        "critical": 188.8,
+        "high": 397.7,
+        "medium": 965.4,
+        "low": 631.7
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 220.42
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.25,
+    "yard_label": "25% Buffer",
+    "seed": 110,
+    "greedy": {
+      "total_requested_tonnes": 8883.9,
+      "total_fulfilled_tonnes": 6017.9,
+      "total_unmet_tonnes": 2866.0,
+      "fulfillment_rate_pct": 67.74,
+      "empty_wagon_km": 4749.0,
+      "loaded_wagon_km": 155012.0,
+      "wagon_utilization_pct": 44.8,
+      "solver_duration_ms": 3.21,
+      "unmet_penalty_cost": 16063800.0,
+      "total_objective_z": 16068549.0,
+      "fulfilled_by_prio": {
+        "critical": 2050.3,
+        "high": 1253.3,
+        "medium": 1385.6,
+        "low": 1328.7
+      },
+      "unmet_by_prio": {
+        "critical": 1147.6,
+        "high": 607.7,
+        "medium": 438.6,
+        "low": 672.1
+      },
+      "runtime_ms": 3.23
+    },
+    "milp": {
+      "total_requested_tonnes": 8883.9,
+      "total_fulfilled_tonnes": 6224.1,
+      "total_unmet_tonnes": 2659.8,
+      "fulfillment_rate_pct": 70.06,
+      "empty_wagon_km": 6155.0,
+      "loaded_wagon_km": 158472.0,
+      "wagon_utilization_pct": 45.6,
+      "solver_duration_ms": 180.1,
+      "unmet_penalty_cost": 14755900.0,
+      "total_objective_z": 14762055.0,
+      "fulfilled_by_prio": {
+        "critical": 2140.3,
+        "high": 1311.8,
+        "medium": 1443.3,
+        "low": 1328.7
+      },
+      "unmet_by_prio": {
+        "critical": 1057.6,
+        "high": 549.2,
+        "medium": 380.9,
+        "low": 672.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 186.15
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 101,
+    "greedy": {
+      "total_requested_tonnes": 8826.8,
+      "total_fulfilled_tonnes": 4739.9,
+      "total_unmet_tonnes": 4086.9,
+      "fulfillment_rate_pct": 53.7,
+      "empty_wagon_km": 1544.0,
+      "loaded_wagon_km": 106560.0,
+      "wagon_utilization_pct": 34.8,
+      "solver_duration_ms": 2.76,
+      "unmet_penalty_cost": 16025700.0,
+      "total_objective_z": 16027244.0,
+      "fulfilled_by_prio": {
+        "critical": 2040.0,
+        "high": 740.2,
+        "medium": 1441.7,
+        "low": 518.0
+      },
+      "unmet_by_prio": {
+        "critical": 875.1,
+        "high": 935.1,
+        "medium": 322.5,
+        "low": 1954.2
+      },
+      "runtime_ms": 2.8
+    },
+    "milp": {
+      "total_requested_tonnes": 8826.8,
+      "total_fulfilled_tonnes": 4971.2,
+      "total_unmet_tonnes": 3855.6,
+      "fulfillment_rate_pct": 56.32,
+      "empty_wagon_km": 2631.0,
+      "loaded_wagon_km": 106994.0,
+      "wagon_utilization_pct": 34.8,
+      "solver_duration_ms": 70.86,
+      "unmet_penalty_cost": 14881700.0,
+      "total_objective_z": 14884331.0,
+      "fulfilled_by_prio": {
+        "critical": 2115.3,
+        "high": 799.2,
+        "medium": 1440.7,
+        "low": 616.0
+      },
+      "unmet_by_prio": {
+        "critical": 799.8,
+        "high": 876.1,
+        "medium": 323.5,
+        "low": 1856.2
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 75.31
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 102,
+    "greedy": {
+      "total_requested_tonnes": 9086.6,
+      "total_fulfilled_tonnes": 5877.3,
+      "total_unmet_tonnes": 3209.3,
+      "fulfillment_rate_pct": 64.68,
+      "empty_wagon_km": 1471.0,
+      "loaded_wagon_km": 132313.0,
+      "wagon_utilization_pct": 43.2,
+      "solver_duration_ms": 3.02,
+      "unmet_penalty_cost": 14702800.0,
+      "total_objective_z": 14704271.0,
+      "fulfilled_by_prio": {
+        "critical": 1380.0,
+        "high": 1272.9,
+        "medium": 1108.4,
+        "low": 2116.0
+      },
+      "unmet_by_prio": {
+        "critical": 985.1,
+        "high": 450.5,
+        "medium": 825.6,
+        "low": 948.1
+      },
+      "runtime_ms": 3.04
+    },
+    "milp": {
+      "total_requested_tonnes": 9086.6,
+      "total_fulfilled_tonnes": 6166.6,
+      "total_unmet_tonnes": 2920.0,
+      "fulfillment_rate_pct": 67.86,
+      "empty_wagon_km": 3041.0,
+      "loaded_wagon_km": 135740.0,
+      "wagon_utilization_pct": 44.4,
+      "solver_duration_ms": 85.25,
+      "unmet_penalty_cost": 13796900.0,
+      "total_objective_z": 13799941.0,
+      "fulfilled_by_prio": {
+        "critical": 1440.4,
+        "high": 1272.9,
+        "medium": 1181.4,
+        "low": 2271.9
+      },
+      "unmet_by_prio": {
+        "critical": 924.7,
+        "high": 450.5,
+        "medium": 752.6,
+        "low": 792.2
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 89.87
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 103,
+    "greedy": {
+      "total_requested_tonnes": 8991.4,
+      "total_fulfilled_tonnes": 4624.1,
+      "total_unmet_tonnes": 4367.3,
+      "fulfillment_rate_pct": 51.43,
+      "empty_wagon_km": 1191.0,
+      "loaded_wagon_km": 106788.0,
+      "wagon_utilization_pct": 34.8,
+      "solver_duration_ms": 3.15,
+      "unmet_penalty_cost": 18010200.0,
+      "total_objective_z": 18011391.0,
+      "fulfilled_by_prio": {
+        "critical": 1510.5,
+        "high": 1257.3,
+        "medium": 807.5,
+        "low": 1048.8
+      },
+      "unmet_by_prio": {
+        "critical": 1128.4,
+        "high": 567.9,
+        "medium": 1215.7,
+        "low": 1455.3
+      },
+      "runtime_ms": 3.17
+    },
+    "milp": {
+      "total_requested_tonnes": 8991.4,
+      "total_fulfilled_tonnes": 4889.9,
+      "total_unmet_tonnes": 4101.5,
+      "fulfillment_rate_pct": 54.38,
+      "empty_wagon_km": 3253.0,
+      "loaded_wagon_km": 114408.0,
+      "wagon_utilization_pct": 36.0,
+      "solver_duration_ms": 164.44,
+      "unmet_penalty_cost": 17018500.0,
+      "total_objective_z": 17021753.0,
+      "fulfilled_by_prio": {
+        "critical": 1570.6,
+        "high": 1256.3,
+        "medium": 996.5,
+        "low": 1066.5
+      },
+      "unmet_by_prio": {
+        "critical": 1068.3,
+        "high": 568.9,
+        "medium": 1026.7,
+        "low": 1437.6
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 169.59
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 104,
+    "greedy": {
+      "total_requested_tonnes": 9206.5,
+      "total_fulfilled_tonnes": 4527.5,
+      "total_unmet_tonnes": 4679.0,
+      "fulfillment_rate_pct": 49.18,
+      "empty_wagon_km": 359.0,
+      "loaded_wagon_km": 101648.0,
+      "wagon_utilization_pct": 31.6,
+      "solver_duration_ms": 2.78,
+      "unmet_penalty_cost": 17845700.0,
+      "total_objective_z": 17846059.0,
+      "fulfilled_by_prio": {
+        "critical": 1301.7,
+        "high": 1330.9,
+        "medium": 1018.5,
+        "low": 876.4
+      },
+      "unmet_by_prio": {
+        "critical": 781.3,
+        "high": 1264.3,
+        "medium": 1077.8,
+        "low": 1555.6
+      },
+      "runtime_ms": 2.8
+    },
+    "milp": {
+      "total_requested_tonnes": 9206.5,
+      "total_fulfilled_tonnes": 4527.5,
+      "total_unmet_tonnes": 4679.0,
+      "fulfillment_rate_pct": 49.18,
+      "empty_wagon_km": 359.0,
+      "loaded_wagon_km": 103112.0,
+      "wagon_utilization_pct": 32.0,
+      "solver_duration_ms": 32.37,
+      "unmet_penalty_cost": 17845700.0,
+      "total_objective_z": 17846059.0,
+      "fulfilled_by_prio": {
+        "critical": 1301.7,
+        "high": 1330.9,
+        "medium": 1018.5,
+        "low": 876.4
+      },
+      "unmet_by_prio": {
+        "critical": 781.3,
+        "high": 1264.3,
+        "medium": 1077.8,
+        "low": 1555.6
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 34.72
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 105,
+    "greedy": {
+      "total_requested_tonnes": 8477.6,
+      "total_fulfilled_tonnes": 5275.9,
+      "total_unmet_tonnes": 3201.7,
+      "fulfillment_rate_pct": 62.23,
+      "empty_wagon_km": 932.0,
+      "loaded_wagon_km": 135145.0,
+      "wagon_utilization_pct": 38.8,
+      "solver_duration_ms": 2.83,
+      "unmet_penalty_cost": 9829300.0,
+      "total_objective_z": 9830232.0,
+      "fulfilled_by_prio": {
+        "critical": 1662.1,
+        "high": 1106.8,
+        "medium": 1242.9,
+        "low": 1264.1
+      },
+      "unmet_by_prio": {
+        "critical": 304.5,
+        "high": 628.6,
+        "medium": 1372.7,
+        "low": 895.9
+      },
+      "runtime_ms": 2.84
+    },
+    "milp": {
+      "total_requested_tonnes": 8477.6,
+      "total_fulfilled_tonnes": 5452.0,
+      "total_unmet_tonnes": 3025.6,
+      "fulfillment_rate_pct": 64.31,
+      "empty_wagon_km": 2632.0,
+      "loaded_wagon_km": 136658.0,
+      "wagon_utilization_pct": 40.0,
+      "solver_duration_ms": 87.35,
+      "unmet_penalty_cost": 9605700.0,
+      "total_objective_z": 9608332.0,
+      "fulfilled_by_prio": {
+        "critical": 1663.6,
+        "high": 1096.2,
+        "medium": 1319.3,
+        "low": 1372.9
+      },
+      "unmet_by_prio": {
+        "critical": 303.0,
+        "high": 639.2,
+        "medium": 1296.3,
+        "low": 787.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 91.78
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 106,
+    "greedy": {
+      "total_requested_tonnes": 8057.1,
+      "total_fulfilled_tonnes": 4437.3,
+      "total_unmet_tonnes": 3619.8,
+      "fulfillment_rate_pct": 55.07,
+      "empty_wagon_km": 1347.0,
+      "loaded_wagon_km": 103144.0,
+      "wagon_utilization_pct": 32.4,
+      "solver_duration_ms": 2.78,
+      "unmet_penalty_cost": 12558300.0,
+      "total_objective_z": 12559647.0,
+      "fulfilled_by_prio": {
+        "critical": 1375.2,
+        "high": 1733.4,
+        "medium": 669.0,
+        "low": 659.7
+      },
+      "unmet_by_prio": {
+        "critical": 421.7,
+        "high": 990.1,
+        "medium": 1182.8,
+        "low": 1025.2
+      },
+      "runtime_ms": 2.81
+    },
+    "milp": {
+      "total_requested_tonnes": 8057.1,
+      "total_fulfilled_tonnes": 4503.5,
+      "total_unmet_tonnes": 3553.6,
+      "fulfillment_rate_pct": 55.89,
+      "empty_wagon_km": 1347.0,
+      "loaded_wagon_km": 104086.0,
+      "wagon_utilization_pct": 32.4,
+      "solver_duration_ms": 70.78,
+      "unmet_penalty_cost": 12449800.0,
+      "total_objective_z": 12451147.0,
+      "fulfilled_by_prio": {
+        "critical": 1367.5,
+        "high": 1747.3,
+        "medium": 725.0,
+        "low": 663.7
+      },
+      "unmet_by_prio": {
+        "critical": 429.4,
+        "high": 976.2,
+        "medium": 1126.8,
+        "low": 1021.2
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 75.37
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 107,
+    "greedy": {
+      "total_requested_tonnes": 9482.1,
+      "total_fulfilled_tonnes": 4832.5,
+      "total_unmet_tonnes": 4649.6,
+      "fulfillment_rate_pct": 50.96,
+      "empty_wagon_km": 775.0,
+      "loaded_wagon_km": 102395.0,
+      "wagon_utilization_pct": 33.2,
+      "solver_duration_ms": 3.26,
+      "unmet_penalty_cost": 16355900.0,
+      "total_objective_z": 16356675.0,
+      "fulfilled_by_prio": {
+        "critical": 846.1,
+        "high": 2373.8,
+        "medium": 406.3,
+        "low": 1206.3
+      },
+      "unmet_by_prio": {
+        "critical": 623.4,
+        "high": 1136.7,
+        "medium": 1548.9,
+        "low": 1340.6
+      },
+      "runtime_ms": 3.3
+    },
+    "milp": {
+      "total_requested_tonnes": 9482.1,
+      "total_fulfilled_tonnes": 4980.9,
+      "total_unmet_tonnes": 4501.2,
+      "fulfillment_rate_pct": 52.53,
+      "empty_wagon_km": 1729.0,
+      "loaded_wagon_km": 104532.0,
+      "wagon_utilization_pct": 33.6,
+      "solver_duration_ms": 94.01,
+      "unmet_penalty_cost": 15892000.0,
+      "total_objective_z": 15893729.0,
+      "fulfilled_by_prio": {
+        "critical": 838.9,
+        "high": 2448.7,
+        "medium": 487.0,
+        "low": 1206.3
+      },
+      "unmet_by_prio": {
+        "critical": 630.6,
+        "high": 1061.8,
+        "medium": 1468.2,
+        "low": 1340.6
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 99.14
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 108,
+    "greedy": {
+      "total_requested_tonnes": 8818.3,
+      "total_fulfilled_tonnes": 5506.6,
+      "total_unmet_tonnes": 3311.7,
+      "fulfillment_rate_pct": 62.45,
+      "empty_wagon_km": 1302.0,
+      "loaded_wagon_km": 128360.0,
+      "wagon_utilization_pct": 40.8,
+      "solver_duration_ms": 3.22,
+      "unmet_penalty_cost": 13092400.0,
+      "total_objective_z": 13093702.0,
+      "fulfilled_by_prio": {
+        "critical": 1926.8,
+        "high": 1817.0,
+        "medium": 812.9,
+        "low": 949.9
+      },
+      "unmet_by_prio": {
+        "critical": 769.6,
+        "high": 414.1,
+        "medium": 1197.9,
+        "low": 930.1
+      },
+      "runtime_ms": 3.25
+    },
+    "milp": {
+      "total_requested_tonnes": 8818.3,
+      "total_fulfilled_tonnes": 5801.4,
+      "total_unmet_tonnes": 3016.9,
+      "fulfillment_rate_pct": 65.79,
+      "empty_wagon_km": 1638.0,
+      "loaded_wagon_km": 128559.0,
+      "wagon_utilization_pct": 40.8,
+      "solver_duration_ms": 108.55,
+      "unmet_penalty_cost": 11698400.0,
+      "total_objective_z": 11700038.0,
+      "fulfilled_by_prio": {
+        "critical": 2022.2,
+        "high": 1869.4,
+        "medium": 843.9,
+        "low": 1065.9
+      },
+      "unmet_by_prio": {
+        "critical": 674.2,
+        "high": 361.7,
+        "medium": 1166.9,
+        "low": 814.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 113.51
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 109,
+    "greedy": {
+      "total_requested_tonnes": 8913.8,
+      "total_fulfilled_tonnes": 5610.9,
+      "total_unmet_tonnes": 3302.9,
+      "fulfillment_rate_pct": 62.95,
+      "empty_wagon_km": 1355.0,
+      "loaded_wagon_km": 136095.0,
+      "wagon_utilization_pct": 40.8,
+      "solver_duration_ms": 3.22,
+      "unmet_penalty_cost": 12337900.0,
+      "total_objective_z": 12339255.0,
+      "fulfilled_by_prio": {
+        "critical": 2216.7,
+        "high": 1051.5,
+        "medium": 1647.2,
+        "low": 695.5
+      },
+      "unmet_by_prio": {
+        "critical": 484.6,
+        "high": 837.2,
+        "medium": 1324.8,
+        "low": 656.3
+      },
+      "runtime_ms": 3.25
+    },
+    "milp": {
+      "total_requested_tonnes": 8913.8,
+      "total_fulfilled_tonnes": 5749.8,
+      "total_unmet_tonnes": 3164.0,
+      "fulfillment_rate_pct": 64.5,
+      "empty_wagon_km": 1832.0,
+      "loaded_wagon_km": 132628.0,
+      "wagon_utilization_pct": 40.8,
+      "solver_duration_ms": 101.2,
+      "unmet_penalty_cost": 11999200.0,
+      "total_objective_z": 12001032.0,
+      "fulfilled_by_prio": {
+        "critical": 2216.7,
+        "high": 1071.8,
+        "medium": 1765.8,
+        "low": 695.5
+      },
+      "unmet_by_prio": {
+        "critical": 484.6,
+        "high": 816.9,
+        "medium": 1206.2,
+        "low": 656.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 107.0
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.1,
+    "yard_label": "10% Buffer",
+    "seed": 110,
+    "greedy": {
+      "total_requested_tonnes": 8883.9,
+      "total_fulfilled_tonnes": 5466.3,
+      "total_unmet_tonnes": 3417.6,
+      "fulfillment_rate_pct": 61.53,
+      "empty_wagon_km": 1321.0,
+      "loaded_wagon_km": 135845.0,
+      "wagon_utilization_pct": 40.0,
+      "solver_duration_ms": 3.22,
+      "unmet_penalty_cost": 19370100.0,
+      "total_objective_z": 19371421.0,
+      "fulfilled_by_prio": {
+        "critical": 1773.6,
+        "high": 1219.7,
+        "medium": 1255.6,
+        "low": 1217.4
+      },
+      "unmet_by_prio": {
+        "critical": 1424.3,
+        "high": 641.3,
+        "medium": 568.6,
+        "low": 783.4
+      },
+      "runtime_ms": 3.25
+    },
+    "milp": {
+      "total_requested_tonnes": 8883.9,
+      "total_fulfilled_tonnes": 5494.9,
+      "total_unmet_tonnes": 3389.0,
+      "fulfillment_rate_pct": 61.85,
+      "empty_wagon_km": 1765.0,
+      "loaded_wagon_km": 140256.0,
+      "wagon_utilization_pct": 40.0,
+      "solver_duration_ms": 159.21,
+      "unmet_penalty_cost": 19084100.0,
+      "total_objective_z": 19085865.0,
+      "fulfilled_by_prio": {
+        "critical": 1802.2,
+        "high": 1219.7,
+        "medium": 1255.6,
+        "low": 1217.4
+      },
+      "unmet_by_prio": {
+        "critical": 1395.7,
+        "high": 641.3,
+        "medium": 568.6,
+        "low": 783.4
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 165.54
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 101,
+    "greedy": {
+      "total_requested_tonnes": 8826.8,
+      "total_fulfilled_tonnes": 4567.3,
+      "total_unmet_tonnes": 4259.5,
+      "fulfillment_rate_pct": 51.74,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 100832.0,
+      "wagon_utilization_pct": 33.2,
+      "solver_duration_ms": 3.22,
+      "unmet_penalty_cost": 16756500.0,
+      "total_objective_z": 16756500.0,
+      "fulfilled_by_prio": {
+        "critical": 2011.8,
+        "high": 677.2,
+        "medium": 1389.3,
+        "low": 489.0
+      },
+      "unmet_by_prio": {
+        "critical": 903.3,
+        "high": 998.1,
+        "medium": 374.9,
+        "low": 1983.2
+      },
+      "runtime_ms": 3.25
+    },
+    "milp": {
+      "total_requested_tonnes": 8826.8,
+      "total_fulfilled_tonnes": 4760.6,
+      "total_unmet_tonnes": 4066.2,
+      "fulfillment_rate_pct": 53.93,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 101089.0,
+      "wagon_utilization_pct": 33.2,
+      "solver_duration_ms": 57.3,
+      "unmet_penalty_cost": 15654500.0,
+      "total_objective_z": 15654500.0,
+      "fulfilled_by_prio": {
+        "critical": 2087.1,
+        "high": 735.2,
+        "medium": 1388.3,
+        "low": 550.0
+      },
+      "unmet_by_prio": {
+        "critical": 828.0,
+        "high": 940.1,
+        "medium": 375.9,
+        "low": 1922.2
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 62.24
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 102,
+    "greedy": {
+      "total_requested_tonnes": 9086.6,
+      "total_fulfilled_tonnes": 5670.5,
+      "total_unmet_tonnes": 3416.1,
+      "fulfillment_rate_pct": 62.41,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 127485.0,
+      "wagon_utilization_pct": 41.6,
+      "solver_duration_ms": 10.48,
+      "unmet_penalty_cost": 16040300.0,
+      "total_objective_z": 16040300.0,
+      "fulfilled_by_prio": {
+        "critical": 1261.0,
+        "high": 1272.9,
+        "medium": 1048.7,
+        "low": 2087.9
+      },
+      "unmet_by_prio": {
+        "critical": 1104.1,
+        "high": 450.5,
+        "medium": 885.3,
+        "low": 976.2
+      },
+      "runtime_ms": 10.52
+    },
+    "milp": {
+      "total_requested_tonnes": 9086.6,
+      "total_fulfilled_tonnes": 5800.9,
+      "total_unmet_tonnes": 3285.7,
+      "fulfillment_rate_pct": 63.84,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 130353.0,
+      "wagon_utilization_pct": 42.0,
+      "solver_duration_ms": 57.75,
+      "unmet_penalty_cost": 15378300.0,
+      "total_objective_z": 15378300.0,
+      "fulfilled_by_prio": {
+        "critical": 1318.4,
+        "high": 1272.9,
+        "medium": 1063.7,
+        "low": 2145.9
+      },
+      "unmet_by_prio": {
+        "critical": 1046.7,
+        "high": 450.5,
+        "medium": 870.3,
+        "low": 918.2
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 64.53
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 103,
+    "greedy": {
+      "total_requested_tonnes": 8991.4,
+      "total_fulfilled_tonnes": 4466.1,
+      "total_unmet_tonnes": 4525.3,
+      "fulfillment_rate_pct": 49.67,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 103250.0,
+      "wagon_utilization_pct": 33.6,
+      "solver_duration_ms": 3.99,
+      "unmet_penalty_cost": 19622200.0,
+      "total_objective_z": 19622200.0,
+      "fulfilled_by_prio": {
+        "critical": 1348.5,
+        "high": 1257.3,
+        "medium": 811.5,
+        "low": 1048.8
+      },
+      "unmet_by_prio": {
+        "critical": 1290.4,
+        "high": 567.9,
+        "medium": 1211.7,
+        "low": 1455.3
+      },
+      "runtime_ms": 4.04
+    },
+    "milp": {
+      "total_requested_tonnes": 8991.4,
+      "total_fulfilled_tonnes": 4605.9,
+      "total_unmet_tonnes": 4385.5,
+      "fulfillment_rate_pct": 51.23,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 107035.0,
+      "wagon_utilization_pct": 34.0,
+      "solver_duration_ms": 63.59,
+      "unmet_penalty_cost": 19378500.0,
+      "total_objective_z": 19378500.0,
+      "fulfilled_by_prio": {
+        "critical": 1346.6,
+        "high": 1256.3,
+        "medium": 936.5,
+        "low": 1066.5
+      },
+      "unmet_by_prio": {
+        "critical": 1292.3,
+        "high": 568.9,
+        "medium": 1086.7,
+        "low": 1437.6
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 70.77
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 104,
+    "greedy": {
+      "total_requested_tonnes": 9206.5,
+      "total_fulfilled_tonnes": 4465.5,
+      "total_unmet_tonnes": 4741.0,
+      "fulfillment_rate_pct": 48.5,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 100124.0,
+      "wagon_utilization_pct": 31.2,
+      "solver_duration_ms": 3.59,
+      "unmet_penalty_cost": 17969700.0,
+      "total_objective_z": 17969700.0,
+      "fulfilled_by_prio": {
+        "critical": 1301.7,
+        "high": 1330.9,
+        "medium": 956.5,
+        "low": 876.4
+      },
+      "unmet_by_prio": {
+        "critical": 781.3,
+        "high": 1264.3,
+        "medium": 1139.8,
+        "low": 1555.6
+      },
+      "runtime_ms": 3.63
+    },
+    "milp": {
+      "total_requested_tonnes": 9206.5,
+      "total_fulfilled_tonnes": 4465.5,
+      "total_unmet_tonnes": 4741.0,
+      "fulfillment_rate_pct": 48.5,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 101588.0,
+      "wagon_utilization_pct": 31.6,
+      "solver_duration_ms": 39.66,
+      "unmet_penalty_cost": 17969700.0,
+      "total_objective_z": 17969700.0,
+      "fulfilled_by_prio": {
+        "critical": 1301.7,
+        "high": 1330.9,
+        "medium": 956.5,
+        "low": 876.4
+      },
+      "unmet_by_prio": {
+        "critical": 781.3,
+        "high": 1264.3,
+        "medium": 1139.8,
+        "low": 1555.6
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 43.1
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 105,
+    "greedy": {
+      "total_requested_tonnes": 8477.6,
+      "total_fulfilled_tonnes": 5096.9,
+      "total_unmet_tonnes": 3380.7,
+      "fulfillment_rate_pct": 60.12,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 130719.0,
+      "wagon_utilization_pct": 37.6,
+      "solver_duration_ms": 3.54,
+      "unmet_penalty_cost": 10659300.0,
+      "total_objective_z": 10659300.0,
+      "fulfilled_by_prio": {
+        "critical": 1603.1,
+        "high": 1106.8,
+        "medium": 1122.9,
+        "low": 1264.1
+      },
+      "unmet_by_prio": {
+        "critical": 363.5,
+        "high": 628.6,
+        "medium": 1492.7,
+        "low": 895.9
+      },
+      "runtime_ms": 3.56
+    },
+    "milp": {
+      "total_requested_tonnes": 8477.6,
+      "total_fulfilled_tonnes": 5266.0,
+      "total_unmet_tonnes": 3211.6,
+      "fulfillment_rate_pct": 62.12,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 132172.0,
+      "wagon_utilization_pct": 38.8,
+      "solver_duration_ms": 116.91,
+      "unmet_penalty_cost": 10473700.0,
+      "total_objective_z": 10473700.0,
+      "fulfilled_by_prio": {
+        "critical": 1601.6,
+        "high": 1096.2,
+        "medium": 1195.3,
+        "low": 1372.9
+      },
+      "unmet_by_prio": {
+        "critical": 365.0,
+        "high": 639.2,
+        "medium": 1420.3,
+        "low": 787.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 123.75
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 106,
+    "greedy": {
+      "total_requested_tonnes": 8057.1,
+      "total_fulfilled_tonnes": 4297.3,
+      "total_unmet_tonnes": 3759.8,
+      "fulfillment_rate_pct": 53.34,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 98668.0,
+      "wagon_utilization_pct": 31.2,
+      "solver_duration_ms": 4.1,
+      "unmet_penalty_cost": 13668300.0,
+      "total_objective_z": 13668300.0,
+      "fulfilled_by_prio": {
+        "critical": 1293.2,
+        "high": 1675.4,
+        "medium": 669.0,
+        "low": 659.7
+      },
+      "unmet_by_prio": {
+        "critical": 503.7,
+        "high": 1048.1,
+        "medium": 1182.8,
+        "low": 1025.2
+      },
+      "runtime_ms": 4.15
+    },
+    "milp": {
+      "total_requested_tonnes": 8057.1,
+      "total_fulfilled_tonnes": 4363.5,
+      "total_unmet_tonnes": 3693.6,
+      "fulfillment_rate_pct": 54.16,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 100317.0,
+      "wagon_utilization_pct": 31.6,
+      "solver_duration_ms": 61.82,
+      "unmet_penalty_cost": 13559800.0,
+      "total_objective_z": 13559800.0,
+      "fulfilled_by_prio": {
+        "critical": 1285.5,
+        "high": 1689.3,
+        "medium": 725.0,
+        "low": 663.7
+      },
+      "unmet_by_prio": {
+        "critical": 511.4,
+        "high": 1034.2,
+        "medium": 1126.8,
+        "low": 1021.2
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 67.51
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 107,
+    "greedy": {
+      "total_requested_tonnes": 9482.1,
+      "total_fulfilled_tonnes": 4770.5,
+      "total_unmet_tonnes": 4711.6,
+      "fulfillment_rate_pct": 50.31,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 102427.0,
+      "wagon_utilization_pct": 32.8,
+      "solver_duration_ms": 3.52,
+      "unmet_penalty_cost": 16799900.0,
+      "total_objective_z": 16799900.0,
+      "fulfilled_by_prio": {
+        "critical": 782.1,
+        "high": 2437.8,
+        "medium": 344.3,
+        "low": 1206.3
+      },
+      "unmet_by_prio": {
+        "critical": 687.4,
+        "high": 1072.7,
+        "medium": 1610.9,
+        "low": 1340.6
+      },
+      "runtime_ms": 3.55
+    },
+    "milp": {
+      "total_requested_tonnes": 9482.1,
+      "total_fulfilled_tonnes": 4854.9,
+      "total_unmet_tonnes": 4627.2,
+      "fulfillment_rate_pct": 51.2,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 103008.0,
+      "wagon_utilization_pct": 32.8,
+      "solver_duration_ms": 50.73,
+      "unmet_penalty_cost": 16656000.0,
+      "total_objective_z": 16656000.0,
+      "fulfilled_by_prio": {
+        "critical": 774.9,
+        "high": 2448.7,
+        "medium": 425.0,
+        "low": 1206.3
+      },
+      "unmet_by_prio": {
+        "critical": 694.6,
+        "high": 1061.8,
+        "medium": 1530.2,
+        "low": 1340.6
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 56.05
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 108,
+    "greedy": {
+      "total_requested_tonnes": 8818.3,
+      "total_fulfilled_tonnes": 5338.0,
+      "total_unmet_tonnes": 3480.3,
+      "fulfillment_rate_pct": 60.53,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 126140.0,
+      "wagon_utilization_pct": 39.6,
+      "solver_duration_ms": 3.87,
+      "unmet_penalty_cost": 14230400.0,
+      "total_objective_z": 14230400.0,
+      "fulfilled_by_prio": {
+        "critical": 1867.8,
+        "high": 1707.4,
+        "medium": 812.9,
+        "low": 949.9
+      },
+      "unmet_by_prio": {
+        "critical": 828.6,
+        "high": 523.7,
+        "medium": 1197.9,
+        "low": 930.1
+      },
+      "runtime_ms": 3.91
+    },
+    "milp": {
+      "total_requested_tonnes": 8818.3,
+      "total_fulfilled_tonnes": 5627.8,
+      "total_unmet_tonnes": 3190.5,
+      "fulfillment_rate_pct": 63.82,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 125419.0,
+      "wagon_utilization_pct": 39.6,
+      "solver_duration_ms": 51.68,
+      "unmet_penalty_cost": 12876400.0,
+      "total_objective_z": 12876400.0,
+      "fulfilled_by_prio": {
+        "critical": 1960.2,
+        "high": 1757.8,
+        "medium": 843.9,
+        "low": 1065.9
+      },
+      "unmet_by_prio": {
+        "critical": 736.2,
+        "high": 473.3,
+        "medium": 1166.9,
+        "low": 814.1
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 57.01
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 109,
+    "greedy": {
+      "total_requested_tonnes": 8913.8,
+      "total_fulfilled_tonnes": 5399.4,
+      "total_unmet_tonnes": 3514.4,
+      "fulfillment_rate_pct": 60.57,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 132850.0,
+      "wagon_utilization_pct": 39.2,
+      "solver_duration_ms": 3.59,
+      "unmet_penalty_cost": 14132900.0,
+      "total_objective_z": 14132900.0,
+      "fulfilled_by_prio": {
+        "critical": 2069.2,
+        "high": 987.5,
+        "medium": 1647.2,
+        "low": 695.5
+      },
+      "unmet_by_prio": {
+        "critical": 632.1,
+        "high": 901.2,
+        "medium": 1324.8,
+        "low": 656.3
+      },
+      "runtime_ms": 3.63
+    },
+    "milp": {
+      "total_requested_tonnes": 8913.8,
+      "total_fulfilled_tonnes": 5536.3,
+      "total_unmet_tonnes": 3377.5,
+      "fulfillment_rate_pct": 62.11,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 134554.0,
+      "wagon_utilization_pct": 40.4,
+      "solver_duration_ms": 54.11,
+      "unmet_penalty_cost": 13804200.0,
+      "total_objective_z": 13804200.0,
+      "fulfilled_by_prio": {
+        "critical": 2069.2,
+        "high": 1005.8,
+        "medium": 1765.8,
+        "low": 695.5
+      },
+      "unmet_by_prio": {
+        "critical": 632.1,
+        "high": 882.9,
+        "medium": 1206.2,
+        "low": 656.3
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 59.93
+    }
+  },
+  {
+    "experiment": "Exp2_Yard_Stress",
+    "fleet_scale": "Large",
+    "num_wagons": 250,
+    "num_demands": 50,
+    "yard_factor": 0.05,
+    "yard_label": "5% Buffer",
+    "seed": 110,
+    "greedy": {
+      "total_requested_tonnes": 8883.9,
+      "total_fulfilled_tonnes": 5194.7,
+      "total_unmet_tonnes": 3689.2,
+      "fulfillment_rate_pct": 58.47,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 128842.0,
+      "wagon_utilization_pct": 38.0,
+      "solver_duration_ms": 3.51,
+      "unmet_penalty_cost": 20889700.0,
+      "total_objective_z": 20889700.0,
+      "fulfilled_by_prio": {
+        "critical": 1661.6,
+        "high": 1159.7,
+        "medium": 1255.6,
+        "low": 1117.8
+      },
+      "unmet_by_prio": {
+        "critical": 1536.3,
+        "high": 701.3,
+        "medium": 568.6,
+        "low": 883.0
+      },
+      "runtime_ms": 3.55
+    },
+    "milp": {
+      "total_requested_tonnes": 8883.9,
+      "total_fulfilled_tonnes": 5209.3,
+      "total_unmet_tonnes": 3674.6,
+      "fulfillment_rate_pct": 58.64,
+      "empty_wagon_km": 0.0,
+      "loaded_wagon_km": 133509.0,
+      "wagon_utilization_pct": 38.4,
+      "solver_duration_ms": 47.66,
+      "unmet_penalty_cost": 20743700.0,
+      "total_objective_z": 20743700.0,
+      "fulfilled_by_prio": {
+        "critical": 1676.2,
+        "high": 1159.7,
+        "medium": 1255.6,
+        "low": 1117.8
+      },
+      "unmet_by_prio": {
+        "critical": 1521.7,
+        "high": 701.3,
+        "medium": 568.6,
+        "low": 883.0
+      },
+      "status": "OPTIMAL",
+      "runtime_ms": 51.96
+    }
+  }
+]

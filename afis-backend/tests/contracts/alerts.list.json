@@ -1,0 +1,13 @@
+{
+  "description": "GET /api/alerts?resolved=false&limit=N — list of alerts",
+  "status": 200,
+  "shape": {
+    "success": "boolean",
+    "message": "string",
+    "timestamp": "string",
+    "data": {
+      "alerts": "array",
+      "summary": "object"
+    }
+  }
+}

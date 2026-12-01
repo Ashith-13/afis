@@ -1,0 +1,85 @@
+Fleet_Scale,Wagons,Demands,Demand_Factor_pct,Metric,Greedy_Mean,Greedy_Std,MILP_Mean,MILP_Std,Delta_Pct,P_Value_Equiv
+Medium,100,25,-30%,Fulfilled_Tonnes,2305.07,189.25,2397.86,163.03,+4.03,paired
+Medium,100,25,-30%,Empty_Wagon_km,18008.50,3365.86,16841.80,2966.01,-6.48,paired
+Medium,100,25,-30%,Objective_Cost_Z,278758.50,290089.08,173611.80,257493.94,-37.72,paired
+Medium,100,25,-30%,Runtime_ms,0.59,0.02,58.26,36.38,N/A,paired
+Medium,100,25,-20%,Fulfilled_Tonnes,2554.79,263.64,2657.66,212.44,+4.03,paired
+Medium,100,25,-20%,Empty_Wagon_km,19780.40,3370.33,20073.80,3900.15,+1.48,paired
+Medium,100,25,-20%,Objective_Cost_Z,468500.40,443256.75,321073.80,355309.56,-31.47,paired
+Medium,100,25,-20%,Runtime_ms,0.58,0.03,63.63,43.33,N/A,paired
+Medium,100,25,-10%,Fulfilled_Tonnes,2823.37,314.92,2915.97,286.29,+3.28,paired
+Medium,100,25,-10%,Empty_Wagon_km,22161.20,4250.30,21865.80,3156.93,-1.33,paired
+Medium,100,25,-10%,Objective_Cost_Z,648101.20,580209.09,498285.80,495141.02,-23.12,paired
+Medium,100,25,-10%,Runtime_ms,0.58,0.03,84.99,55.80,N/A,paired
+Medium,100,25,Nominal (0%),Fulfilled_Tonnes,3062.06,396.25,3158.34,342.10,+3.14,paired
+Medium,100,25,Nominal (0%),Empty_Wagon_km,26565.30,5593.09,24941.00,3628.67,-6.11,paired
+Medium,100,25,Nominal (0%),Objective_Cost_Z,919345.30,874115.71,712581.00,671252.38,-22.49,paired
+Medium,100,25,Nominal (0%),Runtime_ms,0.58,0.03,69.63,36.11,N/A,paired
+Medium,100,25,+10%,Fulfilled_Tonnes,3285.45,454.99,3390.37,403.90,+3.19,paired
+Medium,100,25,+10%,Empty_Wagon_km,29884.80,6066.03,26797.70,5334.66,-10.33,paired
+Medium,100,25,+10%,Objective_Cost_Z,1252024.80,983938.45,984027.70,875712.34,-21.41,paired
+Medium,100,25,+10%,Runtime_ms,0.59,0.04,95.14,79.96,N/A,paired
+Medium,100,25,+20%,Fulfilled_Tonnes,3525.95,505.12,3625.35,486.47,+2.82,paired
+Medium,100,25,+20%,Empty_Wagon_km,33197.70,7599.33,30210.00,5809.12,-9.00,paired
+Medium,100,25,+20%,Objective_Cost_Z,1529737.70,1169294.69,1250610.00,1057878.02,-18.25,paired
+Medium,100,25,+20%,Runtime_ms,0.61,0.10,143.97,185.73,N/A,paired
+Medium,100,25,+30%,Fulfilled_Tonnes,3738.79,515.73,3863.99,538.20,+3.35,paired
+Medium,100,25,+30%,Empty_Wagon_km,36862.40,7684.28,34737.40,6885.97,-5.76,paired
+Medium,100,25,+30%,Objective_Cost_Z,1840912.40,1339313.81,1531827.40,1188394.81,-16.79,paired
+Medium,100,25,+30%,Runtime_ms,0.57,0.03,103.24,65.21,N/A,paired
+Large,250,50,-30%,Fulfilled_Tonnes,6007.28,316.66,6116.98,257.74,+1.83,paired
+Large,250,50,-30%,Empty_Wagon_km,26897.20,8784.55,22370.00,7489.28,-16.83,paired
+Large,250,50,-30%,Objective_Cost_Z,233797.20,296109.94,141030.00,170576.14,-39.68,paired
+Large,250,50,-30%,Runtime_ms,2.81,0.41,775.25,929.00,N/A,paired
+Large,250,50,-20%,Fulfilled_Tonnes,6717.94,429.97,6869.08,340.61,+2.25,paired
+Large,250,50,-20%,Empty_Wagon_km,34101.20,6466.82,29334.20,6156.95,-13.98,paired
+Large,250,50,-20%,Objective_Cost_Z,493221.20,556718.46,300524.20,346694.15,-39.07,paired
+Large,250,50,-20%,Runtime_ms,2.61,0.15,1062.52,1221.38,N/A,paired
+Large,250,50,-10%,Fulfilled_Tonnes,7382.14,517.34,7547.74,482.51,+2.24,paired
+Large,250,50,-10%,Empty_Wagon_km,40703.90,7190.87,34379.20,6406.55,-15.54,paired
+Large,250,50,-10%,Objective_Cost_Z,777933.90,767339.21,597259.20,634494.77,-23.22,paired
+Large,250,50,-10%,Runtime_ms,2.78,0.47,1035.32,1094.59,N/A,paired
+Large,250,50,Nominal (0%),Fulfilled_Tonnes,7928.43,578.43,8211.66,591.15,+3.57,paired
+Large,250,50,Nominal (0%),Empty_Wagon_km,45744.70,6775.53,40461.90,5774.49,-11.55,paired
+Large,250,50,Nominal (0%),Objective_Cost_Z,1322164.70,1015901.67,899201.90,876470.25,-31.99,paired
+Large,250,50,Nominal (0%),Runtime_ms,4.09,3.56,3218.63,3839.52,N/A,paired
+Large,250,50,+10%,Fulfilled_Tonnes,8471.16,602.53,8761.49,656.09,+3.43,paired
+Large,250,50,+10%,Empty_Wagon_km,51140.40,7574.49,49547.70,4209.70,-3.11,paired
+Large,250,50,+10%,Objective_Cost_Z,1902940.40,1243339.13,1488347.70,1155932.43,-21.79,paired
+Large,250,50,+10%,Runtime_ms,29.28,44.03,11907.84,13615.30,N/A,paired
+Large,250,50,+20%,Fulfilled_Tonnes,8992.00,643.86,9287.86,669.73,+3.29,paired
+Large,250,50,+20%,Empty_Wagon_km,57085.70,8372.23,53718.00,7197.42,-5.90,paired
+Large,250,50,+20%,Objective_Cost_Z,2661205.70,1786860.24,2089028.00,1380318.74,-21.50,paired
+Large,250,50,+20%,Runtime_ms,27.04,42.63,27207.16,11991.63,N/A,paired
+Large,250,50,+30%,Fulfilled_Tonnes,9469.83,672.93,9790.34,680.80,+3.38,paired
+Large,250,50,+30%,Empty_Wagon_km,64121.40,5289.78,58229.70,6935.35,-9.19,paired
+Large,250,50,+30%,Objective_Cost_Z,3485711.40,2116227.03,2835369.70,1746076.94,-18.66,paired
+Large,250,50,+30%,Runtime_ms,6.54,12.22,3873.09,5496.60,N/A,paired
+Stress,500,100,-30%,Fulfilled_Tonnes,12049.85,351.06,12170.68,275.86,+1.00,paired
+Stress,500,100,-30%,Empty_Wagon_km,39983.40,12537.50,30650.40,7969.10,-23.34,paired
+Stress,500,100,-30%,Objective_Cost_Z,196943.40,237193.06,74580.40,85905.77,-62.13,paired
+Stress,500,100,-30%,Runtime_ms,13.16,9.10,2347.28,1519.10,N/A,paired
+Stress,500,100,-20%,Fulfilled_Tonnes,13399.37,467.69,13741.00,379.41,+2.55,paired
+Stress,500,100,-20%,Empty_Wagon_km,46607.20,11925.72,38027.40,10332.47,-18.41,paired
+Stress,500,100,-20%,Objective_Cost_Z,598457.20,442418.16,303237.40,328070.16,-49.33,paired
+Stress,500,100,-20%,Runtime_ms,10.15,0.44,4863.63,3671.31,N/A,paired
+Stress,500,100,-10%,Fulfilled_Tonnes,14593.08,587.74,15061.36,502.87,+3.21,paired
+Stress,500,100,-10%,Empty_Wagon_km,52748.50,9043.87,44164.70,7038.25,-16.27,paired
+Stress,500,100,-10%,Objective_Cost_Z,1202048.50,631562.92,764684.70,539804.64,-36.38,paired
+Stress,500,100,-10%,Runtime_ms,11.20,2.94,10728.42,10917.88,N/A,paired
+Stress,500,100,Nominal (0%),Fulfilled_Tonnes,15798.38,745.70,16280.71,656.72,+3.05,paired
+Stress,500,100,Nominal (0%),Empty_Wagon_km,58995.50,6879.45,50537.60,7095.79,-14.34,paired
+Stress,500,100,Nominal (0%),Objective_Cost_Z,1918955.50,986585.91,1342527.60,719568.45,-30.04,paired
+Stress,500,100,Nominal (0%),Runtime_ms,29.40,27.20,10005.14,6873.63,N/A,paired
+Stress,500,100,+10%,Fulfilled_Tonnes,16856.25,831.71,17430.20,803.34,+3.40,paired
+Stress,500,100,+10%,Empty_Wagon_km,68190.70,7561.80,59288.70,4967.83,-13.05,paired
+Stress,500,100,+10%,Objective_Cost_Z,2892540.70,1252308.47,2149848.70,1068117.89,-25.68,paired
+Stress,500,100,+10%,Runtime_ms,14.94,4.40,11575.48,5183.03,N/A,paired
+Stress,500,100,+20%,Fulfilled_Tonnes,17963.56,890.19,18525.88,913.22,+3.13,paired
+Stress,500,100,+20%,Empty_Wagon_km,80787.40,11601.48,66520.20,6102.57,-17.66,paired
+Stress,500,100,+20%,Objective_Cost_Z,3908527.40,1458499.58,3078190.20,1325466.43,-21.24,paired
+Stress,500,100,+20%,Runtime_ms,20.30,11.43,21215.86,10763.60,N/A,paired
+Stress,500,100,+30%,Fulfilled_Tonnes,19051.30,986.51,19574.67,999.01,+2.75,paired
+Stress,500,100,+30%,Empty_Wagon_km,87282.80,10141.75,74342.20,10926.88,-14.83,paired
+Stress,500,100,+30%,Objective_Cost_Z,4913422.80,1740834.80,4175242.20,1667796.02,-15.02,paired
+Stress,500,100,+30%,Runtime_ms,17.60,3.99,20075.00,9132.21,N/A,paired

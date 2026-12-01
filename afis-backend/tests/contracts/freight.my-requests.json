@@ -1,0 +1,13 @@
+{
+  "description": "GET /api/freight/my-requests — industry user's own freight requests",
+  "status": 200,
+  "shape": {
+    "success": "boolean",
+    "message": "string",
+    "timestamp": "string",
+    "data": {
+      "requests": "array",
+      "pagination": "object"
+    }
+  }
+}

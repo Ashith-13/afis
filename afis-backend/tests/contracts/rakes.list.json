@@ -1,0 +1,13 @@
+{
+  "description": "GET /api/rakes — list of rakes",
+  "status": 200,
+  "shape": {
+    "success": "boolean",
+    "message": "string",
+    "timestamp": "string",
+    "data": {
+      "rakes": "array",
+      "total": "number"
+    }
+  }
+}

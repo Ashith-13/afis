@@ -1,0 +1,2010 @@
+[
+  {
+    "commodity": "Coal",
+    "horizon": 1,
+    "fold": 0,
+    "train_len": 24,
+    "actual": 56.1,
+    "sn_pred": 52.4,
+    "ets_pred": 56.4878000642297,
+    "ets_warn_count": 0,
+    "sarimax_pred": 56.64061433385373,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 1,
+    "fold": 1,
+    "train_len": 25,
+    "actual": 58.0,
+    "sn_pred": 54.1,
+    "ets_pred": 58.18599315954501,
+    "ets_warn_count": 0,
+    "sarimax_pred": 57.91854103434693,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 1,
+    "fold": 2,
+    "train_len": 26,
+    "actual": 59.5,
+    "sn_pred": 55.6,
+    "ets_pred": 59.61269699177896,
+    "ets_warn_count": 0,
+    "sarimax_pred": 59.4578082191953,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "RuntimeWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": true
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 1,
+    "fold": 3,
+    "train_len": 27,
+    "actual": 55.8,
+    "sn_pred": 52.0,
+    "ets_pred": 55.86812677842412,
+    "ets_warn_count": 0,
+    "sarimax_pred": 55.89623886201097,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 1,
+    "fold": 4,
+    "train_len": 28,
+    "actual": 52.9,
+    "sn_pred": 49.3,
+    "ets_pred": 53.12700300782608,
+    "ets_warn_count": 0,
+    "sarimax_pred": 53.15879075551582,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 1,
+    "fold": 5,
+    "train_len": 29,
+    "actual": 54.6,
+    "sn_pred": 50.8,
+    "ets_pred": 54.166824340379364,
+    "ets_warn_count": 0,
+    "sarimax_pred": 54.02147916156063,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 1,
+    "fold": 6,
+    "train_len": 30,
+    "actual": 58.4,
+    "sn_pred": 54.5,
+    "ets_pred": 58.020706972152894,
+    "ets_warn_count": 0,
+    "sarimax_pred": 58.442657253999904,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 1,
+    "fold": 7,
+    "train_len": 31,
+    "actual": 61.3,
+    "sn_pred": 57.2,
+    "ets_pred": 60.77215615656558,
+    "ets_warn_count": 0,
+    "sarimax_pred": 61.25135428322097,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 1,
+    "fold": 8,
+    "train_len": 32,
+    "actual": 64.7,
+    "sn_pred": 60.1,
+    "ets_pred": 63.979277364734266,
+    "ets_warn_count": 0,
+    "sarimax_pred": 64.24602078924258,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 1,
+    "fold": 9,
+    "train_len": 33,
+    "actual": 66.5,
+    "sn_pred": 62.0,
+    "ets_pred": 66.38719082783938,
+    "ets_warn_count": 0,
+    "sarimax_pred": 66.6737158081836,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 1,
+    "fold": 10,
+    "train_len": 34,
+    "actual": 65.8,
+    "sn_pred": 61.5,
+    "ets_pred": 66.05844847336836,
+    "ets_warn_count": 0,
+    "sarimax_pred": 65.92397145153323,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 1,
+    "fold": 11,
+    "train_len": 35,
+    "actual": 71.4,
+    "sn_pred": 66.8,
+    "ets_pred": 70.79947871751715,
+    "ets_warn_count": 0,
+    "sarimax_pred": 71.41010020730688,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 1,
+    "fold": 0,
+    "train_len": 24,
+    "actual": 15.0,
+    "sn_pred": 14.2,
+    "ets_pred": 15.0934190672807,
+    "ets_warn_count": 0,
+    "sarimax_pred": 15.099999996968362,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 1,
+    "fold": 1,
+    "train_len": 25,
+    "actual": 15.8,
+    "sn_pred": 14.9,
+    "ets_pred": 15.694265135515973,
+    "ets_warn_count": 0,
+    "sarimax_pred": 15.72500000202195,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 1,
+    "fold": 2,
+    "train_len": 26,
+    "actual": 16.4,
+    "sn_pred": 15.5,
+    "ets_pred": 16.39378179693179,
+    "ets_warn_count": 0,
+    "sarimax_pred": 16.36000000093491,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "RuntimeWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": true
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 1,
+    "fold": 3,
+    "train_len": 27,
+    "actual": 13.5,
+    "sn_pred": 12.8,
+    "ets_pred": 13.693786957506399,
+    "ets_warn_count": 0,
+    "sarimax_pred": 13.699999837901059,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 1,
+    "fold": 4,
+    "train_len": 28,
+    "actual": 12.8,
+    "sn_pred": 12.0,
+    "ets_pred": 12.743968215214064,
+    "ets_warn_count": 0,
+    "sarimax_pred": 12.700001147324572,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 1,
+    "fold": 5,
+    "train_len": 29,
+    "actual": 13.4,
+    "sn_pred": 12.6,
+    "ets_pred": 13.344511759291747,
+    "ets_warn_count": 0,
+    "sarimax_pred": 13.340002973537741,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 1,
+    "fold": 6,
+    "train_len": 30,
+    "actual": 14.5,
+    "sn_pred": 13.7,
+    "ets_pred": 14.49426280999915,
+    "ets_warn_count": 0,
+    "sarimax_pred": 14.495201585518991,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 1,
+    "fold": 7,
+    "train_len": 31,
+    "actual": 15.5,
+    "sn_pred": 14.6,
+    "ets_pred": 15.34426020674282,
+    "ets_warn_count": 0,
+    "sarimax_pred": 15.383004609595512,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 1,
+    "fold": 8,
+    "train_len": 32,
+    "actual": 16.2,
+    "sn_pred": 15.3,
+    "ets_pred": 16.193553117052506,
+    "ets_warn_count": 0,
+    "sarimax_pred": 16.175036094565467,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 1,
+    "fold": 9,
+    "train_len": 33,
+    "actual": 17.0,
+    "sn_pred": 16.0,
+    "ets_pred": 16.89355001711667,
+    "ets_warn_count": 0,
+    "sarimax_pred": 16.899999999764617,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 1,
+    "fold": 10,
+    "train_len": 34,
+    "actual": 16.7,
+    "sn_pred": 15.8,
+    "ets_pred": 16.74306229180592,
+    "ets_warn_count": 0,
+    "sarimax_pred": 16.801558750413818,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 1,
+    "fold": 11,
+    "train_len": 35,
+    "actual": 18.5,
+    "sn_pred": 17.4,
+    "ets_pred": 18.29330830387441,
+    "ets_warn_count": 0,
+    "sarimax_pred": 18.364553106318674,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 1,
+    "fold": 0,
+    "train_len": 24,
+    "actual": 12.6,
+    "sn_pred": 11.9,
+    "ets_pred": 12.793424158077592,
+    "ets_warn_count": 0,
+    "sarimax_pred": 12.799999999369431,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 1,
+    "fold": 1,
+    "train_len": 25,
+    "actual": 13.3,
+    "sn_pred": 12.5,
+    "ets_pred": 13.194760696867759,
+    "ets_warn_count": 0,
+    "sarimax_pred": 13.25000000371779,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 1,
+    "fold": 2,
+    "train_len": 26,
+    "actual": 14.0,
+    "sn_pred": 13.1,
+    "ets_pred": 13.894272753517013,
+    "ets_warn_count": 0,
+    "sarimax_pred": 13.86250000142791,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "RuntimeWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": true
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 1,
+    "fold": 3,
+    "train_len": 27,
+    "actual": 11.9,
+    "sn_pred": 11.2,
+    "ets_pred": 12.093803226830941,
+    "ets_warn_count": 0,
+    "sarimax_pred": 12.210235627809835,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 1,
+    "fold": 4,
+    "train_len": 28,
+    "actual": 11.1,
+    "sn_pred": 10.4,
+    "ets_pred": 11.144751326709185,
+    "ets_warn_count": 0,
+    "sarimax_pred": 11.199986221525903,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 1,
+    "fold": 5,
+    "train_len": 29,
+    "actual": 11.6,
+    "sn_pred": 10.9,
+    "ets_pred": 11.544860396143356,
+    "ets_warn_count": 0,
+    "sarimax_pred": 11.633332796383469,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 1,
+    "fold": 6,
+    "train_len": 30,
+    "actual": 13.0,
+    "sn_pred": 12.2,
+    "ets_pred": 12.894750089973657,
+    "ets_warn_count": 0,
+    "sarimax_pred": 12.917998702648555,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 1,
+    "fold": 7,
+    "train_len": 31,
+    "actual": 13.7,
+    "sn_pred": 12.9,
+    "ets_pred": 13.644273381354486,
+    "ets_warn_count": 0,
+    "sarimax_pred": 13.70770332880055,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 1,
+    "fold": 8,
+    "train_len": 32,
+    "actual": 14.7,
+    "sn_pred": 13.8,
+    "ets_pred": 14.594040999729534,
+    "ets_warn_count": 0,
+    "sarimax_pred": 14.621653314784073,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 1,
+    "fold": 9,
+    "train_len": 33,
+    "actual": 15.5,
+    "sn_pred": 14.6,
+    "ets_pred": 15.49355480761064,
+    "ets_warn_count": 0,
+    "sarimax_pred": 15.45162517896792,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 1,
+    "fold": 10,
+    "train_len": 34,
+    "actual": 15.3,
+    "sn_pred": 14.4,
+    "ets_pred": 15.243558704647054,
+    "ets_warn_count": 0,
+    "sarimax_pred": 15.34999996381618,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 1,
+    "fold": 11,
+    "train_len": 35,
+    "actual": 16.8,
+    "sn_pred": 15.8,
+    "ets_pred": 16.69331808752426,
+    "ets_warn_count": 0,
+    "sarimax_pred": 16.721409805672636,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 1,
+    "fold": 0,
+    "train_len": 24,
+    "actual": 4.4,
+    "sn_pred": 4.1,
+    "ets_pred": 4.398501177054621,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.3999999999999995,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 1,
+    "fold": 1,
+    "train_len": 25,
+    "actual": 5.1,
+    "sn_pred": 4.8,
+    "ets_pred": 5.097759323081495,
+    "ets_warn_count": 0,
+    "sarimax_pred": 5.1000000000000005,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 1,
+    "fold": 2,
+    "train_len": 26,
+    "actual": 5.9,
+    "sn_pred": 5.5,
+    "ets_pred": 5.797749748429152,
+    "ets_warn_count": 0,
+    "sarimax_pred": 5.8,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "RuntimeWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": true
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 1,
+    "fold": 3,
+    "train_len": 27,
+    "actual": 5.6,
+    "sn_pred": 5.2,
+    "ets_pred": 5.597270535419897,
+    "ets_warn_count": 0,
+    "sarimax_pred": 5.599993044671873,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 1,
+    "fold": 4,
+    "train_len": 28,
+    "actual": 4.7,
+    "sn_pred": 4.4,
+    "ets_pred": 4.797276533197153,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.8,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 1,
+    "fold": 5,
+    "train_len": 29,
+    "actual": 4.2,
+    "sn_pred": 3.9,
+    "ets_pred": 4.1977515914143,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.199999465217569,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 1,
+    "fold": 6,
+    "train_len": 30,
+    "actual": 5.5,
+    "sn_pred": 5.1,
+    "ets_pred": 5.397754672611976,
+    "ets_warn_count": 0,
+    "sarimax_pred": 5.4,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 1,
+    "fold": 7,
+    "train_len": 31,
+    "actual": 6.4,
+    "sn_pred": 6.0,
+    "ets_pred": 6.347271808684858,
+    "ets_warn_count": 0,
+    "sarimax_pred": 6.399999146131131,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 1,
+    "fold": 8,
+    "train_len": 32,
+    "actual": 6.2,
+    "sn_pred": 5.8,
+    "ets_pred": 6.19703529095178,
+    "ets_warn_count": 0,
+    "sarimax_pred": 6.20000000000001,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 1,
+    "fold": 9,
+    "train_len": 33,
+    "actual": 4.8,
+    "sn_pred": 4.5,
+    "ets_pred": 4.947038964164044,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.90000000055359,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 1,
+    "fold": 10,
+    "train_len": 34,
+    "actual": 4.3,
+    "sn_pred": 4.0,
+    "ets_pred": 4.297744885980729,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.307713703439606,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 1,
+    "fold": 11,
+    "train_len": 35,
+    "actual": 4.6,
+    "sn_pred": 4.3,
+    "ets_pred": 4.59774478589727,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.599999999738098,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 1,
+    "fold": 0,
+    "train_len": 24,
+    "actual": 4.1,
+    "sn_pred": 3.9,
+    "ets_pred": 4.099003550864484,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.099999999999969,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 1,
+    "fold": 1,
+    "train_len": 25,
+    "actual": 4.2,
+    "sn_pred": 4.0,
+    "ets_pred": 4.198503977023102,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.2,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 1,
+    "fold": 2,
+    "train_len": 26,
+    "actual": 4.3,
+    "sn_pred": 4.1,
+    "ets_pred": 4.298487674936526,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.300000000000009,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "RuntimeWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": true
+  },
+  {
+    "commodity": "POL",
+    "horizon": 1,
+    "fold": 3,
+    "train_len": 27,
+    "actual": 4.2,
+    "sn_pred": 4.0,
+    "ets_pred": 4.198498973790368,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.2,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 1,
+    "fold": 4,
+    "train_len": 28,
+    "actual": 4.1,
+    "sn_pred": 3.9,
+    "ets_pred": 4.098497699210395,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.1000000000000005,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 1,
+    "fold": 5,
+    "train_len": 29,
+    "actual": 4.2,
+    "sn_pred": 4.0,
+    "ets_pred": 4.198502998612332,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.200000000000001,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 1,
+    "fold": 6,
+    "train_len": 30,
+    "actual": 4.3,
+    "sn_pred": 4.1,
+    "ets_pred": 4.298493033719779,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.299999999999999,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 1,
+    "fold": 7,
+    "train_len": 31,
+    "actual": 4.4,
+    "sn_pred": 4.2,
+    "ets_pred": 4.398511198314322,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.4,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 1,
+    "fold": 8,
+    "train_len": 32,
+    "actual": 4.5,
+    "sn_pred": 4.3,
+    "ets_pred": 4.498514834883388,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.500000000000001,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 1,
+    "fold": 9,
+    "train_len": 33,
+    "actual": 4.6,
+    "sn_pred": 4.4,
+    "ets_pred": 4.598501633495275,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.600000000000001,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 1,
+    "fold": 10,
+    "train_len": 34,
+    "actual": 4.5,
+    "sn_pred": 4.3,
+    "ets_pred": 4.498503703872133,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.499999999999998,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 1,
+    "fold": 11,
+    "train_len": 35,
+    "actual": 4.8,
+    "sn_pred": 4.6,
+    "ets_pred": 4.798504619308735,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.8,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 3,
+    "fold": 0,
+    "train_len": 24,
+    "actual": 59.5,
+    "sn_pred": 55.6,
+    "ets_pred": 59.58853821654479,
+    "ets_warn_count": 0,
+    "sarimax_pred": 59.84591033796697,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 3,
+    "fold": 1,
+    "train_len": 25,
+    "actual": 55.8,
+    "sn_pred": 52.0,
+    "ets_pred": 55.14407071795321,
+    "ets_warn_count": 0,
+    "sarimax_pred": 55.79974811726535,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 3,
+    "fold": 2,
+    "train_len": 26,
+    "actual": 52.9,
+    "sn_pred": 49.3,
+    "ets_pred": 53.25872199821002,
+    "ets_warn_count": 0,
+    "sarimax_pred": 53.16483126239256,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "RuntimeWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": true
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 3,
+    "fold": 3,
+    "train_len": 27,
+    "actual": 54.6,
+    "sn_pred": 50.8,
+    "ets_pred": 54.56511505129442,
+    "ets_warn_count": 0,
+    "sarimax_pred": 54.69193653966604,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 3,
+    "fold": 4,
+    "train_len": 28,
+    "actual": 58.4,
+    "sn_pred": 54.5,
+    "ets_pred": 58.000183481196935,
+    "ets_warn_count": 0,
+    "sarimax_pred": 58.1075169987658,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 3,
+    "fold": 5,
+    "train_len": 29,
+    "actual": 61.3,
+    "sn_pred": 57.2,
+    "ets_pred": 59.9801978269123,
+    "ets_warn_count": 0,
+    "sarimax_pred": 58.73754821210368,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 3,
+    "fold": 6,
+    "train_len": 30,
+    "actual": 64.7,
+    "sn_pred": 60.1,
+    "ets_pred": 63.35600347655861,
+    "ets_warn_count": 0,
+    "sarimax_pred": 64.24315679766677,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 3,
+    "fold": 7,
+    "train_len": 31,
+    "actual": 66.5,
+    "sn_pred": 62.0,
+    "ets_pred": 65.36867856765681,
+    "ets_warn_count": 0,
+    "sarimax_pred": 66.19876777077089,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 3,
+    "fold": 8,
+    "train_len": 32,
+    "actual": 65.8,
+    "sn_pred": 61.5,
+    "ets_pred": 65.3223822917082,
+    "ets_warn_count": 0,
+    "sarimax_pred": 65.64631226321163,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Coal",
+    "horizon": 3,
+    "fold": 9,
+    "train_len": 33,
+    "actual": 71.4,
+    "sn_pred": 66.8,
+    "ets_pred": 70.92445783519048,
+    "ets_warn_count": 0,
+    "sarimax_pred": 71.67516135919779,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 3,
+    "fold": 0,
+    "train_len": 24,
+    "actual": 16.4,
+    "sn_pred": 15.5,
+    "ets_pred": 16.381077586055792,
+    "ets_warn_count": 0,
+    "sarimax_pred": 16.399999997172987,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 3,
+    "fold": 1,
+    "train_len": 25,
+    "actual": 13.5,
+    "sn_pred": 12.8,
+    "ets_pred": 13.58288493671164,
+    "ets_warn_count": 0,
+    "sarimax_pred": 13.62031250189558,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 3,
+    "fold": 2,
+    "train_len": 26,
+    "actual": 12.8,
+    "sn_pred": 12.0,
+    "ets_pred": 12.931445281904775,
+    "ets_warn_count": 0,
+    "sarimax_pred": 12.869600000207617,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "RuntimeWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": true
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 3,
+    "fold": 3,
+    "train_len": 27,
+    "actual": 13.4,
+    "sn_pred": 12.6,
+    "ets_pred": 13.481456751628645,
+    "ets_warn_count": 0,
+    "sarimax_pred": 13.49999983789965,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 3,
+    "fold": 4,
+    "train_len": 28,
+    "actual": 14.5,
+    "sn_pred": 13.7,
+    "ets_pred": 14.382006572239739,
+    "ets_warn_count": 0,
+    "sarimax_pred": 14.400001729690825,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 3,
+    "fold": 5,
+    "train_len": 29,
+    "actual": 15.5,
+    "sn_pred": 14.6,
+    "ets_pred": 15.28360140197192,
+    "ets_warn_count": 0,
+    "sarimax_pred": 15.291602442163367,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 3,
+    "fold": 6,
+    "train_len": 30,
+    "actual": 16.2,
+    "sn_pred": 15.3,
+    "ets_pred": 16.032865385672363,
+    "ets_warn_count": 0,
+    "sarimax_pred": 16.07780155419227,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 3,
+    "fold": 7,
+    "train_len": 31,
+    "actual": 17.0,
+    "sn_pred": 16.0,
+    "ets_pred": 16.732869380772748,
+    "ets_warn_count": 0,
+    "sarimax_pred": 16.78300460916789,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 3,
+    "fold": 8,
+    "train_len": 32,
+    "actual": 16.7,
+    "sn_pred": 15.8,
+    "ets_pred": 16.63074890542077,
+    "ets_warn_count": 0,
+    "sarimax_pred": 16.731257250122685,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Iron_Ore",
+    "horizon": 3,
+    "fold": 9,
+    "train_len": 33,
+    "actual": 18.5,
+    "sn_pred": 17.4,
+    "ets_pred": 18.23073671921702,
+    "ets_warn_count": 0,
+    "sarimax_pred": 18.349999087219967,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 3,
+    "fold": 0,
+    "train_len": 24,
+    "actual": 14.0,
+    "sn_pred": 13.1,
+    "ets_pred": 13.981065272982631,
+    "ets_warn_count": 0,
+    "sarimax_pred": 13.999999999487649,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 3,
+    "fold": 1,
+    "train_len": 25,
+    "actual": 11.9,
+    "sn_pred": 11.2,
+    "ets_pred": 11.884343726988421,
+    "ets_warn_count": 0,
+    "sarimax_pred": 11.940625003950151,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 3,
+    "fold": 2,
+    "train_len": 26,
+    "actual": 11.1,
+    "sn_pred": 10.4,
+    "ets_pred": 11.232893841048725,
+    "ets_warn_count": 0,
+    "sarimax_pred": 11.171289063590809,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "RuntimeWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": true
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 3,
+    "fold": 3,
+    "train_len": 27,
+    "actual": 11.6,
+    "sn_pred": 10.9,
+    "ets_pred": 11.781488766200864,
+    "ets_warn_count": 0,
+    "sarimax_pred": 12.165711590789991,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 3,
+    "fold": 4,
+    "train_len": 28,
+    "actual": 13.0,
+    "sn_pred": 12.2,
+    "ets_pred": 12.88431552550389,
+    "ets_warn_count": 0,
+    "sarimax_pred": 12.974989530652385,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 3,
+    "fold": 5,
+    "train_len": 29,
+    "actual": 13.7,
+    "sn_pred": 12.9,
+    "ets_pred": 13.484671185650843,
+    "ets_warn_count": 0,
+    "sarimax_pred": 13.687036663096212,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 3,
+    "fold": 6,
+    "train_len": 30,
+    "actual": 14.7,
+    "sn_pred": 13.8,
+    "ets_pred": 14.43432271848457,
+    "ets_warn_count": 0,
+    "sarimax_pred": 14.563834868707477,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 3,
+    "fold": 7,
+    "train_len": 31,
+    "actual": 15.5,
+    "sn_pred": 14.6,
+    "ets_pred": 15.332900753246088,
+    "ets_warn_count": 0,
+    "sarimax_pred": 15.418026495562875,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 3,
+    "fold": 8,
+    "train_len": 32,
+    "actual": 15.3,
+    "sn_pred": 14.4,
+    "ets_pred": 15.132198555750382,
+    "ets_warn_count": 0,
+    "sarimax_pred": 15.266336959297801,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Cement",
+    "horizon": 3,
+    "fold": 9,
+    "train_len": 33,
+    "actual": 16.8,
+    "sn_pred": 15.8,
+    "ets_pred": 16.63075589512872,
+    "ets_warn_count": 0,
+    "sarimax_pred": 16.71370609344452,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 3,
+    "fold": 0,
+    "train_len": 24,
+    "actual": 5.9,
+    "sn_pred": 5.5,
+    "ets_pred": 5.794007795021174,
+    "ets_warn_count": 0,
+    "sarimax_pred": 5.8,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 3,
+    "fold": 1,
+    "train_len": 25,
+    "actual": 5.6,
+    "sn_pred": 5.2,
+    "ets_pred": 5.49333521472965,
+    "ets_warn_count": 0,
+    "sarimax_pred": 5.500000000000001,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 3,
+    "fold": 2,
+    "train_len": 26,
+    "actual": 4.7,
+    "sn_pred": 4.4,
+    "ets_pred": 4.693278177672591,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.7,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "RuntimeWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": true
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 3,
+    "fold": 3,
+    "train_len": 27,
+    "actual": 4.2,
+    "sn_pred": 3.9,
+    "ets_pred": 4.291863339869624,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.299993045155685,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 3,
+    "fold": 4,
+    "train_len": 28,
+    "actual": 5.5,
+    "sn_pred": 5.1,
+    "ets_pred": 5.491861662586583,
+    "ets_warn_count": 0,
+    "sarimax_pred": 5.499999999999999,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 3,
+    "fold": 5,
+    "train_len": 29,
+    "actual": 6.4,
+    "sn_pred": 6.0,
+    "ets_pred": 6.243306493915287,
+    "ets_warn_count": 0,
+    "sarimax_pred": 6.29999946140698,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 3,
+    "fold": 6,
+    "train_len": 30,
+    "actual": 6.2,
+    "sn_pred": 5.8,
+    "ets_pred": 6.043290760614258,
+    "ets_warn_count": 0,
+    "sarimax_pred": 6.100000000806042,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 3,
+    "fold": 7,
+    "train_len": 31,
+    "actual": 4.8,
+    "sn_pred": 4.5,
+    "ets_pred": 4.891870599275001,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.899999146111063,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 3,
+    "fold": 8,
+    "train_len": 32,
+    "actual": 4.3,
+    "sn_pred": 4.0,
+    "ets_pred": 4.441154776287515,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.400000000563861,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "Fertilizer",
+    "horizon": 3,
+    "fold": 9,
+    "train_len": 33,
+    "actual": 4.6,
+    "sn_pred": 4.3,
+    "ets_pred": 4.7411531645459934,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.700000000553589,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 3,
+    "fold": 0,
+    "train_len": 24,
+    "actual": 4.3,
+    "sn_pred": 4.1,
+    "ets_pred": 4.296026666587639,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.299999999999948,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 3,
+    "fold": 1,
+    "train_len": 25,
+    "actual": 4.2,
+    "sn_pred": 4.0,
+    "ets_pred": 4.195524499478581,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.2,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 3,
+    "fold": 2,
+    "train_len": 26,
+    "actual": 4.1,
+    "sn_pred": 3.9,
+    "ets_pred": 4.09550608226742,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.100000000000013,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "RuntimeWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": true
+  },
+  {
+    "commodity": "POL",
+    "horizon": 3,
+    "fold": 3,
+    "train_len": 27,
+    "actual": 4.2,
+    "sn_pred": 4.0,
+    "ets_pred": 4.19553447713887,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.2,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 3,
+    "fold": 4,
+    "train_len": 28,
+    "actual": 4.3,
+    "sn_pred": 4.1,
+    "ets_pred": 4.2955193573996,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.299999999999999,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 3,
+    "fold": 5,
+    "train_len": 29,
+    "actual": 4.4,
+    "sn_pred": 4.2,
+    "ets_pred": 4.395534074658164,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.4,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 3,
+    "fold": 6,
+    "train_len": 30,
+    "actual": 4.5,
+    "sn_pred": 4.3,
+    "ets_pred": 4.495529040819252,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.5,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 3,
+    "fold": 7,
+    "train_len": 31,
+    "actual": 4.6,
+    "sn_pred": 4.4,
+    "ets_pred": 4.595549429179061,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.6000000000000005,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 3,
+    "fold": 8,
+    "train_len": 32,
+    "actual": 4.5,
+    "sn_pred": 4.3,
+    "ets_pred": 4.49555297890131,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.500000000000001,
+    "sarimax_warn_count": 2,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning"
+    ],
+    "sarimax_converged": true,
+    "sarimax_runtime_warn": false
+  },
+  {
+    "commodity": "POL",
+    "horizon": 3,
+    "fold": 9,
+    "train_len": 33,
+    "actual": 4.8,
+    "sn_pred": 4.6,
+    "ets_pred": 4.795532434530396,
+    "ets_warn_count": 0,
+    "sarimax_pred": 4.8,
+    "sarimax_warn_count": 3,
+    "sarimax_warn_cats": [
+      "DeprecationWarning",
+      "UserWarning",
+      "ConvergenceWarning"
+    ],
+    "sarimax_converged": false,
+    "sarimax_runtime_warn": false
+  }
+]

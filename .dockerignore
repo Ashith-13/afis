@@ -1,0 +1,26 @@
+# Root .dockerignore for AFIS repository
+.git
+.github
+.gitignore
+.DS_Store
+*.log
+logs/
+coverage/
+
+# Subdirectory ignores
+afis-backend/node_modules/
+afis-backend/dist/
+afis-backend/coverage/
+afis-backend/.env
+afis-backend/logs/
+
+afis-frontend/node_modules/
+afis-frontend/dist/
+afis-frontend/coverage/
+afis-frontend/.env
+
+afis-ml/__pycache__/
+afis-ml/.pytest_cache/
+afis-ml/.venv/
+afis-ml/venv/
+afis-ml/.env

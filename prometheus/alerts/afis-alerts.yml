@@ -1,0 +1,532 @@
+# afis-alerts.yml
+# Prometheus Alerting Rules for AFIS (AI-Driven Autonomous Freight Intelligence System)
+# Covers system health, business KPIs, AI/ML performance, and security
+
+groups:
+  # ─────────────────────────────────────────────────────────────────────
+  # System Health Alerts
+  # ─────────────────────────────────────────────────────────────────────
+  - name: afis-system-health
+    interval: 30s
+    rules:
+      # High error rate
+      - alert: AFISHighErrorRate
+        expr: |
+          sum(rate(http_requests_total{service="afis-backend",status_code=~"5.."}[5m])) by (service)
+          /
+          sum(rate(http_requests_total{service="afis-backend"}[5m])) by (service)
+          > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "High HTTP 5xx error rate on {{ $labels.service }}"
+          description: "Error rate is {{ $value | humanizePercentage }} for the last 5 minutes"
+          runbook_url: "https://wiki.afis.internal/runbooks/high-error-rate"
+
+      # High latency (p95 > 500ms)
+      - alert: AFISHighLatency
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket{service="afis-backend"}[5m])) by (le, route)
+          ) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High p95 latency on {{ $labels.route }}"
+          description: "p95 latency is {{ $value | humanizeDuration }} for route {{ $labels.route }}"
+          runbook_url: "https://wiki.afis.internal/runbooks/high-latency"
+
+      # Database connection pool exhaustion
+      - alert: AFISDBConnectionPoolExhaustion
+        expr: |
+          (db_connection_pool{state="in_use",service="afis-backend"} / db_connection_pool{state="available",service="afis-backend"}) > 0.8
+        for: 5m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Database connection pool near exhaustion"
+          description: "Connection pool usage is {{ $value | humanizePercentage }} of available connections"
+          runbook_url: "https://wiki.afis.internal/runbooks/db-connection-pool"
+
+      # High memory usage
+      - alert: AFISHighMemoryUsage
+        expr: |
+          (nodejs_process_memory_usage_bytes{service="afis-backend",type="heapUsed"} / nodejs_process_memory_usage_bytes{service="afis-backend",type="heapTotal"}) > 0.85
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High memory usage on AFIS backend"
+          description: "Heap usage is {{ $value | humanizePercentage }} of heap limit"
+          runbook_url: "https://wiki.afis.internal/runbooks/high-memory"
+
+      # Process restart / crash loop
+      - alert: AFISProcessCrashLoop
+        expr: |
+          changes(nodejs_process_start_time_seconds{service="afis-backend"}[15m]) > 2
+        for: 1m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "AFIS backend process restarting frequently"
+          description: "Process has restarted {{ $value }} times in the last 15 minutes"
+          runbook_url: "https://wiki.afis.internal/runbooks/process-crash-loop"
+
+  # ─────────────────────────────────────────────────────────────────────
+  # Business KPI Alerts
+  # ─────────────────────────────────────────────────────────────────────
+  - name: afis-business-kpis
+    interval: 60s
+    rules:
+      # Wagon utilization critical (>90%)
+      - alert: AFISWagonUtilizationCritical
+        expr: |
+          wagon_utilization_percent{service="afis-backend"} > 90
+        for: 15m
+        labels:
+          severity: critical
+          team: operations
+        annotations:
+          summary: "Critical wagon utilization: {{ $labels.wagon_type }} in {{ $labels.zone }}"
+          description: "Wagon utilization is {{ $value }}% for {{ $labels.wagon_type }} wagons in {{ $labels.zone }} zone. Capacity planning needed."
+          runbook_url: "https://wiki.afis.internal/runbooks/wagon-capacity-planning"
+
+      # Wagon utilization warning (>75%)
+      - alert: AFISWagonUtilizationWarning
+        expr: |
+          wagon_utilization_percent{service="afis-backend"} > 75
+        for: 30m
+        labels:
+          severity: warning
+          team: operations
+        annotations:
+          summary: "High wagon utilization: {{ $labels.wagon_type }} in {{ $labels.zone }}"
+          description: "Wagon utilization is {{ $value }}% for {{ $labels.wagon_type }} wagons in {{ $labels.zone }} zone."
+          runbook_url: "https://wiki.afis.internal/runbooks/wagon-capacity-planning"
+
+      # Active rakes dropping unexpectedly
+      - alert: AFISActiveRakesDropped
+        expr: |
+          active_rakes{service="afis-backend"} < 5
+        for: 30m
+        labels:
+          severity: warning
+          team: operations
+        annotations:
+          summary: "Low active rake count"
+          description: "Only {{ $value }} active rakes currently running. Normal baseline is 10+."
+          runbook_url: "https://wiki.afis.internal/runbooks/rake-formation-issues"
+
+      # Freight request backlog
+      - alert: AFISFreightRequestBacklog
+        expr: |
+          sum(increase(freight_requests_total{status="pending",service="afis-backend"}[1h])) > 100
+        for: 15m
+        labels:
+          severity: warning
+          team: operations
+        annotations:
+          summary: "Freight request backlog building up"
+          description: "{{ $value }} pending freight requests in the last hour. Processing may be delayed."
+          runbook_url: "https://wiki.afis.internal/runbooks/freight-backlog"
+
+      # Alert acknowledgment SLA breach
+      - alert: AFISAlertAcknowledgmentSLABreach
+        expr: |
+          active_alerts{severity="critical",service="afis-backend"} > 0
+        for: 15m
+        labels:
+          severity: critical
+          team: operations
+        annotations:
+          summary: "Critical alerts unacknowledged for >15 minutes"
+          description: "{{ $value }} critical alerts have not been acknowledged. Immediate operator attention required."
+          runbook_url: "https://wiki.afis.internal/runbooks/alert-sla-breach"
+
+      # Unacknowledged warning alerts
+      - alert: AFISWarningAlertsUnacknowledged
+        expr: |
+          active_alerts{severity="warning",service="afis-backend"} > 10
+        for: 60m
+        labels:
+          severity: warning
+          team: operations
+        annotations:
+          summary: "Many warning alerts unacknowledged"
+          description: "{{ $value }} warning alerts unacknowledged for over 1 hour."
+          runbook_url: "https://wiki.afis.internal/runbooks/alert-sla-breach"
+
+  # ─────────────────────────────────────────────────────────────────────
+  # AI/ML Performance Alerts
+  # ─────────────────────────────────────────────────────────────────────
+  - name: afis-ai-ml
+    interval: 300s
+    rules:
+      # AI prediction accuracy drop
+      - alert: AFISAIModelAccuracyDrop
+        expr: |
+          ai_prediction_accuracy{service="afis-backend"} < 0.75
+        for: 30m
+        labels:
+          severity: warning
+          team: ml
+        annotations:
+          summary: "AI model accuracy below threshold: {{ $labels.model }} v{{ $labels.version }}"
+          description: "Model {{ $labels.model }} version {{ $labels.version }} accuracy dropped to {{ $value | humanizePercentage }}. Retraining may be needed."
+          runbook_url: "https://wiki.afis.internal/runbooks/ai-model-drift"
+
+      # AI prediction accuracy critical drop
+      - alert: AFISAIModelAccuracyCritical
+        expr: |
+          ai_prediction_accuracy{service="afis-backend"} < 0.65
+        for: 15m
+        labels:
+          severity: critical
+          team: ml
+        annotations:
+          summary: "CRITICAL: AI model accuracy critically low: {{ $labels.model }} v{{ $labels.version }}"
+          description: "Model {{ $labels.model }} version {{ $labels.version }} accuracy is {{ $value | humanizePercentage }}. Immediate investigation required."
+          runbook_url: "https://wiki.afis.internal/runbooks/ai-model-drift"
+
+      # High AI prediction failure rate
+      - alert: AFISAIHighPredictionFailureRate
+        expr: |
+          sum(rate(ai_predictions_total{status="error",service="afis-backend"}[10m])) by (model, endpoint)
+          /
+          sum(rate(ai_predictions_total{service="afis-backend"}[10m])) by (model, endpoint)
+          > 0.1
+        for: 10m
+        labels:
+          severity: warning
+          team: ml
+        annotations:
+          summary: "High AI prediction failure rate for {{ $labels.model }}/{{ $labels.endpoint }}"
+          description: "Failure rate is {{ $value | humanizePercentage }} for the last 10 minutes"
+          runbook_url: "https://wiki.afis.internal/runbooks/ai-prediction-failures"
+
+      # Low recommendation acceptance rate
+      - alert: AFISLowRecommendationAcceptance
+        expr: |
+          sum(rate(ai_recommendations_total{accepted="false",service="afis-backend"}[1h])) by (type)
+          /
+          sum(rate(ai_recommendations_total{service="afis-backend"}[1h])) by (type)
+          > 0.8
+        for: 2h
+        labels:
+          severity: info
+          team: ml
+        annotations:
+          summary: "Low AI recommendation acceptance rate for {{ $labels.type }}"
+          description: "Acceptance rate is {{ $value | humanizePercentage }} for the last hour. Model may need recalibration."
+          runbook_url: "https://wiki.afis.internal/runbooks/ai-recommendation-quality"
+
+      # Simulation failures
+      - alert: AFISSimulationFailureRate
+        expr: |
+          sum(rate(simulations_total{status="failed",service="afis-backend"}[15m])) by (type)
+          /
+          sum(rate(simulations_total{service="afis-backend"}[15m])) by (type)
+          > 0.2
+        for: 10m
+        labels:
+          severity: warning
+          team: operations
+        annotations:
+          summary: "High simulation failure rate for {{ $labels.type }}"
+          description: "{{ $value | humanizePercentage }} of simulations failing in the last 15 minutes"
+          runbook_url: "https://wiki.afis.internal/runbooks/simulation-failures"
+
+  # ─────────────────────────────────────────────────────────────────────
+  # Security Alerts
+  # ─────────────────────────────────────────────────────────────────────
+  - name: afis-security
+    interval: 60s
+    rules:
+      # High failed authentication attempts
+      - alert: AFISHighFailedAuthAttempts
+        expr: |
+          sum(rate(auth_attempts_total{result="failure",service="afis-backend"}[5m])) by (method) > 10
+        for: 5m
+        labels:
+          severity: warning
+          team: security
+        annotations:
+          summary: "High failed authentication attempts"
+          description: "{{ $value }} failed auth attempts per second via {{ $labels.method }}. Possible brute force attack."
+          runbook_url: "https://wiki.afis.internal/runbooks/brute-force-attack"
+
+      # Account lockouts
+      - alert: AFISAccountLockouts
+        expr: |
+          sum(rate(auth_attempts_total{result="locked",service="afis-backend"}[5m])) > 5
+        for: 2m
+        labels:
+          severity: critical
+          team: security
+        annotations:
+          summary: "Multiple account lockouts detected"
+          description: "{{ $value }} account lockouts per second. Possible credential stuffing attack."
+          runbook_url: "https://wiki.afis.internal/runbooks/credential-stuffing"
+
+      # Rate limit exceeded spikes
+      - alert: AFISRateLimitSpike
+        expr: |
+          sum(rate(rate_limit_exceeded_total{service="afis-backend"}[5m])) by (endpoint) > 50
+        for: 5m
+        labels:
+          severity: warning
+          team: security
+        annotations:
+          summary: "Rate limit exceeded spike on {{ $labels.endpoint }}"
+          description: "{{ $value }} rate limit violations per second. Possible abuse or misconfigured client."
+          runbook_url: "https://wiki.afis.internal/runbooks/rate-limit-abuse"
+
+      # Token refresh failures
+      - alert: AFISTokenRefreshFailures
+        expr: |
+          sum(rate(token_refreshes_total{result="failure",service="afis-backend"}[10m])) > 10
+        for: 10m
+        labels:
+          severity: warning
+          team: security
+        annotations:
+          summary: "High token refresh failure rate"
+          description: "{{ $value }} token refresh failures per second. Possible token reuse attack or clock skew."
+          runbook_url: "https://wiki.afis.internal/runbooks/token-refresh-issues"
+
+  # ─────────────────────────────────────────────────────────────────────
+  # WebSocket Alerts
+  # ─────────────────────────────────────────────────────────────────────
+  - name: afis-websocket
+    interval: 60s
+    rules:
+      # WebSocket connection drops
+      - alert: AFISWebSocketConnectionDrops
+        expr: |
+          sum(rate(ws_connections_total{status="disconnected",service="afis-backend"}[5m])) by (role) > 10
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High WebSocket disconnection rate for {{ $labels.role }}"
+          description: "{{ $value }} disconnections per second. Clients may be experiencing issues."
+          runbook_url: "https://wiki.afis.internal/runbooks/websocket-issues"
+
+      # WebSocket errors
+      - alert: AFISWebSocketErrors
+        expr: |
+          sum(rate(ws_connections_total{status="error",service="afis-backend"}[5m])) by (role) > 5
+        for: 2m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "WebSocket connection errors for {{ $labels.role }}"
+          description: "{{ $value }} connection errors per second. Check WebSocket server logs."
+          runbook_url: "https://wiki.afis.internal/runbooks/websocket-errors"
+
+      # No active WebSocket connections (unexpected)
+      - alert: AFISNoWebSocketConnections
+        expr: |
+          ws_connections_active{service="afis-backend"} == 0
+        for: 10m
+        labels:
+          severity: info
+          team: platform
+        annotations:
+          summary: "No active WebSocket connections"
+          description: "Zero active WebSocket connections for 10 minutes. Expected during low traffic but verify."
+          runbook_url: "https://wiki.afis.internal/runbooks/websocket-no-connections"
+
+  # ─────────────────────────────────────────────────────────────────────
+  # Cache/Redis Alerts
+  # ─────────────────────────────────────────────────────────────────────
+  - name: afis-cache
+    interval: 60s
+    rules:
+      # Low cache hit rate
+      - alert: AFISLowCacheHitRate
+        expr: |
+          cache_hit_rate{cache_name="pnr",service="afis-backend"} < 0.5
+        for: 15m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Low PNR cache hit rate"
+          description: "PNR cache hit rate is {{ $value | humanizePercentage }}. Cache may be undersized or invalidated too frequently."
+          runbook_url: "https://wiki.afis.internal/runbooks/cache-performance"
+
+      # Cache errors
+      - alert: AFISCacheErrors
+        expr: |
+          sum(rate(cache_operations_total{status="error",service="afis-backend"}[5m])) by (operation) > 10
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Cache operation errors for {{ $labels.operation }}"
+          description: "{{ $value }} cache errors per second. Check Redis connectivity."
+          runbook_url: "https://wiki.afis.internal/runbooks/redis-issues"
+
+  # ─────────────────────────────────────────────────────────────────────
+  # External API Alerts
+  # ─────────────────────────────────────────────────────────────────────
+  - name: afis-external-apis
+    interval: 60s
+    rules:
+      # External API high error rate
+      - alert: AFISExternalAPIHighErrorRate
+        expr: |
+          sum(rate(external_api_requests_total{status="error",service="afis-backend"}[10m])) by (api)
+          /
+          sum(rate(external_api_requests_total{service="afis-backend"}[10m])) by (api)
+          > 0.2
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High error rate for external API: {{ $labels.api }}"
+          description: "{{ $value | humanizePercentage }} of calls to {{ $labels.api }} failing. Check API status and credentials."
+          runbook_url: "https://wiki.afis.internal/runbooks/external-api-issues"
+
+      # External API high latency
+      - alert: AFISExternalAPIHighLatency
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(external_api_duration_seconds_bucket{service="afis-backend"}[10m])) by (le, api)
+          ) > 10
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High latency for external API: {{ $labels.api }}"
+          description: "p95 latency is {{ $value | humanizeDuration }} for {{ $labels.api }}. Consider circuit breaker."
+          runbook_url: "https://wiki.afis.internal/runbooks/external-api-latency"
+
+  # ─────────────────────────────────────────────────────────────────────
+  # Background Job Alerts
+  # ─────────────────────────────────────────────────────────────────────
+  - name: afis-jobs
+    interval: 300s
+    rules:
+      # Job failures
+      - alert: AFISJobFailures
+        expr: |
+          sum(rate(jobs_total{status="failed",service="afis-backend"}[30m])) by (job_name) > 0
+        for: 5m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Background job failing: {{ $labels.job_name }}"
+          description: "Job {{ $labels.job_name }} has failed {{ $value }} times in the last 30 minutes."
+          runbook_url: "https://wiki.afis.internal/runbooks/job-failures"
+
+      # Job queue backing up
+      - alert: AFISJobQueueBacklog
+        expr: |
+          queue_size{service="afis-backend"} > 100
+        for: 15m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Job queue backlog for {{ $labels.queue_name }}"
+          description: "{{ $value }} jobs waiting in queue {{ $labels.queue_name }}. Workers may be stalled."
+          runbook_url: "https://wiki.afis.internal/runbooks/job-queue-backlog"
+
+      # PNR polling job not running
+      - alert: AFISPNRPollingJobStalled
+        expr: |
+          time() - jobs_total{job_name="pnr-polling",status="started",service="afis-backend"} > 900
+        for: 5m
+        labels:
+          severity: critical
+          team: operations
+        annotations:
+          summary: "PNR polling job appears stalled"
+          description: "PNR polling job hasn't started in over 15 minutes. Freight tracking may be outdated."
+          runbook_url: "https://wiki.afis.internal/runbooks/pnr-polling-stalled"
+
+      # Government data sync job not running
+      - alert: AFISGovDataSyncJobStalled
+        expr: |
+          time() - jobs_total{job_name="gov-data-sync",status="started",service="afis-backend"} > 86400
+        for: 5m
+        labels:
+          severity: warning
+          team: operations
+        annotations:
+          summary: "Government data sync job not running"
+          description: "Gov data sync hasn't run in over 24 hours. Demand predictions may be based on stale data."
+          runbook_url: "https://wiki.afis.internal/runbooks/gov-data-sync-stalled"
+
+  # ─────────────────────────────────────────────────────────────────────
+  # Infrastructure Alerts (Node Exporter / Cadvisor)
+  # ─────────────────────────────────────────────────────────────────────
+  - name: afis-infrastructure
+    interval: 60s
+    rules:
+      # Host CPU usage
+      - alert: AFISHostHighCPU
+        expr: |
+          100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 85
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High CPU usage on {{ $labels.instance }}"
+          description: "CPU usage is {{ $value }}% on {{ $labels.instance }} for 10 minutes"
+          runbook_url: "https://wiki.afis.internal/runbooks/high-cpu"
+
+      # Host memory usage
+      - alert: AFISHostHighMemory
+        expr: |
+          (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High memory usage on {{ $labels.instance }}"
+          description: "Memory usage is {{ $value }}% on {{ $labels.instance }} for 10 minutes"
+          runbook_url: "https://wiki.afis.internal/runbooks/high-memory-host"
+
+      # Disk space
+      - alert: AFISHostDiskSpace
+        expr: |
+          (1 - (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"})) * 100 > 85
+        for: 15m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Low disk space on {{ $labels.instance }}"
+          description: "Disk usage is {{ $value }}% on {{ $labels.instance }}. Cleanup or expansion needed."
+          runbook_url: "https://wiki.afis.internal/runbooks/disk-space"
+
+      # Container restart
+      - alert: AFISContainerRestart
+        expr: |
+          changes(container_start_time_seconds{name=~"afis-.*"}[15m]) > 2
+        for: 1m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Container {{ $labels.name }} restarting frequently"
+          description: "Container has restarted {{ $value }} times in 15 minutes"
+          runbook_url: "https://wiki.afis.internal/runbooks/container-restart"

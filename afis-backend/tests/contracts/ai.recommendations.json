@@ -1,0 +1,15 @@
+{
+  "description": "GET /api/ai/recommendations — AI optimization recommendations",
+  "status": 200,
+  "shape": {
+    "success": "boolean",
+    "message": "string",
+    "timestamp": "string",
+    "data": {
+      "recommendations": "array",
+      "total": "number",
+      "generatedAt": "string",
+      "dataSource": "string"
+    }
+  }
+}

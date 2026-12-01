@@ -1,0 +1,430 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+env:
+  NODE_VERSION: '20.x'
+  REGISTRY: ghcr.io
+  IMAGE_NAME_BACKEND: ${{ github.repository }}/afis-backend
+  IMAGE_NAME_FRONTEND: ${{ github.repository }}/afis-frontend
+
+jobs:
+  # ===========================
+  # LINT & FORMAT CHECK
+  # ===========================
+  lint:
+    name: Lint & Format Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: |
+            afis-backend/package-lock.json
+            afis-frontend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: ./afis-backend
+        run: npm ci
+
+      - name: Install frontend dependencies
+        working-directory: ./afis-frontend
+        run: npm ci
+
+      - name: Run backend lint
+        working-directory: ./afis-backend
+        run: npm run lint
+
+      - name: Run frontend lint
+        working-directory: ./afis-frontend
+        run: npm run lint
+
+      - name: Check backend format (Prettier)
+        working-directory: ./afis-backend
+        run: npx prettier --check "src/**/*.ts"
+
+      - name: Check frontend format (Prettier)
+        working-directory: ./afis-frontend
+        run: npx prettier --check "src/**/*.{ts,tsx,json,css,md}"
+
+  # ===========================
+  # TYPE CHECK
+  # ===========================
+  typecheck:
+    name: TypeScript Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: |
+            afis-backend/package-lock.json
+            afis-frontend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: ./afis-backend
+        run: npm ci
+
+      - name: Install frontend dependencies
+        working-directory: ./afis-frontend
+        run: npm ci
+
+      - name: Run backend type check
+        working-directory: ./afis-backend
+        run: npx tsc --noEmit
+
+      - name: Run frontend type check
+        working-directory: ./afis-frontend
+        run: npx tsc --noEmit
+
+  # ===========================
+  # BACKEND UNIT TESTS
+  # ===========================
+  backend-tests:
+    name: Backend Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: afis-backend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: ./afis-backend
+        run: npm ci
+
+      # tokenRevocation.realRedis.test.ts launches its own redis-server on port 6389.
+      - name: Install redis-server for real-Redis tests
+        run: sudo apt-get update && sudo apt-get install -y redis-server
+
+      - name: Run backend tests with coverage
+        working-directory: ./afis-backend
+        env:
+          REQUIRE_REAL_REDIS: '1'
+          NODE_ENV: test
+          JWT_SECRET: test-secret-key-for-ci
+          JWT_REFRESH_SECRET: test-refresh-secret-for-ci
+          MONGODB_URI: mongodb://localhost:27017/afis_test
+          REDIS_URL: redis://localhost:6379
+        run: npm run test:coverage
+
+      - name: Upload backend coverage to Codecov
+        uses: codecov/codecov-action@v4
+        if: always()
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./afis-backend/coverage/lcov.info
+          flags: backend
+          fail_ci_if_error: true
+
+  # ===========================
+  # FRONTEND UNIT TESTS
+  # ===========================
+  frontend-tests:
+    name: Frontend Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: afis-frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: ./afis-frontend
+        run: npm ci
+
+      - name: Run frontend tests with coverage
+        working-directory: ./afis-frontend
+        run: npm run test -- --coverage
+
+      - name: Upload frontend coverage to Codecov
+        uses: codecov/codecov-action@v4
+        if: always()
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./afis-frontend/coverage/lcov.info
+          flags: frontend
+          fail_ci_if_error: true
+
+  # ===========================
+  # BACKEND DOCKER BUILD
+  # ===========================
+  backend-build:
+    name: Build Backend Docker Image
+    runs-on: ubuntu-latest
+    needs: [lint, typecheck, backend-tests]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Cache Docker layers
+        uses: actions/cache@v4
+        with:
+          path: /tmp/.buildx-cache
+          key: ${{ runner.os }}-buildx-backend-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-buildx-backend-
+
+      - name: Build backend Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./afis-backend
+          file: ./afis-backend/Dockerfile
+          push: false
+          load: true
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }}:${{ github.sha }}
+          cache-from: type=local,src=/tmp/.buildx-cache
+          cache-to: type=local,dest=/tmp/.buildx-cache-new,mode=max
+
+      - name: Move cache
+        run: |
+          rm -rf /tmp/.buildx-cache
+          mv /tmp/.buildx-cache-new /tmp/.buildx-cache
+
+  # ===========================
+  # FRONTEND DOCKER BUILD
+  # ===========================
+  frontend-build:
+    name: Build Frontend Docker Image
+    runs-on: ubuntu-latest
+    needs: [lint, typecheck, frontend-tests]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Cache Docker layers
+        uses: actions/cache@v4
+        with:
+          path: /tmp/.buildx-cache-frontend
+          key: ${{ runner.os }}-buildx-frontend-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-buildx-frontend-
+
+      - name: Build frontend Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./afis-frontend
+          file: ./afis-frontend/Dockerfile
+          push: false
+          load: true
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_FRONTEND }}:${{ github.sha }}
+          cache-from: type=local,src=/tmp/.buildx-cache-frontend
+          cache-to: type=local,dest=/tmp/.buildx-cache-frontend-new,mode=max
+
+      - name: Move cache
+        run: |
+          rm -rf /tmp/.buildx-cache-frontend
+          mv /tmp/.buildx-cache-frontend-new /tmp/.buildx-cache-frontend
+
+  # ===========================
+  # SECURITY SCAN
+  # ===========================
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    needs: [lint, typecheck]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: |
+            afis-backend/package-lock.json
+            afis-frontend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: ./afis-backend
+        run: npm ci
+
+      - name: Install frontend dependencies
+        working-directory: ./afis-frontend
+        run: npm ci
+
+      - name: Run npm audit (backend)
+        working-directory: ./afis-backend
+        run: npm audit --audit-level=high || true
+
+      - name: Run npm audit (frontend)
+        working-directory: ./afis-frontend
+        run: npm audit --audit-level=high || true
+
+      - name: Run Trivy filesystem scan (backend)
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: './afis-backend'
+          format: 'sarif'
+          output: 'trivy-backend.sarif'
+          severity: 'HIGH,CRITICAL'
+
+      - name: Run Trivy filesystem scan (frontend)
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: './afis-frontend'
+          format: 'sarif'
+          output: 'trivy-frontend.sarif'
+          severity: 'HIGH,CRITICAL'
+
+      - name: Upload Trivy results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: 'trivy-backend.sarif'
+          category: trivy-backend
+
+      - name: Upload Trivy frontend results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: 'trivy-frontend.sarif'
+          category: trivy-frontend
+
+      - name: Run Snyk test (backend)
+        uses: snyk/actions/node@master
+        if: env.SNYK_TOKEN != ''
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          command: test
+          args: --severity-threshold=high --org=${{ github.repository_owner }} --cwd=./afis-backend
+
+      - name: Run Snyk test (frontend)
+        uses: snyk/actions/node@master
+        if: env.SNYK_TOKEN != ''
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          command: test
+          args: --severity-threshold=high --org=${{ github.repository_owner }} --cwd=./afis-frontend
+
+  # ===========================
+  # DOCKER PUSH TO GHCR
+  # ===========================
+  docker-push:
+    name: Push Docker Images to GHCR
+    runs-on: ubuntu-latest
+    needs: [backend-build, frontend-build, security-scan]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    permissions:
+      packages: write
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GHCR_TOKEN }}
+
+      - name: Cache Docker layers (backend)
+        uses: actions/cache@v4
+        with:
+          path: /tmp/.buildx-cache
+          key: ${{ runner.os }}-buildx-backend-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-buildx-backend-
+
+      - name: Build and push backend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./afis-backend
+          file: ./afis-backend/Dockerfile
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }}:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }}:latest
+          cache-from: type=local,src=/tmp/.buildx-cache
+          cache-to: type=local,dest=/tmp/.buildx-cache-new,mode=max
+
+      - name: Move cache (backend)
+        run: |
+          rm -rf /tmp/.buildx-cache
+          mv /tmp/.buildx-cache-new /tmp/.buildx-cache
+
+      - name: Cache Docker layers (frontend)
+        uses: actions/cache@v4
+        with:
+          path: /tmp/.buildx-cache-frontend
+          key: ${{ runner.os }}-buildx-frontend-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-buildx-frontend-
+
+      - name: Build and push frontend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./afis-frontend
+          file: ./afis-frontend/Dockerfile
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_FRONTEND }}:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_FRONTEND }}:latest
+          cache-from: type=local,src=/tmp/.buildx-cache-frontend
+          cache-to: type=local,dest=/tmp/.buildx-cache-frontend-new,mode=max
+
+      - name: Move cache (frontend)
+        run: |
+          rm -rf /tmp/.buildx-cache-frontend
+          mv /tmp/.buildx-cache-frontend-new /tmp/.buildx-cache-frontend
+
+  # ===========================
+  # DEPLOYMENT NOTIFICATION
+  # ===========================
+  notify:
+    name: Notify Deployment Status
+    runs-on: ubuntu-latest
+    needs: [docker-push]
+    if: always()
+    steps:
+      - name: Send notification on success
+        if: success()
+        run: |
+          echo "✅ CI/CD Pipeline completed successfully!"
+          echo "Backend image: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }}:${{ github.sha }}"
+          echo "Frontend image: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_FRONTEND }}:${{ github.sha }}"
+
+      - name: Send notification on failure
+        if: failure()
+        run: |
+          echo "❌ CI/CD Pipeline failed!"
+          exit 1

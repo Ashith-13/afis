@@ -1,0 +1,25 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+logs
+.DS_Store
+.claude/settings.local.json
+afis-frontend/test-results/
+afis-frontend/playwright-report/
+afis-frontend/test-results/
+afis-frontend/playwright-report/
+.claude/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+.venv-win/
+venv/
+# Local development database (scripts/local-mongo.js)
+.local-data/
+*.egg-info/
+# OpenStreetMap extracts (1-2 GB); keep them outside the repository
+*.osm.pbf

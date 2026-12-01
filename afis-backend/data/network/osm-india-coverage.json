@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "kind": "coverage-report",
+  "source": {
+    "file": "india-261025.osm.pbf",
+    "fileBytes": 1711981786,
+    "generator": "osmium/1.16.0",
+    "dataTimestamp": "2026-10-25T21:21:21Z",
+    "replicationSequence": "4947",
+    "replicationBaseUrl": "https://download.geofabrik.de/asia/india-updates",
+    "attribution": "© OpenStreetMap contributors. Data available under the Open Database Licence (ODbL 1.0): https://www.openstreetmap.org/copyright",
+    "licence": "ODbL-1.0"
+  },
+  "generatedAt": "2026-10-26T13:45:56+00:00",
+  "generator": {
+    "tool": "afis-ml/tools/osm_rail_coverage.py",
+    "pyosmium": "4.3.2",
+    "seconds": 75.1
+  },
+  "track": {
+    "activeRailWays": 99826,
+    "mappedTrackKm": 133826.2,
+    "measure": "Track length: each mapped parallel track counted; not route length.",
+    "kmByGauge": {
+      "broad": 121869.3,
+      "unknown": 11815.3,
+      "metre": 116.4,
+      "other": 21.4,
+      "narrow": 3.8
+    },
+    "kmByUsage": {
+      "main": 98169.5,
+      "untagged": 24903.7,
+      "branch": 6422.8,
+      "industrial": 4117.1,
+      "military": 120.2,
+      "other": 54.6,
+      "tourism": 38.0,
+      "test": 0.5
+    },
+    "kmByService": {
+      "running line": 110522.6,
+      "siding": 9656.7,
+      "spur": 7064.8,
+      "yard": 6039.1,
+      "crossover": 513.8,
+      "other": 29.2
+    },
+    "kmByStatus": {
+      "in service": 133788.2,
+      "heritage/tourism": 38.0
+    },
+    "broadOrUntaggedRunningLineKm": 110365.6,
+    "inactiveWaysNotCounted": {
+      "abandoned": 1794,
+      "construction": 2999,
+      "disused": 695,
+      "proposed": 202,
+      "razed": 147
+    },
+    "referencesWithoutNode": 0,
+    "invalidCoordinates": 0
+  },
+  "connectivity": {
+    "network": "railway=rail, broad or untagged gauge, excluding heritage/tourism (as used by osm_rail_network.py)",
+    "networkKm": 133646.6,
+    "components": 585,
+    "largestComponentKm": 131847.5,
+    "largestComponentShare": 98.65,
+    "componentsOver10Km": 30,
+    "top5ComponentKm": [
+      131847.5,
+      272.8,
+      116.0,
+      111.3,
+      97.8
+    ],
+    "componentsUnder1Km": 422
+  },
+  "stations": {
+    "rule": "railway=station|halt, or public_transport=station with train=yes; not under construction, proposed, disused or urban-rail only",
+    "openStations": 9529,
+    "withStationCode": 9245,
+    "distinctCodes": 9173,
+    "codesOnMoreThanOneStation": 67,
+    "duplicateCodeExamples": [
+      "1",
+      "2",
+      "AABH",
+      "ADD",
+      "ARCL",
+      "BARH",
+      "BBK",
+      "BHNA",
+      "BHRJR",
+      "BPP",
+      "BTY",
+      "CI",
+      "CK",
+      "CLX",
+      "CUK",
+      "GRX",
+      "GWH",
+      "HIL",
+      "HJI",
+      "HJL"
+    ],
+    "withinKmOfBroadGaugeTrack": {
+      "0.5": 8902,
+      "2.0": 9148
+    },
+    "fartherThan2KmFromBroadGaugeTrack": 381
+  },
+  "afisPlanningNetwork": {
+    "snapshot": "afis-backend/data/network/osm-india-rail-network.json",
+    "snapshotDataTimestamp": "2026-10-25T21:21:21Z",
+    "hubs": 23,
+    "hubsLocated": 23,
+    "corridors": 33,
+    "shareOfOsmStations": 0.24,
+    "note": "The AFIS planning network is the hub stations and the hub-to-hub corridors only; every other mapped station and line is outside it."
+  },
+  "caveats": [
+    "OpenStreetMap is volunteer-mapped: missing, misplaced or mistagged elements are possible, and gauge is untagged on part of the track.",
+    "Mapped infrastructure only: says nothing about line capacity, possessions, permissions or which lines carry freight.",
+    "Distances to track use a flat projection around 22°N (good to about 1% at these short ranges)."
+  ]
+}

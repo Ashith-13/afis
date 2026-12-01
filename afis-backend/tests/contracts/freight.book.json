@@ -1,0 +1,12 @@
+{
+  "description": "POST /api/freight/book — create freight booking",
+  "status": 201,
+  "shape": {
+    "success": "boolean",
+    "message": "string",
+    "timestamp": "string",
+    "data": {
+      "freight": "object"
+    }
+  }
+}

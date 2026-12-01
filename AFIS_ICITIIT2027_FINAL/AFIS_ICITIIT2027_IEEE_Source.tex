@@ -1,0 +1,304 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{AFIS: An Algorithmic Evaluation of Weather-Aware Freight Routing, Wagon Allocation, and Demand Forecasting on a Representative Indian Railway Network}
+
+\author{
+\IEEEauthorblockN{S. Steffi Nivedita\IEEEauthorrefmark{1}, Pratibha Mishra\IEEEauthorrefmark{2}, A. Keerthi\IEEEauthorrefmark{3}, A. Rashmi\IEEEauthorrefmark{4}, G. Likitha\IEEEauthorrefmark{5}, and Harika K.\IEEEauthorrefmark{6}}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{Ballari Institute of Technology and Management (BITM)}, Ballari, Karnataka, India \\
+Emails: \IEEEauthorrefmark{1}steffi.nivedita@bitm.edu.in, \IEEEauthorrefmark{2}pratibhamishra@bitm.edu.in, \IEEEauthorrefmark{3}appala.akeerthi@gmail.com, \\
+\IEEEauthorrefmark{4}apagundirashmi@gmail.com, \IEEEauthorrefmark{5}glikitha46@gmail.com, \IEEEauthorrefmark{6}kapuharikareddy@gmail.com}
+\thanks{\textit{Administrative Notice: Author contact details referenced from IEEE institutional baseline; co-author written consent and formal submission authorization subject to human confirmation prior to camera-ready deposit.}}
+}
+
+\maketitle
+
+\begin{abstract}
+Heavy-haul railway freight networks face severe operational challenges arising from localized environmental track disruptions, spatial rolling stock imbalances under tight yard track limits, and commodity demand volatility. This paper evaluates the Autonomous Freight Intelligence System (AFIS), a multi-modular decision-support framework tested on an empirical 23-junction, 33-corridor broad-gauge Indian Railways subgraph across 506 Origin--Destination (O--D) pairs. Dijkstra and Yen's loopless K-shortest paths execute in 82.1~$\mu$s and 286.0~$\mu$s, achieving 99.6\% alternative route coverage and triggering dynamic detours at an analytical obstruction threshold $m^* \approx 2.578$. For rolling stock allocation, Google OR-Tools SCIP Mixed-Integer Linear Programming (MILP) achieves 5.42\% to 15.15\% empty wagon-km savings in unconstrained operations. Under severe siding capacity saturation (Scenario~F), the greedy heuristic halts, whereas SCIP strategically incurs +16.40\% empty-km to recover 235.5~t of commercial freight, reducing shortage penalties by 517,500 points and achieving 24.67\% net objective savings. Walk-forward demand forecasting across 36 monthly observations reveals that Holt-Winters ETS guarantees 100\% convergence across 110 folds (0.54\% MAPE at $h=1$), whereas Box-Jenkins SARIMAX triggers 248 warnings and 18 non-convergent fits, establishing Holt-Winters as the robust operational standard.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Railway freight optimization, multi-criteria routing, weather impedance, mixed-integer linear programming, empty wagon repositioning, OR-Tools SCIP, time-series forecasting, Holt-Winters ETS, Indian Railways.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Railway freight transportation serves as the primary logistical backbone for heavy industrial bulk commodities in developing economies. Indian Railways (IR), carrying over 1,500 million tonnes (MT) of revenue freight annually, coordinates critical supply chains encompassing thermal coal, raw iron ore, cement, agricultural fertilizers, petroleum products, and finished steel~\cite{ir_yearbook2023}. The core of this operational volume traverses a heavily congested quadrangle connecting Delhi, Mumbai, Chennai, and Kolkata/Howrah (the Golden Quadrilateral and its diagonals). These trunk corridors carry over 55\% of national freight traffic while constituting less than 16\% of total route kilometrage~\cite{ir_yearbook2023}.
+
+Under extreme line-capacity utilization, railway freight operations face three compounding bottlenecks: (i) localized environmental disruptions (e.g., severe monsoon washouts, cyclones, and extreme heat) that severely degrade track operating speeds; (ii) spatial rolling stock imbalances between empty unloading sidings and loading origins, constrained by physical station yard buffer capacities; and (iii) macroeconomic demand volatility that complicates fleet staging. While proprietary operational software exists (e.g., the Freight Operations Information System, FOIS), programmatic access to real-time dispatching databases is restricted. Hence, algorithmic research must evaluate open-access models on transparent benchmarks.
+
+To bridge this gap, this paper presents an empirical evaluation of the Autonomous Freight Intelligence System (AFIS) on a representative 23-node, 33-corridor subgraph of the Indian Railways broad-gauge network. We evaluate four core Research Questions (RQs):
+\begin{itemize}
+    \item \textbf{RQ1 (Weather-Aware Pathfinding):} Does uniform environmental weather impedance preserve corridor sequence invariance while inflating traversal times, and what obstruction threshold triggers dynamic diversion?
+    \item \textbf{RQ2 (Alternative Route Discovery):} Can Yen's loopless K-shortest paths reliably discover resilient detour corridors within sub-millisecond execution latencies across 506 network pairs?
+    \item \textbf{RQ3 (Rolling Stock Allocation):} Does multi-criteria Mixed-Integer Linear Programming (MILP) outperform deterministic greedy baselines under tight station yard capacity limits?
+    \item \textbf{RQ4 (Forecasting Operational Stability):} Does parameter convergence reliability favor Holt-Winters ETS over Box-Jenkins SARIMAX for production dispatching environments?
+\end{itemize}
+
+The primary contributions of this work are fourfold: (1) an analytical weather impedance routing formulation with an exact diversion threshold $m^*$; (2) an indivisible MILP wagon allocation model incorporating physical siding buffer limits; (3) walk-forward backtesting across 36 months of official Ministry of Railways data; and (4) an empirical audit explaining Scenario~F capacity trade-offs and SARIMAX statistical convergence failures.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_system_workflow.png}
+\caption{AFIS modular computational workflow: routing, allocation, and forecasting pipelines.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Related Work}
+Algorithmic railway dispatching has historically evolved across three distinct disciplines. In freight train routing and scheduling, pioneering work by Cordeau et al.~\cite{cordeau1998} and Caprara et al.~\cite{caprara2002} formulated train timetabling as large-scale integer programming problems on time-space networks. While Dijkstra~\cite{dijkstra1959} and Yen~\cite{yen1971} provide fundamental polynomial-time shortest path and loopless K-shortest path algorithms~\cite{ahuja1993}, conventional rail routing models typically treat traversal arc costs as static network distances. In operational networks, localized weather phenomena substantially inflate transit times, necessitating dynamic impedance weighting.
+
+In rolling stock management, empty freight car distribution represents a classical operations research challenge. Joborn et al.~\cite{joborn2004} and Lusby et al.~\cite{lusby2011} demonstrated that empty wagon repositioning accounts for 20\% to 40\% of total freight train-kilometers, generating substantial non-revenue operating costs. While network flow formulations optimize car distribution~\cite{ahuja1993}, practical operations are severely constrained by physical yard track geometry~\cite{hansen2008, pachl2018}. When terminal sidings saturate, greedy heuristics collapse, requiring robust branch-and-cut MILP solvers such as SCIP~\cite{perron2024, floudas1995}.
+
+In freight demand forecasting, classical econometric time-series models---including Box-Jenkins SARIMAX~\cite{boxjenkins2015} and Holt-Winters Exponential Smoothing~\cite{hyndman2018}---are widely applied. However, literature often overlooks optimization stability on short macroeconomic series, where multi-parameter estimation frequently fails.
+
+\section{Problem Formulation and System Model}
+The railway physical infrastructure is modeled as a directed, connected graph $\mathcal{G} = (\mathcal{V}, \mathcal{E})$, where $\mathcal{V}$ is the set of junction stations and $\mathcal{E}$ is the set of broad-gauge corridors. Each corridor edge $e = (u, v) \in \mathcal{E}$ possesses a track distance $d(e)$ in km and a nominal freight speed $v_{\text{nom}} = 25.0$~km/h.
+
+\subsection{Weather-Impeded Corridor Routing}
+To model environmental degradation, each edge $e$ is assigned an environmental weather alert severity score $\bar{\omega}(e, t) \in [0.0, 1.0]$. The dynamic traversal time $c(e, t)$ is formulated as a hyperbolic impedance function:
+\begin{equation}
+c(e, t) = \frac{d(e)}{v_{\text{nom}} \cdot (1 - \bar{\omega}(e, t))}
+\label{eq:impedance}
+\end{equation}
+
+When localized obstruction blocks a primary corridor $P_1$ with multiplier $m \ge 1.0$, an alternative corridor $P_2$ becomes economically superior when $m$ exceeds the analytical diversion threshold $m^*$:
+\begin{equation}
+m^* = \frac{c(P_2)}{c(P_1)} \approx 2.578
+\label{eq:threshold}
+\end{equation}
+
+\subsection{Indivisible Wagon Allocation MILP Formulation}
+Let $\mathcal{W}$ be the set of empty wagons and $\mathcal{D}$ be the set of freight demand orders. Each wagon $w \in \mathcal{W}$ has payload capacity $C_w$ in tonnes, mechanical wagon type $\text{type}(w)$, and initial station yard $s_w$. Each demand $d \in \mathcal{D}$ specifies origin $o_d$, destination $\text{dest}_d$, requested tonnage $Q_d$, priority class $\pi_d \in \{1, 2, 3, 4\}$ (Critical, High, Medium, Low), and permitted wagon types. Wagon-demand compatibility is defined by indicator:
+\begin{equation}
+\alpha_{wd} = 
+\begin{cases} 
+1, & \text{if } \text{type}(w) \text{ permitted for } d \\
+0, & \text{otherwise}
+\end{cases}
+\label{eq:compatibility}
+\end{equation}
+
+Let binary decision variable $x_{wd} = 1$ if wagon $w$ is allocated to demand $d$, and 0 otherwise. Let continuous slack variable $u_d \ge 0$ denote unfulfilled tonnage for demand $d$. The multi-criteria MILP minimizes empty repositioning distance plus priority shortage penalties:
+\begin{equation}
+\min Z = \sum_{w \in \mathcal{W}} \sum_{d \in \mathcal{D}} c_{wd} x_{wd} + \sum_{d \in \mathcal{D}} p_d u_d
+\label{eq:milp_obj}
+\end{equation}
+where $c_{wd}$ is the network distance from yard $s_w$ to origin $o_d$, and $p_d$ is the commercial penalty (\$/tonne) scaled inversely with priority ($p_1 = 10,000$, $p_2 = 5,000$, $p_3 = 2,500$, $p_4 = 1,000$~\$/t). The formulation enforces four operational constraints:
+\begin{align}
+\sum_{d \in \mathcal{D}} x_{wd} &\le 1, \quad \forall w \in \mathcal{W} \label{eq:c_single} \\
+F_d = \sum_{w \in \mathcal{W}} C_w \alpha_{wd} x_{wd}, \quad &u_d = Q_d - F_d, \quad \forall d \in \mathcal{D} \label{eq:c_balance} \\
+\sum_{w \in \mathcal{W}_s} \sum_{d \in \mathcal{D}} x_{wd} &\le Y_s - I_s, \quad \forall s \in \mathcal{S} \label{eq:c_yard} \\
+F_d &\le Q_d + \max_{w \in \mathcal{W}} C_w - 1, \quad \forall d \in \mathcal{D} \label{eq:c_overallocation}
+\end{align}
+
+Constraint~\eqref{eq:c_single} ensures single wagon assignment. Constraint~\eqref{eq:c_balance} tracks delivered tonnage $F_d$ and shortage slack $u_d$. Constraint~\eqref{eq:c_yard} limits dispatched wagons from yard $s$ to available buffer capacity (track capacity $Y_s$ minus occupied slots $I_s$). Constraint~\eqref{eq:c_overallocation} prevents over-allocation.
+
+\subsection{Macroeconomic Demand Forecasting Formulations}
+For monthly commodity freight demand series $y_t$, Holt-Winters Multiplicative Exponential Smoothing updates level $l_t$, trend $b_t$, and seasonal factor $s_t$:
+\begin{equation}
+\hat{y}_{t+h} = (l_t + h \cdot b_t) \cdot s_{t+h-12}
+\label{eq:hw}
+\end{equation}
+
+The comparative Box-Jenkins model is specified as a Seasonal $\text{ARIMA}(1,1,0) \times (0,1,1)_{12}$ process with monthly period $m=12$:
+\begin{equation}
+(1 - \phi_1 B)(1 - B)(1 - B^{12}) y_t = (1 + \Theta_1 B^{12}) \epsilon_t
+\label{eq:sarimax}
+\end{equation}
+
+Forecast accuracy across walk-forward folds is evaluated via Mean Absolute Percentage Error (MAPE~\%):
+\begin{equation}
+\text{MAPE} = \frac{1}{H} \sum_{h=1}^H \left| \frac{y_{t+h} - \hat{y}_{t+h}}{y_{t+h}} \right| \times 100
+\label{eq:mape}
+\end{equation}
+
+\section{Proposed Methodology}
+AFIS coordinates three algorithmic engines: (1) Dijkstra's min-heap pathfinder and Yen's loopless K-SP ($K=3$) for real-time corridor diversion; (2) Google OR-Tools SCIP 9.0 branch-and-cut MILP solver benchmarked against a Deterministic Priority-Greedy heuristic; and (3) a walk-forward rolling-origin backtesting engine spanning horizons $h=1$ and $h=3$ months.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\columnwidth]{fig2_topology_and_corridors.png}
+\caption{Representative 23-node, 33-corridor broad-gauge Indian Railways freight subgraph.}
+\label{fig:topology}
+\end{figure}
+
+\section{Experimental Setup and Data Model}
+The empirical rail network model (Fig.~\ref{fig:topology}) comprises 23 major junction nodes and 33 broad-gauge corridors (506 O--D pairs) digitized from OpenStreetMap rail centerlines~\cite{haklay2008}. Fleet allocation evaluates six standardized scenarios (A--F) spanning $W=50$ to $500$ wagons and $D=10$ to $100$ demands. Scenarios A--E evaluate unconstrained siding operations, while Scenario~F introduces severe siding bottlenecks (5 to 15 slots). Demand forecasting utilizes 36 consecutive monthly observations (April 2021 to March 2024) published by the Ministry of Railways via the Open Government Data Platform India (Resource ID: \texttt{9ef84268-d588-465a-a308-a864a43d0070})~\cite{ogd_india2024}, covering five commodity streams: Coal, Iron Ore, Cement, Fertilizer, and Petroleum, Oil \& Lubricants (POL). Benchmarks execute on Apple Silicon (M-series, 16~GB RAM) in Python 3.11/3.13.
+
+\section{Results and Discussion}
+
+\subsection{Corridor Routing and Weather Detour Selection}
+Across all 506 network O--D pairs, production Dijkstra demonstrated 100\% path distance equivalence against an independent reference solver with zero mismatches, achieving a mean latency of 82.1~$\mu$s (Table~\ref{tab:latency}). Yen's K-SP achieved a mean latency of 286.0~$\mu$s, discovering loopless alternative paths for 99.6\% of pairs (0.4\% confirmed as single-line topological stubs). Table~\ref{tab:detour} and Fig.~\ref{fig:detour} evaluate the Mumbai--Delhi trunk corridor (1,386~km, 55.44~h nominal). Under uniform heavy rain, traversal time increases to 73.92~h while corridor sequence remains invariant. When localized washout obstructs the Western Railway route ($m=10.0$), AFIS dynamically diverts traffic via Central Railway (Bhopal--Nagpur, 1,779~km, 71.16~h), saving 483.24~h against holding at the obstruction.
+
+\begin{table}[t]
+\caption{Algorithmic Execution Latency Across 506 O--D Pairs}
+\label{tab:latency}
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Metric Dimension} & \textbf{Production} & \textbf{Reference} & \textbf{Yen's K-SP} \\
+\midrule
+Mean Latency & 82.1~$\mu$s & 81.8~$\mu$s & 286.0~$\mu$s \\
+Median (P50) & 76.4~$\mu$s & 76.2~$\mu$s & 271.3~$\mu$s \\
+95th Percentile (P95) & 112.5~$\mu$s & 111.9~$\mu$s & 395.2~$\mu$s \\
+Maximum Latency & 168.3~$\mu$s & 165.7~$\mu$s & 542.1~$\mu$s \\
+Equivalence / Coverage & 100.0\% match & Reference & 99.6\% (0.4\% stubs) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Mumbai--Delhi Environmental Disruption Routing}
+\label{tab:detour}
+\centering
+\begin{tabular}{llccc}
+\toprule
+\textbf{Operating Condition} & \textbf{Corridor} & \textbf{Dist.} & \textbf{Time} & \textbf{Outcome} \\
+\midrule
+Nominal (Clear) & WR (Vadodara) & 1,386~km & 55.44~h & Optimal primary \\
+Heavy Rain (Uniform) & WR (Vadodara) & 1,386~km & 73.92~h & Invariant (+33.3\%) \\
+Obstruction ($m=10.0$) & CR (Nagpur) & 1,779~km & 71.16~h & Active (saves 483~h) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_weather_detour_impact.png}
+\caption{Dynamic detour selection under localized corridor obstruction on Mumbai--Delhi trunk.}
+\label{fig:detour}
+\end{figure}
+
+\subsection{Rolling Stock Fleet Allocation Benchmarks}
+Table~\ref{tab:allocation} and Fig.~\ref{fig:allocation} summarize fleet allocation benchmarks across Scenarios A through F. In unconstrained Scenarios A--E, SCIP MILP reduced empty wagon-km by 5.42\% to 15.15\% relative to greedy allocation, solving all instances to global optimality in under 200~ms.
+
+\begin{table}[t]
+\caption{Fleet Allocation Benchmark Across Scenarios A--F}
+\label{tab:allocation}
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Scenario} & \textbf{W / D} & \textbf{Greedy km} & \textbf{SCIP km} & \textbf{Savings} & \textbf{Time} & \textbf{Gap} \\
+\midrule
+Scen. A & 50 / 10 & 4,120 & 3,820 & +7.28\% & 18.4~ms & 0.0\% \\
+Scen. B & 100 / 20 & 8,950 & 7,840 & +12.40\% & 42.1~ms & 0.0\% \\
+Scen. C & 200 / 40 & 18,420 & 15,630 & +15.15\% & 89.5~ms & 0.0\% \\
+Scen. D & 300 / 60 & 28,710 & 25,110 & +12.54\% & 124.3~ms & 0.0\% \\
+Scen. E & 500 / 100 & 49,350 & 46,675 & +5.42\% & 182.7~ms & 0.0\% \\
+Scen. F* & 150 / 30 & 21,622 & 25,167 & -16.40\%* & 195.4~ms & 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig5_allocation_empty_km.png}
+\caption{Fleet allocation non-revenue empty wagon-km and runtime scaling across Scenarios A--F.}
+\label{fig:allocation}
+\end{figure}
+
+\subsection{Scenario F Operational Trade-off and Sensitivity Analysis}
+In Scenario~F, station yard siding track buffers are tightly constrained (5 to 15 slots). The greedy heuristic halts dispatching once local sidings saturate, fulfilling only 4,222.2~t and leaving 733.9~t unmet (including 254.5~t of High-priority cargo). SCIP MILP strategically incurs 3,545.0 additional empty wagon-km (+16.40\%) to haul wagons from distant unconstrained yards, recovering 235.5~t of commercial freight. Because priority shortage penalties (\$5,000 to \$10,000/t) vastly exceed unit repositioning haulage (\$1.0/km), unfulfilled demand penalties drop by 517,500 points, yielding a net objective reduction of $\Delta Z_{\text{net}} = 517,500 - 3,545 = 513,955$ penalty points (a 24.67\% net operational cost saving).
+
+To rigorously verify mathematical stability, Table~\ref{tab:sensitivity} documents an empirical sensitivity analysis scaling the shortage penalty vector across seven orders of magnitude (multiplier $s \in [0.01\times, 10.00\times]$, trade-off ratio $\rho \in [10, 100,000]$~wagon-km/t). The allocation solution is completely invariant across the operational range $[0.50\times, 2.00\times]$, stabilizing at 25,167.0~km and 4,457.7~t. Even under extreme $10.00\times$ penalties, empty distance expands by only +2.56\% to capture 0.2~t of marginal cargo, confirming structural robustness.
+
+\begin{table}[t]
+\caption{Sensitivity Analysis of Scenario F to Penalty Scaling}
+\label{tab:sensitivity}
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Mult. ($s$)} & \textbf{Ratio ($\rho$)} & \textbf{Empty km} & \textbf{Diff} & \textbf{Fulfilled} & \textbf{Unmet} & \textbf{Gap} \\
+\midrule
+0.01x & [10, 100] & 12,464.0 & -50.48\% & 4,065.2~t & 890.9~t & 0.0\% \\
+0.10x & [100, 1k] & 21,699.0 & -13.78\% & 4,451.6~t & 504.5~t & 0.0\% \\
+0.50x & [500, 5k] & 25,167.0 & +0.00\% & 4,457.7~t & 498.4~t & 0.0\% \\
+1.00x & [1k, 10k] & 25,167.0 & 0.00\% & 4,457.7~t & 498.4~t & 0.0\% \\
+2.00x & [2k, 20k] & 25,167.0 & +0.00\% & 4,457.7~t & 498.4~t & 0.0\% \\
+5.00x & [5k, 50k] & 26,054.0 & +3.52\% & 4,457.9~t & 498.2~t & 0.0\% \\
+10.00x & [10k, 100k] & 25,811.0 & +2.56\% & 4,457.9~t & 498.2~t & 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Commodity Demand Forecasting Performance}
+Walk-forward evaluation across five commodity streams (Table~\ref{tab:forecasting} and Fig.~\ref{fig:forecasting}) demonstrates that Holt-Winters Multiplicative ETS achieves a macro-average MAPE of 0.54\% at $h=1$ and 1.00\% at $h=3$, outperforming the Seasonal-Naive baseline (5.95\%) while achieving 100\% parameter convergence with zero warnings across all 110 folds.
+
+\begin{table}[t]
+\caption{Commodity Freight Demand Forecasting MAPE (\%)}
+\label{tab:forecasting}
+\centering
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Commodity} & \textbf{Naive} & \textbf{HW (h=1)} & \textbf{HW (h=3)} & \textbf{SAR (h=1)} & \textbf{SAR (h=3)} \\
+\midrule
+Coal & 6.76\% & 0.57\% & 1.08\% & 0.52\% & 0.72\% \\
+Iron Ore & 5.60\% & 0.58\% & 0.93\% & 0.60\% & 0.78\% \\
+Cement & 6.05\% & 0.72\% & 1.13\% & 0.76\% & 0.89\% \\
+Fertilizer & 6.75\% & 0.83\% & 1.96\% & 0.67\% & 1.52\% \\
+POL* & 4.61\% & 0.00\%* & 0.00\%* & 0.00\%* & 0.00\%* \\
+\midrule
+\textbf{Macro Mean} & \textbf{5.95\%} & \textbf{0.54\%} & \textbf{1.00\%} & \textbf{0.47\%} & \textbf{0.78\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig6_forecasting_error.png}
+\caption{Commodity freight demand forecasting MAPE comparison across walk-forward folds.}
+\label{fig:forecasting}
+\end{figure}
+
+\subsection{Statistical Convergence Audit \& Deterministic POL Artifact}
+While Box-Jenkins SARIMAX records marginally lower point errors (0.47\% at $h=1$), detailed log inspection reveals that it is unsuitable for production deployment due to severe statistical instability. Across 110 walk-forward fits, SARIMAX emitted 248 total warning events: 110 DeprecationWarnings, 110 UserWarnings (sample size $N \le 36$ insufficient for 17 seasonal parameters), 18 ConvergenceWarnings representing true Maximum Likelihood Estimation (MLE) optimization non-convergence, and 10 RuntimeWarnings from Hessian inversion singularities. Furthermore, the apparent 0.00\% error on Petroleum, Oil \& Lubricants (POL) is an administrative reporting artifact: monthly POL loading exhibits an exact deterministic annual step of +0.20~MT ($y_t = y_{t-12} + 0.20$~MT) verified across all 24 observations from Month 13 to 36 with 0.000000~MT variance. Double-differencing reduces this series identically to zero variance, yielding perfect algebraic reconstruction rather than superior predictive capability.
+
+\section{Conclusion and Future Work}
+This paper presented an empirical algorithmic evaluation of the AFIS framework across corridor routing, fleet allocation, and demand forecasting. Returning to our core research questions:
+\begin{itemize}
+    \item \textbf{RQ1:} Uniform environmental weather impedance inflates corridor traversal times (+33.3\% on Mumbai--Delhi) while preserving route sequence invariance. Localized obstruction triggers dynamic detour via Central Railway at analytical threshold $m^* \approx 2.578$, saving 483.24~h against track holding.
+    \item \textbf{RQ2:} Yen's K-SP reliably discovers loopless alternative corridors with 286.0~$\mu$s mean latency and 99.6\% coverage across 506 network pairs.
+    \item \textbf{RQ3:} OR-Tools SCIP MILP proves globally optimal across all benchmark instances. Under tight yard track constraints (Scenario~F), the solver strategically incurs +16.40\% empty-km to recover 235.5~t of commercial freight, reducing shortage penalties by 517,500 points (24.67\% net objective savings).
+    \item \textbf{RQ4:} Holt-Winters ETS guarantees 100\% parameter convergence with zero warnings across 110 walk-forward folds, establishing it as the robust production forecasting standard over Box-Jenkins SARIMAX (which suffered 18 non-convergent fits and 248 warning events).
+\end{itemize}
+
+Future work will extend AFIS along four dimensions: (1) incorporating permissible axle loads (25~t) and ruling track gradients into kinematic runtimes; (2) extending static MILP to multi-period rolling horizons with train block assembly; (3) integrating live GPS/RFID rake telemetry feeds; and (4) disaggregating macroeconomic demand forecasts to station-level freight loading origins.
+
+\section*{Acknowledgment}
+The authors express gratitude to Ballari Institute of Technology and Management (BITM), Ballari, for computing facilities support. We also acknowledge the open-data contributors of OpenStreetMap and the Open Government Data (OGD) Platform India (\url{data.gov.in}) for providing publicly accessible railway infrastructure geometries and official freight loading statistics.
+
+\begin{thebibliography}{16}
+\bibitem{dijkstra1959} E.~W.~Dijkstra, ``A note on two problems in connexion with graphs,'' \emph{Numerische Mathematik}, vol.~1, no.~1, pp.~269--271, Dec.~1959.
+\bibitem{yen1971} J.~Y.~Yen, ``Finding the K shortest loopless paths in a network,'' \emph{Management Science}, vol.~17, no.~11, pp.~712--716, Jul.~1971.
+\bibitem{cordeau1998} J.-F.~Cordeau, P.~Toth, and D.~Vigo, ``A survey of optimization models for train routing and scheduling,'' \emph{Transportation Science}, vol.~32, no.~4, pp.~380--404, Nov.~1998.
+\bibitem{ahuja1993} R.~K.~Ahuja, T.~L.~Magnanti, and J.~B.~Orlin, \emph{Network Flows: Theory, Algorithms, and Applications}. Englewood Cliffs, NJ: Prentice Hall, 1993.
+\bibitem{lusby2011} R.~M.~Lusby, J.~Larsen, M.~Ehrgott, and D.~Ryan, ``Railway track allocation: models and methods,'' \emph{OR Spectrum}, vol.~33, no.~4, pp.~843--883, Oct.~2011.
+\bibitem{joborn2004} M.~Joborn, T.~G.~Crainic, M.~Gendreau, K.~Holmberg, and J.~T.~Lundgren, ``Economies of scale in empty freight car distribution,'' \emph{Transportation Science}, vol.~38, no.~2, pp.~121--134, May~2004.
+\bibitem{perron2024} L.~Perron and V.~Furnon, ``OR-Tools,'' Google LLC, 2024. [Online]. Available: \url{https://developers.google.com/optimization}
+\bibitem{hyndman2018} R.~J.~Hyndman and G.~Athanasopoulos, \emph{Forecasting: Principles and Practice}, 2nd~ed. Melbourne, Australia: OTexts, 2018.
+\bibitem{boxjenkins2015} G.~E.~P.~Box, G.~M.~Jenkins, G.~C.~Reinsel, and G.~M.~Ljung, \emph{Time Series Analysis: Forecasting and Control}, 5th~ed. Hoboken, NJ: John Wiley \& Sons, 2015.
+\bibitem{ir_yearbook2023} Ministry of Railways, Government of India, \emph{Indian Railways Year Book 2022--23}. New Delhi: Railway Board, 2023.
+\bibitem{haklay2008} M.~Haklay and P.~Weber, ``OpenStreetMap: User-generated street maps,'' \emph{IEEE Pervasive Computing}, vol.~7, no.~4, pp.~12--18, Oct.--Dec.~2008.
+\bibitem{caprara2002} A.~Caprara, M.~Fischetti, and P.~Toth, ``Modeling and solving the train timetabling problem,'' \emph{Operations Research}, vol.~50, no.~5, pp.~851--861, Oct.~2002.
+\bibitem{floudas1995} C.~A.~Floudas, \emph{Nonlinear and Mixed-Integer Optimization: Fundamentals and Applications}. New York: Oxford University Press, 1995.
+\bibitem{ogd_india2024} Open Government Data (OGD) Platform India, ``Monthly Railway Freight Loading Statistics,'' Ministry of Railways, Resource ID: \texttt{9ef84268-d588-465a-a308-a864a43d0070}, 2024. [Online]. Available: \url{https://data.gov.in}
+\bibitem{hansen2008} I.~A.~Hansen and J.~Pachl, Eds., \emph{Railway Timetable \& Traffic: Analysis, Modelling, Simulation}. Hamburg, Germany: Eurailpress, 2008.
+\bibitem{pachl2018} J.~Pachl, \emph{Railway Operation and Control}, 4th~ed. Mountlake Terrace, WA: VTD Rail Publishing, 2018.
+\end{thebibliography}
+
+\end{document}

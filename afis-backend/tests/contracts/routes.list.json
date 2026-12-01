@@ -1,0 +1,12 @@
+{
+  "description": "GET /api/routes — list of saved routes",
+  "status": 200,
+  "shape": {
+    "success": "boolean",
+    "message": "string",
+    "timestamp": "string",
+    "data": {
+      "routes": "array"
+    }
+  }
+}

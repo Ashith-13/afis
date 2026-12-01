@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-10-19T12:11:24.460Z",
+  "system": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "nodeVersion": "v25.9.0"
+  },
+  "graphIntegrity": {
+    "stationCount": 23,
+    "corridorCount": 33,
+    "directedEdgeCount": 66,
+    "duplicateCorridors": 0,
+    "selfLoops": 0,
+    "negativeDistances": 0,
+    "minDegree": 1,
+    "maxDegree": 4,
+    "isolatedNodesCount": 0,
+    "allPairsCount": 506,
+    "allPairsReachable": true
+  },
+  "referenceDijkstraValidation": {
+    "distanceMismatches": 0,
+    "pathContinuityFailures": 0,
+    "looplessFailures": 0,
+    "status": "PASSED_100%"
+  },
+  "yenKShortestPathsAudit": {
+    "k": 3,
+    "coverageK1": 506,
+    "coverageK2": 504,
+    "coverageK3": 504,
+    "coveragePctK3": 99.6,
+    "distinctFailures": 0,
+    "looplessFailures": 0,
+    "monotonicityFailures": 0,
+    "meanK2DetourRatio": 1.7656,
+    "meanK3DetourRatio": 2.1684,
+    "status": "PASSED_100%"
+  },
+  "weatherImpedanceValidation": {
+    "scalarPenaltyInvariantHolds": true,
+    "localizedObstructionDetourVerified": true,
+    "detourExtraKm": 415
+  },
+  "digitalTwinValidation": {
+    "identicalSeedRepeatable": true,
+    "distinctSeedVaries": true,
+    "meanLatencyUs": 26.6,
+    "p95LatencyUs": 30.67
+  }
+}

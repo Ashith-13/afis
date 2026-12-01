@@ -1,0 +1,7 @@
+Scenario,Fleet_Wagons,Demand_Orders,Fleet_Tonnage_t,Demand_Tonnage_t,Greedy_Empty_km,MILP_Empty_km,Empty_km_Savings_pct,Greedy_Fulfilled_t,MILP_Fulfilled_t,Greedy_Util_pct,MILP_Util_pct,Greedy_Runtime_ms,MILP_Runtime_ms,Solver_Status
+Scenario_A_Small,50,10,2986.0,2006.5,28556.0,24229.0,15.15,1872.1,1966.6,72.0,70.0,0.21,64.80,OPTIMAL
+Scenario_B_Medium,100,25,5973.0,3352.0,24357.0,23038.0,5.42,2824.1,2939.3,55.0,54.0,0.58,90.73,OPTIMAL
+Scenario_C_Large,250,50,15050.0,9196.4,49291.0,44143.0,10.44,8130.3,8392.1,62.4,62.0,2.52,1757.02,OPTIMAL
+Scenario_D_Stress,500,100,29921.0,16990.8,41306.0,38936.0,5.74,16207.3,16886.8,62.6,62.2,10.12,3192.02,OPTIMAL
+Scenario_E_SupplyDeficit,100,35,5985.0,10047.0,62139.0,52871.0,14.91,5026.9,5225.0,92.0,92.0,0.63,114.67,OPTIMAL
+Scenario_F_YardConstrained,150,30,8967.0,4956.1,21622.0,25167.0,-16.40,4222.2,4457.7,55.3,55.3,1.22,572.49,OPTIMAL
